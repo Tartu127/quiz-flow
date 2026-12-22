@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-22T14:13:44.499Z",
+  "banks": [
+    {
+      "id": "hdfs-final",
+      "title": "大数据平台基础期末题库（HDFS）",
+      "subtitle": "高职《大数据平台基础》· HDFS 模块",
+      "description": "涵盖大数据概述、Hadoop 概述与部署、HDFS Shell 操作、块机制、体系结构、工作机制、读写流程、Java API 及高级操作，含 146 题完整答案与解析。",
+      "accentColor": "#4f46e5",
+      "file": "hdfs-final.json",
+      "updatedAt": "2026-12-22",
+      "total": 146,
+      "typeCounts": {
+        "single": 120,
+        "multiple": 20,
+        "short_answer": 6
+      },
+      "modules": [
+        "大数据概述",
+        "Hadoop 概述",
+        "Hadoop 安装部署",
+        "HDFS 的 Shell 操作",
+        "HDFS 的块",
+        "HDFS 的体系结构",
+        "HDFS 的工作机制",
+        "HDFS 的读写流程",
+        "HDFS 的 Java API",
+        "HDFS 的高级操作",
+        "简答题"
+      ]
+    },
+    {
+      "id": "python-crawler-final",
+      "title": "Python 数据采集与爬虫期末题库",
+      "subtitle": "单选 60 · 判断 60 · 简答 8 · 编程 2",
+      "description": "涵盖 Python 基础与环境、网络爬虫流程、数据清洗、正则/BeautifulSoup/XPath 解析、文件与 MySQL 存储、AJAX 与 Selenium、jieba/matplotlib 及综合编程题。",
+      "accentColor": "#0ea5e9",
+      "file": "python-crawler-final.json",
+      "updatedAt": "2026-12-22",
+      "total": 130,
+      "typeCounts": {
+        "single": 60,
+        "boolean": 60,
+        "short_answer": 8,
+        "coding": 2
+      },
+      "modules": [
+        "Python 基础与环境",
+        "爬虫基础与数据清洗",
+        "数据解析（正则 / BS4 / XPath）",
+        "网络请求与数据存储",
+        "动态网页与会话控制",
+        "分词、可视化与采集工具",
+        "简答题",
+        "编程题"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2313 @@
+{
+  "id": "hdfs-final",
+  "title": "大数据平台基础期末题库（HDFS）",
+  "subtitle": "高职《大数据平台基础》· HDFS 模块",
+  "description": "涵盖大数据概述、Hadoop 概述与部署、HDFS Shell 操作、块机制、体系结构、工作机制、读写流程、Java API 及高级操作，含 146 题完整答案与解析。",
+  "accentColor": "#4f46e5",
+  "updatedAt": "2026-12-22",
+  "examConfig": {
+    "durationMinutes": 60,
+    "counts": {
+      "single": 30,
+      "multiple": 10,
+      "short_answer": 3
+    },
+    "scores": {
+      "single": 2,
+      "multiple": 4
+    }
+  },
+  "questions": [
+    {
+      "id": "hdfs-001",
+      "number": 1,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "大数据的4V特征中，不包括下列哪一项？",
+      "options": [
+        "A. Volume：数据量非常庞大",
+        "B. Variety：数据类型多样化",
+        "C. Velocity：数据增长的速度非常快",
+        "D. Virtualization：虚拟化程度高"
+      ],
+      "answer": "D",
+      "explanation": "大数据的4V特征为Volume（数据量大）、Variety（类型多样）、Velocity（增长快）、Value（价值密度低），不包括Virtualization。"
+    },
+    {
+      "id": "hdfs-002",
+      "number": 2,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "大数据的“Value”特征指的是（ ）。",
+      "options": [
+        "A. 数据量非常庞大",
+        "B. 数据类型多样化",
+        "C. 数据的价值密度低",
+        "D. 数据增长的速度非常快"
+      ],
+      "answer": "C",
+      "explanation": "Value指数据的价值密度低，即海量数据中有价值的信息占比较小，需要经过分析挖掘才能提炼出价值。"
+    },
+    {
+      "id": "hdfs-003",
+      "number": 3,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "下列哪一机构将大数据定义为“一种规模大到在获取、存储、管理、分析方面都大大超出了传统数据库软件工具能力范围的数据集合”？",
+      "options": [
+        "A. 维基百科",
+        "B. 麦肯锡全球研究所",
+        "C. 高德纳（Gartner）",
+        "D. 未来学家托夫勒"
+      ],
+      "answer": "B",
+      "explanation": "该定义出自麦肯锡全球研究所。维基百科强调“无法通过人工在合理时间内处理”，高德纳强调“需要新的处理模式”。"
+    },
+    {
+      "id": "hdfs-004",
+      "number": 4,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "企业大数据处理流程中，用于在关系型数据库与HDFS之间进行数据导入与导出的框架是（ ）。",
+      "options": [
+        "A. Flume",
+        "B. Sqoop",
+        "C. Kafka",
+        "D. Hive"
+      ],
+      "answer": "B",
+      "explanation": "Sqoop是SQL-to-Hadoop的缩写，用于RDBMS与HDFS之间的数据导入与导出；Flume用于采集日志，Kafka用于实时数据流。"
+    },
+    {
+      "id": "hdfs-005",
+      "number": 5,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "下列框架中，主要用于动态采集日志文件数据的是（ ）。",
+      "options": [
+        "A. Sqoop",
+        "B. Flume",
+        "C. Hive",
+        "D. Oozie"
+      ],
+      "answer": "B",
+      "explanation": "Flume是日志收集系统，可动态采集日志文件数据流，采集到的数据一份给HDFS做离线分析，一份给Kafka做实时处理。"
+    },
+    {
+      "id": "hdfs-006",
+      "number": 6,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "云计算的核心技术是（ ）。",
+      "options": [
+        "A. 虚拟化技术",
+        "B. 关系型数据库",
+        "C. 网页开发技术",
+        "D. 数据可视化技术"
+      ],
+      "answer": "A",
+      "explanation": "云计算以虚拟化技术为核心，将一台计算机虚拟为多台逻辑计算机，统一管理硬件设施、平台和软件。"
+    },
+    {
+      "id": "hdfs-007",
+      "number": 7,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "用户无需购买服务器和开发软件，直接通过互联网使用服务商提供的成熟软件，这种云计算服务模式属于（ ）。",
+      "options": [
+        "A. IaaS",
+        "B. PaaS",
+        "C. SaaS",
+        "D. DaaS"
+      ],
+      "answer": "C",
+      "explanation": "SaaS（软件即服务）把软件作为服务出租，用户通过互联网直接使用软件，无需本地安装。"
+    },
+    {
+      "id": "hdfs-008",
+      "number": 8,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "物联网中，通过阅读器与标签之间进行非接触式数据通信来识别目标的技术是（ ）。",
+      "options": [
+        "A. 二维码",
+        "B. RFID（射频识别）",
+        "C. 传感器",
+        "D. 云计算"
+      ],
+      "answer": "B",
+      "explanation": "RFID是Radio Frequency Identification的缩写，其原理为阅读器与标签之间进行非接触式的数据通信，达到识别目标的目的。"
+    },
+    {
+      "id": "hdfs-009",
+      "number": 9,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "企业大数据处理流程中，数据清洗之后紧接着的环节通常是（ ）。",
+      "options": [
+        "A. 数据分析",
+        "B. 数据采集",
+        "C. 数据展示",
+        "D. 数据源接入"
+      ],
+      "answer": "A",
+      "explanation": "一般流程为：数据源→数据采集/同步→数据存储→数据清洗→数据分析→数据展示，数据清洗之后是数据分析。"
+    },
+    {
+      "id": "hdfs-010",
+      "number": 10,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "关于大数据、云计算与物联网的关系，下列说法正确的是（ ）。",
+      "options": [
+        "A. 物联网传感器源源不断产生的数据，是大数据的重要数据来源",
+        "B. 三者相互独立，没有任何关联",
+        "C. 云计算只能处理人工录入的数据",
+        "D. 大数据技术无法支撑物联网数据的存储与分析"
+      ],
+      "answer": "A",
+      "explanation": "三者相辅相成：物联网产生的大量数据构成大数据的重要来源，同时物联网需要借助云计算和大数据技术实现数据的存储、分析和处理。"
+    },
+    {
+      "id": "hdfs-011",
+      "number": 11,
+      "type": "multiple",
+      "module": "大数据概述",
+      "question": "大数据普遍认可的4V特征包括（ ）。",
+      "options": [
+        "A. Volume：数据量非常庞大",
+        "B. Variety：数据类型多样化",
+        "C. Velocity：数据增长的速度非常快",
+        "D. Value：数据的价值密度低"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "大数据有4V说法、5V说法甚至6V说法，但Volume、Variety、Velocity、Value四个特征是被普遍认可的。"
+    },
+    {
+      "id": "hdfs-012",
+      "number": 12,
+      "type": "single",
+      "module": "大数据概述",
+      "question": "下列框架中，不属于企业大数据处理流程中“数据采集/同步”常用框架的是（ ）。",
+      "options": [
+        "A. Sqoop",
+        "B. Flume",
+        "C. Kafka",
+        "D. ECharts"
+      ],
+      "answer": "D",
+      "explanation": "Sqoop、Flume、Kafka都是企业大数据处理流程中常用的数据采集/同步框架；ECharts属于数据展示（可视化）工具，不属于数据采集框架。"
+    },
+    {
+      "id": "hdfs-013",
+      "number": 13,
+      "type": "multiple",
+      "module": "大数据概述",
+      "question": "关于云计算，下列说法正确的有（ ）。",
+      "options": [
+        "A. 公有云面向所有注册付费用户提供服务",
+        "B. 私有云只为特定用户提供服务",
+        "C. 混合云综合了公有云和私有云的特点",
+        "D. 云计算以虚拟化技术为核心，通过网络提供可伸缩、廉价的分布式计算能力"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "云计算按种类分为公有云、私有云、混合云；它是以虚拟技术为核心、以出租方式提供IT资源的服务模式。"
+    },
+    {
+      "id": "hdfs-014",
+      "number": 14,
+      "type": "multiple",
+      "module": "大数据概述",
+      "question": "云计算的关键技术包括（ ）。",
+      "options": [
+        "A. 虚拟化",
+        "B. 分布式存储",
+        "C. 分布式计算",
+        "D. 多租户"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "云计算的关键技术包括虚拟化、分布式存储、分布式计算和多租户。"
+    },
+    {
+      "id": "hdfs-015",
+      "number": 15,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 是 Apache 基金会旗下的开源分布式存储与分析计算平台，它主要使用哪种语言开发？",
+      "options": [
+        "A. Java",
+        "B. Python",
+        "C. C++",
+        "D. Go"
+      ],
+      "answer": "A",
+      "explanation": "Hadoop使用Java语言开发，具有很好的跨平台性，可运行在商用（廉价）硬件上。"
+    },
+    {
+      "id": "hdfs-016",
+      "number": 16,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 项目最初起源于下列哪个项目？",
+      "options": [
+        "A. Apache Lucene",
+        "B. Apache Nutch",
+        "C. Apache Hive",
+        "D. Apache Spark"
+      ],
+      "answer": "B",
+      "explanation": "Hadoop起源于Apache Nutch项目（网页爬取工具和搜索引擎系统），该项目在开发中遇到海量网页存储问题，受Google论文启发而产生了NDFS和MapReduce。"
+    },
+    {
+      "id": "hdfs-017",
+      "number": 17,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "2003 年 Google 发表的论文《GFS》主要解决了什么问题？",
+      "options": [
+        "A. 如何快速分析大数据集",
+        "B. 如何存储大数据集",
+        "C. 如何存储非结构化数据表",
+        "D. 如何调度集群资源"
+      ],
+      "answer": "B",
+      "explanation": "《GFS》基于硬盘不够大、单份存储存在安全隐患的问题，提出分布式文件系统的存储思想，解决了如何存储大数据集的问题。"
+    },
+    {
+      "id": "hdfs-018",
+      "number": 18,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Google 于 2004 年发表的《MapReduce》论文，主要解决了（ ）问题。",
+      "options": [
+        "A. 海量数据的存储",
+        "B. 大数据集的快速分析计算",
+        "C. 非结构化数据表的存储",
+        "D. 分布式协调服务"
+      ],
+      "answer": "B",
+      "explanation": "《MapReduce》是基于分布式文件系统的计算分析编程框架模型，体现“移动计算而非移动数据、分而治之”，解决了如何快速分析大数据集的问题。"
+    },
+    {
+      "id": "hdfs-019",
+      "number": 19,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "针对传统关系型数据库不适合存储非结构化数据的缺点，Google 于 2006 年发表的论文是（ ）。",
+      "options": [
+        "A. GFS",
+        "B. MapReduce",
+        "C. BigTable",
+        "D. Hadoop"
+      ],
+      "answer": "C",
+      "explanation": "2006年发表的《BigTable》提出了另一种适合存储大数据集的解决方案，面向非结构化数据存储。"
+    },
+    {
+      "id": "hdfs-020",
+      "number": 20,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 在哪一年成为 Apache 的顶级项目？",
+      "options": [
+        "A. 2006 年",
+        "B. 2007 年",
+        "C. 2008 年",
+        "D. 2009 年"
+      ],
+      "answer": "C",
+      "explanation": "2006年NDFS和MapReduce被移出Nutch形成独立子项目Hadoop；2008年Hadoop成为Apache的顶级项目。"
+    },
+    {
+      "id": "hdfs-021",
+      "number": 21,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 的官方网站地址是（ ）。",
+      "options": [
+        "A. `hadoop.apache.org`",
+        "B. `www.hadoop.com`",
+        "C. `hadoop.apache.com`",
+        "D. `www.apache.org/hadoop`"
+      ],
+      "answer": "A",
+      "explanation": "Apache顶级项目的官网地址始终是“项目名.apache.org”，因此Hadoop官网为hadoop.apache.org。"
+    },
+    {
+      "id": "hdfs-022",
+      "number": 22,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "在 Hadoop 2.0 以后的模块中，负责作业调度和资源管理的是（ ）。",
+      "options": [
+        "A. HDFS",
+        "B. MapReduce",
+        "C. YARN",
+        "D. Hadoop Common"
+      ],
+      "answer": "C",
+      "explanation": "Hadoop 2.0以后的四个模块为Common（通用组件）、HDFS（分布式文件系统）、YARN（作业调度和资源管理框架）、MapReduce（并行计算处理框架）。"
+    },
+    {
+      "id": "hdfs-023",
+      "number": 23,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 3.0 新增的、提供对象存储机制的模块是（ ）。",
+      "options": [
+        "A. Hadoop Ozone",
+        "B. Hadoop Submarine",
+        "C. Hadoop YARN",
+        "D. Hadoop Common"
+      ],
+      "answer": "A",
+      "explanation": "Hadoop 3.0新扩展了两个模块：Hadoop Ozone（对象存储机制）和Hadoop Submarine（机器学习引擎）。"
+    },
+    {
+      "id": "hdfs-024",
+      "number": 24,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 生态系统中，提供类 SQL 查询语言 HiveQL、可将 SQL 语句转换为 MapReduce 任务运行的数据仓库工具是（ ）。",
+      "options": [
+        "A. HBase",
+        "B. Hive",
+        "C. Pig",
+        "D. Spark"
+      ],
+      "answer": "B",
+      "explanation": "Hive是数据仓库基础架构，可将结构化数据文件映射为数据库表，提供类SQL的HiveQL查询，并将SQL转换为MapReduce任务运行。"
+    },
+    {
+      "id": "hdfs-025",
+      "number": 25,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 生态系统中，为分布式应用提供一致性协调服务（配置维护、分布式同步、组服务等）的组件是（ ）。",
+      "options": [
+        "A. ZooKeeper",
+        "B. Kafka",
+        "C. Flume",
+        "D. Sqoop"
+      ],
+      "answer": "A",
+      "explanation": "ZooKeeper是面向分布式应用程序的高性能协调服务，是Hadoop和HBase的重要组件，提供配置维护、域名服务、分布式同步、组服务等功能。"
+    },
+    {
+      "id": "hdfs-026",
+      "number": 26,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 生态系统中，用于协调和调度多个 MapReduce 作业执行的工作流调度器是（ ）。",
+      "options": [
+        "A. Oozie",
+        "B. Tez",
+        "C. Mahout",
+        "D. Chukwa"
+      ],
+      "answer": "A",
+      "explanation": "Oozie是集成于Hadoop栈的可扩展工作体系，用于协调多个MapReduce作业的执行，可基于数据定时和数据出现等外部事件触发。"
+    },
+    {
+      "id": "hdfs-027",
+      "number": 27,
+      "type": "multiple",
+      "module": "Hadoop 概述",
+      "question": "Hadoop 2.0 以后的四个核心模块包括（ ）。",
+      "options": [
+        "A. Hadoop Common",
+        "B. HDFS（Hadoop Distributed File System）",
+        "C. Hadoop YARN",
+        "D. Hadoop MapReduce"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "Hadoop 2.0以后的四个模块为Common、HDFS、YARN、MapReduce；Ozone和Submarine是Hadoop 3.0新增的模块。"
+    },
+    {
+      "id": "hdfs-028",
+      "number": 28,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "下列关于 Hadoop 发行版的说法，错误的是（ ）。",
+      "options": [
+        "A. Apache Hadoop 是社区版，开源免费、社区活跃，适合学习阶段使用",
+        "B. Cloudera 的 CDH 是较成型的商业发行版本，有免费版和收费版",
+        "C. Hortonworks 的 HDP 完全开源，安装方便，提供直观的安装界面和配置工具",
+        "D. Hadoop 只有 Apache 一个发行版，不存在商业版本"
+      ],
+      "answer": "D",
+      "explanation": "除Apache社区版外，Cloudera（CDH）、Hortonworks（HDP）、MapR、华为、DKHadoop等都提供了商业发行版，主要提供更专业的技术支持，D项错误。"
+    },
+    {
+      "id": "hdfs-029",
+      "number": 29,
+      "type": "single",
+      "module": "Hadoop 概述",
+      "question": "下列关于 Google 三篇论文的说法，错误的是（ ）。",
+      "options": [
+        "A. 《GFS》提出了分布式文件系统用于存储大数据的理论思想",
+        "B. 《MapReduce》是分布式计算分析的编程框架模型",
+        "C. 《BigTable》面向传统关系型数据库不适合存储的非结构化数据",
+        "D. 三篇论文均发表于 2003 年"
+      ],
+      "answer": "D",
+      "explanation": "《GFS》发表于2003年，《MapReduce》发表于2004年，《BigTable》发表于2006年，三篇论文并非都发表于2003年，D项错误。"
+    },
+    {
+      "id": "hdfs-030",
+      "number": 30,
+      "type": "multiple",
+      "module": "Hadoop 概述",
+      "question": "关于 Hadoop 生态组件，下列说法正确的有（ ）。",
+      "options": [
+        "A. HBase 是基于列的、适合非结构化数据存储的分布式数据库",
+        "B. Flume 是 Cloudera 开源的日志收集系统，具有分布式、高可靠、高容错的特点",
+        "C. Sqoop 主要用于传统数据库与 Hadoop 之间传输数据",
+        "D. Kafka 由 LinkedIn 开源，主要用于处理活跃的流式数据"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "四项描述分别对应HBase、Flume、Sqoop、Kafka在Hadoop生态系统中的定位，均正确。"
+    },
+    {
+      "id": "hdfs-031",
+      "number": 31,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "Hadoop 本地模式（standalone）使用的文件系统是（ ）。",
+      "options": [
+        "A. HDFS",
+        "B. 本地文件系统",
+        "C. 对象存储",
+        "D. 关系型数据库"
+      ],
+      "answer": "B",
+      "explanation": "本地模式运行在单台机器上，没有分布式的思想，使用的是本地文件系统，主要用于调试MapReduce程序的逻辑。"
+    },
+    {
+      "id": "hdfs-032",
+      "number": 32,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "关于伪分布式模式，下列说法正确的是（ ）。",
+      "options": [
+        "A. 需要至少三台机器才能搭建",
+        "B. 相关守护进程都运行在同一台机器上，是独立的 Java 进程",
+        "C. 不使用分布式的存储和计算思想",
+        "D. 只能运行 WordCount 程序"
+      ],
+      "answer": "B",
+      "explanation": "伪分布式只需要一台机器，但具有完整的分布式存储和分布式计算思想，只是各守护进程都运行在同一台机器上，是独立的Java进程，即只有一个节点的分布式集群。"
+    },
+    {
+      "id": "hdfs-033",
+      "number": 33,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "完全分布式集群部署时，NameNode 一般建议（ ）。",
+      "options": [
+        "A. 与 DataNode 部署在同一台机器上",
+        "B. 单独部署在一台硬件性能较好的机器上",
+        "C. 部署在任意一台 DataNode 节点上",
+        "D. 与 SecondaryNameNode 部署在同一台机器上"
+      ],
+      "answer": "B",
+      "explanation": "NameNode应尽可能单独部署在一台硬件性能较好的机器中；SecondaryNameNode最好不要和NameNode在同一台机器上。"
+    },
+    {
+      "id": "hdfs-034",
+      "number": 34,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "配置好 JDK 环境变量后，使 `/etc/profile` 修改立即生效的命令是（ ）。",
+      "options": [
+        "A. `source /etc/profile`",
+        "B. `java -version`",
+        "C. `reboot`",
+        "D. `profile start`"
+      ],
+      "answer": "A",
+      "explanation": "修改/etc/profile后需要执行source /etc/profile重新引导，使环境变量生效，再用java -version验证。"
+    },
+    {
+      "id": "hdfs-035",
+      "number": 35,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "Hadoop 3.x 中，`core-site.xml` 里 `fs.defaultFS` 配置 NameNode 地址时，常用的默认端口是（ ）。",
+      "options": [
+        "A. 9000",
+        "B. 8020",
+        "C. 9820",
+        "D. 9870"
+      ],
+      "answer": "C",
+      "explanation": "Hadoop 1.x默认端口9000，2.x默认端口8020，3.x默认端口9820。"
+    },
+    {
+      "id": "hdfs-036",
+      "number": 36,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "Hadoop 3.x 中，NameNode 的 Web UI 默认访问端口是（ ）。",
+      "options": [
+        "A. 9870",
+        "B. 9868",
+        "C. 9820",
+        "D. 8088"
+      ],
+      "answer": "A",
+      "explanation": "Hadoop 3.x中NameNode的HTTP地址默认端口为9870，SecondaryNameNode的HTTP端口为9868。"
+    },
+    {
+      "id": "hdfs-037",
+      "number": 37,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "伪分布式模式下，`hdfs-site.xml` 中 `dfs.replication` 通常设置为（ ）。",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 3"
+      ],
+      "answer": "B",
+      "explanation": "伪分布式只有一个DataNode，副本数配置为1；完全分布式集群通常配置为3。"
+    },
+    {
+      "id": "hdfs-038",
+      "number": 38,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "格式化 HDFS 集群的命令是（ ）。",
+      "options": [
+        "A. `hdfs namenode -format`",
+        "B. `hdfs dfs -format`",
+        "C. `start-dfs.sh`",
+        "D. `hdfs datanode -format`"
+      ],
+      "answer": "A",
+      "explanation": "格式化集群使用hdfs namenode -format；格式化前需保证core-site.xml中hadoop.tmp.dir指定的路径不存在数据。"
+    },
+    {
+      "id": "hdfs-039",
+      "number": 39,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "启动 HDFS 集群所有进程（NameNode、DataNode、SecondaryNameNode）的命令是（ ）。",
+      "options": [
+        "A. `start-all.sh`",
+        "B. `start-dfs.sh`",
+        "C. `start-yarn.sh`",
+        "D. `hdfs --daemon start`"
+      ],
+      "answer": "B",
+      "explanation": "start-dfs.sh用于启动HDFS所有进程，stop-dfs.sh用于停止；start-yarn.sh启动YARN。"
+    },
+    {
+      "id": "hdfs-040",
+      "number": 40,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "启动集群后执行 `jps` 看不到 DataNode 进程，下列最可能的原因是（ ）。",
+      "options": [
+        "A. 重复格式化时没有删除 `hadoop.tmp.dir` 目录下的数据",
+        "B. 没有启动 YARN",
+        "C. 没有安装 Hive",
+        "D. 没有配置 ZooKeeper"
+      ],
+      "answer": "A",
+      "explanation": "重新格式化时若忘记删除${hadoop.tmp.dir}目录下的内容，会造成DataNode的唯一标识符不在新集群中，导致DataNode无法启动。"
+    },
+    {
+      "id": "hdfs-041",
+      "number": 41,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "日志文件 `hadoop-root-namenode-qianfeng01.log` 表示（ ）。",
+      "options": [
+        "A. qianfeng01 节点上 NameNode 的日志",
+        "B. qianfeng01 节点上 DataNode 的日志",
+        "C. root 用户的系统登录日志",
+        "D. Hadoop 安装包的下载日志"
+      ],
+      "answer": "A",
+      "explanation": "HDFS日志位于$HADOOP_HOME/logs，命名格式为hadoop-username-daemon-host.log，该文件即qianfeng01节点上NameNode的日志。"
+    },
+    {
+      "id": "hdfs-042",
+      "number": 42,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "在完全分布式集群中，`workers` 文件的作用是（ ）。",
+      "options": [
+        "A. 指定运行 DataNode 的节点列表",
+        "B. 配置 NameNode 的端口",
+        "C. 配置数据块的副本数",
+        "D. 配置日志的输出级别"
+      ],
+      "answer": "A",
+      "explanation": "workers文件中每行写一个主机名，列出由哪些节点运行DataNode；启动脚本会读取该文件在这些节点上启动DataNode。"
+    },
+    {
+      "id": "hdfs-043",
+      "number": 43,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "在 qianfeng04 节点上单独启动 DataNode 进程的命令是（ ）。",
+      "options": [
+        "A. `hdfs --daemon start datanode`",
+        "B. `start-dfs.sh`",
+        "C. `hdfs namenode -format`",
+        "D. `hdfs dfs -start datanode`"
+      ],
+      "answer": "A",
+      "explanation": "hdfs --daemon start/stop 可单独启动或停止某个守护进程，如hdfs --daemon start datanode。"
+    },
+    {
+      "id": "hdfs-044",
+      "number": 44,
+      "type": "multiple",
+      "module": "Hadoop 安装部署",
+      "question": "搭建 Hadoop 完全分布式集群前，需要完成的准备工作包括（ ）。",
+      "options": [
+        "A. 关闭三台机器的防火墙",
+        "B. 配置静态 IP 与主机名，并在 `/etc/hosts` 中配置 IP 与主机名的映射",
+        "C. 配置节点间的免密登录",
+        "D. 保证所有机器时间同步"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "集群搭建准备包括：关闭防火墙、保证网络畅通（NAT模式、静态IP、主机名）、配置hosts映射、配置免密登录、时间同步、配置JDK和Hadoop环境变量。"
+    },
+    {
+      "id": "hdfs-045",
+      "number": 45,
+      "type": "multiple",
+      "module": "Hadoop 安装部署",
+      "question": "下列属性中，需要在 `core-site.xml` 中配置的有（ ）。",
+      "options": [
+        "A. `fs.defaultFS`",
+        "B. `hadoop.tmp.dir`",
+        "C. `dfs.replication`",
+        "D. `dfs.namenode.http-address`"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "core-site.xml中配置fs.defaultFS（指定NameNode地址）和hadoop.tmp.dir（HDFS基础路径）；dfs.replication和dfs.namenode.http-address在hdfs-site.xml中配置。"
+    },
+    {
+      "id": "hdfs-046",
+      "number": 46,
+      "type": "single",
+      "module": "Hadoop 安装部署",
+      "question": "下列不属于集群搭建过程中常见故障原因的是（ ）。",
+      "options": [
+        "A. 防火墙未关闭",
+        "B. `/etc/hosts` 中的映射关系填写错误",
+        "C. 免密登录认证异常",
+        "D. 把 NameNode 部署在性能较好的机器上"
+      ],
+      "answer": "D",
+      "explanation": "格式化集群时报错的常见原因有：当前用户使用不当、/etc/hosts映射错误、免密登录异常、JDK环境变量配置错误、防火墙未关闭；把NameNode部署在性能较好的机器上是推荐做法，不是故障原因。"
+    },
+    {
+      "id": "hdfs-047",
+      "number": 47,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "HDFS Shell 操作的主命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs`",
+        "B. `hdfs shell`",
+        "C. `hadoop hdfs`",
+        "D. `dfs -ls`"
+      ],
+      "answer": "A",
+      "explanation": "HDFS的Shell操作主命令都是hdfs dfs，其他具体操作直接向后拼接即可，如hdfs dfs -ls /。"
+    },
+    {
+      "id": "hdfs-048",
+      "number": 48,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "在 HDFS 上创建多级目录 `/data/a/b/c` 的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -mkdir /data/a/b/c`",
+        "B. `hdfs dfs -mkdir -p /data/a/b/c`",
+        "C. `hdfs dfs -touchz /data/a/b/c`",
+        "D. `hdfs dfs -ls /data/a/b/c`"
+      ],
+      "answer": "B",
+      "explanation": "-mkdir用于创建目录，-p参数支持多层级创建，父目录不存在时会一并创建。"
+    },
+    {
+      "id": "hdfs-049",
+      "number": 49,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "将本地文件 `/root/a.txt` 上传到 HDFS 的 `/data/` 目录下，正确的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -put /root/a.txt /data/`",
+        "B. `hdfs dfs -get /root/a.txt /data/`",
+        "C. `hdfs dfs -cat /root/a.txt /data/`",
+        "D. `hdfs dfs -cp /root/a.txt /data/`"
+      ],
+      "answer": "A",
+      "explanation": "-put用于将本地文件系统的文件上传到分布式文件系统，格式为hdfs dfs -put /本地文件 /分布式路径。"
+    },
+    {
+      "id": "hdfs-050",
+      "number": 50,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "将本地文件上传到 HDFS 后，同时删除本地源文件的命令是（ ）。",
+      "options": [
+        "A. `-put`",
+        "B. `-copyFromLocal`",
+        "C. `-moveFromLocal`",
+        "D. `-appendToFile`"
+      ],
+      "answer": "C",
+      "explanation": "-moveFromLocal把本地文件上传到HDFS后会删除本地源文件，相当于“移动”；-put和-copyFromLocal会保留本地文件。"
+    },
+    {
+      "id": "hdfs-051",
+      "number": 51,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "递归查看 HDFS 根目录下所有目录和文件的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -ls /`",
+        "B. `hdfs dfs -ls -R /`",
+        "C. `hdfs dfs -count /`",
+        "D. `hdfs dfs -du -s /`"
+      ],
+      "answer": "B",
+      "explanation": "-ls -R 会递归列出目录及其所有子目录中的内容。"
+    },
+    {
+      "id": "hdfs-052",
+      "number": 52,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "查看 HDFS 上 `/xxx.txt` 文件内容的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -cat /xxx.txt`",
+        "B. `hdfs dfs -ls /xxx.txt`",
+        "C. `hdfs dfs -test /xxx.txt`",
+        "D. `hdfs dfs -stat /xxx.txt`"
+      ],
+      "answer": "A",
+      "explanation": "-cat用于查看分布式文件系统上的文件内容；-ls查看目录内容，-stat查看文件属性。"
+    },
+    {
+      "id": "hdfs-053",
+      "number": 53,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "将 HDFS 上的文件 `/file02` 下载到本地当前目录，可使用的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -get /file02 ./file02`",
+        "B. `hdfs dfs -put /file02 ./file02`",
+        "C. `hdfs dfs -mv /file02 ./file02`",
+        "D. `hdfs dfs -cat /file02 ./file02`"
+      ],
+      "answer": "A",
+      "explanation": "-get用于将HDFS文件下载到本地，同-copyToLocal；-put是上传。"
+    },
+    {
+      "id": "hdfs-054",
+      "number": 54,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "将 HDFS 上多个文件合并下载到本地一个文件中，应使用（ ）命令。",
+      "options": [
+        "A. `-getmerge`",
+        "B. `-get`",
+        "C. `-cat`",
+        "D. `-copyToLocal`"
+      ],
+      "answer": "A",
+      "explanation": "-getmerge用于合并下载，格式为hdfs dfs -getmerge <src> <localdst>，可加-nl参数。"
+    },
+    {
+      "id": "hdfs-055",
+      "number": 55,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "删除 HDFS 上非空目录 `/year` 的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -rm /year`",
+        "B. `hdfs dfs -rm -r /year`",
+        "C. `hdfs dfs -rmdir /year`",
+        "D. `hdfs dfs -del /year`"
+      ],
+      "answer": "B",
+      "explanation": "删除文件夹需要加-r（或-R）参数；-rmdir只能删除空目录。"
+    },
+    {
+      "id": "hdfs-056",
+      "number": 56,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "关于 `hdfs dfs -rmdir` 命令，下列说法正确的是（ ）。",
+      "options": [
+        "A. 可以删除任意目录及其中的内容",
+        "B. 只能删除空目录，非空目录必须使用 `-rm -r` 删除",
+        "C. 删除后文件进入回收站，不可恢复",
+        "D. 与 `-rm -r` 的功能完全相同"
+      ],
+      "answer": "B",
+      "explanation": "-rmdir要求必须是空文件夹，如果非空必须使用-rm -r删除。"
+    },
+    {
+      "id": "hdfs-057",
+      "number": 57,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "删除 HDFS 上的文件时，希望不放入回收站而直接删除，应添加的参数是（ ）。",
+      "options": [
+        "A. `-f`",
+        "B. `-skipTrash`",
+        "C. `-r`",
+        "D. `-expunge`"
+      ],
+      "answer": "B",
+      "explanation": "启用回收站后，-rm会先把文件移动到回收站；加-skipTrash可直接删除，不进入回收站。"
+    },
+    {
+      "id": "hdfs-058",
+      "number": 58,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "在 HDFS 上创建一个空文件的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -touchz /hadooptest.txt`",
+        "B. `hdfs dfs -mkdir /hadooptest.txt`",
+        "C. `hdfs dfs -create /hadooptest.txt`",
+        "D. `hdfs dfs -echo \"\" /hadooptest.txt`"
+      ],
+      "answer": "A",
+      "explanation": "-touchz用于创建空文件；-mkdir创建的是目录。"
+    },
+    {
+      "id": "hdfs-059",
+      "number": 59,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "将本地文件 `order2` 的内容追加到 HDFS 文件 `/year/month/day/order` 的末尾，应使用（ ）命令。",
+      "options": [
+        "A. `-appendToFile`",
+        "B. `-put`",
+        "C. `-getmerge`",
+        "D. `-cp`"
+      ],
+      "answer": "A",
+      "explanation": "格式为hdfs dfs -appendToFile 本地文件 hdfs上的文件；HDFS只支持向文件末尾追加内容。"
+    },
+    {
+      "id": "hdfs-060",
+      "number": 60,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "将 HDFS 上 `/input` 目录的副本数设置为 3，应使用的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfs -setrep 3 /input`",
+        "B. `hdfs dfs -chmod 3 /input`",
+        "C. `hdfs dfs -repl 3 /input`",
+        "D. `hdfs dfs -count 3 /input`"
+      ],
+      "answer": "A",
+      "explanation": "-setrep用于修改文件副本数量，格式为hdfs dfs -setrep [-R] <rep> <path>。"
+    },
+    {
+      "id": "hdfs-061",
+      "number": 61,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "判断 HDFS 路径 `/shelldata` 是否为目录，可使用（ ）命令。",
+      "options": [
+        "A. `hdfs dfs -test -d /shelldata`",
+        "B. `hdfs dfs -test -e /shelldata`",
+        "C. `hdfs dfs -test -z /shelldata`",
+        "D. `hdfs dfs -stat /shelldata`"
+      ],
+      "answer": "A",
+      "explanation": "-test -d判断是否为目录（是返回0），-e判断文件是否存在，-z判断文件是否为空。"
+    },
+    {
+      "id": "hdfs-062",
+      "number": 62,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "使用 `hdfs dfs -stat` 命令查看文件属性时，若不指定 format，默认打印的是（ ）。",
+      "options": [
+        "A. 文件大小",
+        "B. 文件名",
+        "C. 创建时间",
+        "D. 副本数"
+      ],
+      "answer": "C",
+      "explanation": "当使用-stat命令但不指定format时，只打印创建时间，相当于%y。"
+    },
+    {
+      "id": "hdfs-063",
+      "number": 63,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "HDFS 回收站功能由 `core-site.xml` 中的 `fs.trash.interval` 属性控制，该属性的单位是（ ）。",
+      "options": [
+        "A. 秒",
+        "B. 分钟",
+        "C. 小时",
+        "D. 天"
+      ],
+      "answer": "B",
+      "explanation": "fs.trash.interval表示检查点删除的时间间隔，单位是分钟，设置为0表示不启用回收站。"
+    },
+    {
+      "id": "hdfs-064",
+      "number": 64,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "关于 HDFS 上文件的修改操作，下列说法正确的是（ ）。",
+      "options": [
+        "A. 可以在文件任意位置插入、删除、修改数据",
+        "B. 只支持在文件末尾追加内容，不支持在中间随意增删改",
+        "C. 支持多用户并发写入同一个文件",
+        "D. 可以直接修改文件中间某一行的数据"
+      ],
+      "answer": "B",
+      "explanation": "HDFS上的文件不允许进行数据插入、删除、修改操作，只支持向文件末尾追加内容（-appendToFile）。"
+    },
+    {
+      "id": "hdfs-065",
+      "number": 65,
+      "type": "multiple",
+      "module": "HDFS 的 Shell 操作",
+      "question": "下列命令中，可以将本地文件上传到 HDFS 的有（ ）。",
+      "options": [
+        "A. `-put`",
+        "B. `-copyFromLocal`",
+        "C. `-moveFromLocal`",
+        "D. `-get`"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "-put、-copyFromLocal、-moveFromLocal都可以把本地文件上传到HDFS，其中-moveFromLocal上传后会删除本地源文件；-get是下载。"
+    },
+    {
+      "id": "hdfs-066",
+      "number": 66,
+      "type": "multiple",
+      "module": "HDFS 的 Shell 操作",
+      "question": "下列命令中，可以将 HDFS 文件下载到本地的有（ ）。",
+      "options": [
+        "A. `-get`",
+        "B. `-copyToLocal`",
+        "C. `-getmerge`",
+        "D. `-put`"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "-get与-copyToLocal用法相同，用于下载；-getmerge用于合并下载；-put是上传。"
+    },
+    {
+      "id": "hdfs-067",
+      "number": 67,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "使用 `hdfs dfs -stat` 命令时，用于打印 block 大小的 format 占位符是（ ）。",
+      "options": [
+        "A. `%b`",
+        "B. `%n`",
+        "C. `%o`",
+        "D. `%r`"
+      ],
+      "answer": "C",
+      "explanation": "-stat的format中，%b打印文件大小，%n打印文件名，%o打印block的size，%r打印副本数。"
+    },
+    {
+      "id": "hdfs-068",
+      "number": 68,
+      "type": "single",
+      "module": "HDFS 的 Shell 操作",
+      "question": "`hdfs dfs -test` 命令支持的参数不包括（ ）。",
+      "options": [
+        "A. `-e`：文件是否存在",
+        "B. `-z`：文件是否为空",
+        "C. `-d`：是否是目录",
+        "D. `-x`：文件是否可执行"
+      ],
+      "answer": "D",
+      "explanation": "-test支持-[defsz]参数：-e存在返回0，-z为空返回0，-d是目录返回0，-f是文件，-s大小大于0；不支持-x参数。"
+    },
+    {
+      "id": "hdfs-069",
+      "number": 69,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "HDFS 中文件存储的最小单位是（ ）。",
+      "options": [
+        "A. 块（Block）",
+        "B. 字节",
+        "C. 文件",
+        "D. 目录"
+      ],
+      "answer": "A",
+      "explanation": "块是HDFS系统当中的最小存储单位，HDFS上的文件会被拆分成多个块，每个块作为独立单元进行存储。"
+    },
+    {
+      "id": "hdfs-070",
+      "number": 70,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "Hadoop 2.x 及以后版本中，HDFS 默认的块大小是（ ）。",
+      "options": [
+        "A. 32MB",
+        "B. 64MB",
+        "C. 128MB",
+        "D. 256MB"
+      ],
+      "answer": "C",
+      "explanation": "Hadoop 2.0中默认块大小为128MB，Hadoop 1.x中为64MB。"
+    },
+    {
+      "id": "hdfs-071",
+      "number": 71,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "Hadoop 1.x 中，HDFS 默认的块大小是（ ）。",
+      "options": [
+        "A. 32MB",
+        "B. 64MB",
+        "C. 128MB",
+        "D. 256MB"
+      ],
+      "answer": "B",
+      "explanation": "Hadoop 1.x的块大小为64MB，Hadoop 2.0以后默认128MB。"
+    },
+    {
+      "id": "hdfs-072",
+      "number": 72,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "HDFS 系统会保证一个块存储在（ ）个数据节点上。",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 与副本数相同"
+      ],
+      "answer": "A",
+      "explanation": "多个块存放在不同的DataNode上，整个过程中HDFS系统会保证一个块存储在一个数据节点上（该块的多个副本再分布在不同节点）。"
+    },
+    {
+      "id": "hdfs-073",
+      "number": 73,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "一个 300MB 的文件按 128MB 的块大小存储，最后一个块（ ）。",
+      "options": [
+        "A. 也占满 128MB 的空间",
+        "B. 实际只占用剩余数据的大小，不占据整个块空间",
+        "C. 无法存储，需要先扩容",
+        "D. 会被平均拆分到前两个块中"
+      ],
+      "answer": "B",
+      "explanation": "如果文件大小或文件的最后一个块没有达到128MB，则不会占据整个块空间。300MB=128+128+44MB，最后一块实际只占44MB。"
+    },
+    {
+      "id": "hdfs-074",
+      "number": 74,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "HDFS 的块大小远远大于传统文件系统，主要目的是（ ）。",
+      "options": [
+        "A. 减少副本数量",
+        "B. 最小化寻址开销时间",
+        "C. 提高网络带宽",
+        "D. 方便修改文件中间的内容"
+      ],
+      "answer": "B",
+      "explanation": "块大小设计得较大，是为了最小化寻址开销时间，同时减少元数据数量、节省内存使用率。"
+    },
+    {
+      "id": "hdfs-075",
+      "number": 75,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "在 NameNode 内存中，一个块（Block）的元数据大约占用（ ）字节。",
+      "options": [
+        "A. 50",
+        "B. 100",
+        "C. 150",
+        "D. 500"
+      ],
+      "answer": "C",
+      "explanation": "一个块的元数据大约150个字节，1亿个块不论大小都会占用约20G内存，因此HDFS不适合存储小文件。"
+    },
+    {
+      "id": "hdfs-076",
+      "number": 76,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "在 `hdfs-site.xml` 中，配置 HDFS 默认块大小的属性是（ ）。",
+      "options": [
+        "A. `dfs.blocksize`",
+        "B. `dfs.replication`",
+        "C. `dfs.datanode.data.dir`",
+        "D. `dfs.namenode.fs-limits.min-block-size`"
+      ],
+      "answer": "A",
+      "explanation": "dfs.blocksize配置默认块大小，默认值为134217728（即128MB）；dfs.replication配置副本数。"
+    },
+    {
+      "id": "hdfs-077",
+      "number": 77,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "HDFS 中数据块在 DataNode 本地文件系统上的存储位置，由下列哪个属性决定？",
+      "options": [
+        "A. `dfs.datanode.data.dir`",
+        "B. `dfs.namenode.http-address`",
+        "C. `fs.defaultFS`",
+        "D. `dfs.replication`"
+      ],
+      "answer": "A",
+      "explanation": "dfs.datanode.data.dir确定DFS数据节点应该将块存储在本地文件系统的何处，默认file://${hadoop.tmp.dir}/dfs/data。"
+    },
+    {
+      "id": "hdfs-078",
+      "number": 78,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "HDFS 不适合存储大量小文件，主要原因是（ ）。",
+      "options": [
+        "A. 小文件无法被切分成块",
+        "B. 大量小文件对应的块元数据会占用 NameNode 大量内存",
+        "C. 小文件的读取速度太快",
+        "D. 小文件不能设置副本"
+      ],
+      "answer": "B",
+      "explanation": "无论文件大小，一个块都要在内存中占用约150字节的元数据。同样存储1PB数据，1MB小文件占用约150G内存，而128MB大文件仅约1.17G。"
+    },
+    {
+      "id": "hdfs-079",
+      "number": 79,
+      "type": "single",
+      "module": "HDFS 的块",
+      "question": "下列哪一项不属于 HDFS 的缺点？",
+      "options": [
+        "A. 不适合低延迟数据访问",
+        "B. 不适合小文件存取",
+        "C. 不支持并发写入和文件随机修改",
+        "D. 只能运行在昂贵的大型机上"
+      ],
+      "answer": "D",
+      "explanation": "HDFS可以构建在廉价机器上、成本低，这是其优点；其缺点是不适合低延迟访问、不适合小文件、不适合并发写入与随机修改。"
+    },
+    {
+      "id": "hdfs-080",
+      "number": 80,
+      "type": "multiple",
+      "module": "HDFS 的块",
+      "question": "HDFS 的优点包括（ ）。",
+      "options": [
+        "A. 高容错性，数据自动保存多个副本，副本丢失后自动恢复",
+        "B. 适合存储 GB、TB 甚至 PB 级的大数据集",
+        "C. 一次写入、多次读取，保证数据一致性与安全性",
+        "D. 构建成本低，可以构建在廉价机器上"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "HDFS的优点包括高容错性、适合大数据集、一次写入多次读取、构建成本低、可移植性好、高效性、高可靠性。"
+    },
+    {
+      "id": "hdfs-081",
+      "number": 81,
+      "type": "multiple",
+      "module": "HDFS 的块",
+      "question": "关于 HDFS 的块，下列说法正确的有（ ）。",
+      "options": [
+        "A. 块的大小是固定的",
+        "B. 块大小可以通过 `dfs.blocksize` 配置",
+        "C. 文件最后一个块不足 128MB 时不占据整个块空间",
+        "D. 块是 HDFS 的最小存储单位"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "HDFS引入块的概念且块大小固定，可根据实际需求通过dfs.blocksize自定义；块是最小存储单位，最后一块未满时不占满整个块空间。"
+    },
+    {
+      "id": "hdfs-082",
+      "number": 82,
+      "type": "multiple",
+      "module": "HDFS 的块",
+      "question": "HDFS 的缺点包括（ ）。",
+      "options": [
+        "A. 不适合做低延迟的数据访问",
+        "B. 不适合大量小文件的存取",
+        "C. 不适合并发写入与文件随机修改",
+        "D. 硬件成本高，无法运行在廉价机器上"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "HDFS的设计以高吞吐率为目标，以高延迟为代价；小文件消耗大量元数据内存；文件只能有一个写者、仅支持append。HDFS可构建在廉价机器上，成本低，D错误。"
+    },
+    {
+      "id": "hdfs-083",
+      "number": 83,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "HDFS 采用的主从结构模型是（ ）。",
+      "options": [
+        "A. master/slaves",
+        "B. peer-to-peer",
+        "C. 环形结构",
+        "D. 总线结构"
+      ],
+      "answer": "A",
+      "explanation": "HDFS采用master/slaves主从结构模型管理数据，主要由Client、NameNode、DataNode和SecondaryNameNode四部分组成。"
+    },
+    {
+      "id": "hdfs-084",
+      "number": 84,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "一个 HDFS 集群中（不考虑 HA 情况），NameNode 的数量是（ ）。",
+      "options": [
+        "A. 1 个",
+        "B. 2 个",
+        "C. 3 个",
+        "D. 与 DataNode 数量相同"
+      ],
+      "answer": "A",
+      "explanation": "HDFS集群中只有唯一的一个NameNode（HA除外），负责所有元数据的管理工作，集群包括一个NameNode和若干DataNode。"
+    },
+    {
+      "id": "hdfs-085",
+      "number": 85,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "负责管理 HDFS 命名空间、在内存中维护元数据的节点是（ ）。",
+      "options": [
+        "A. NameNode",
+        "B. DataNode",
+        "C. SecondaryNameNode",
+        "D. Client"
+      ],
+      "answer": "A",
+      "explanation": "NameNode是一个中心服务器，负责管理文件系统的命名空间，在内存中维护命名空间的最新状态，并用fsimage和edit持久化备份。"
+    },
+    {
+      "id": "hdfs-086",
+      "number": 86,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "真正负责存储数据块、执行数据块读写操作的节点是（ ）。",
+      "options": [
+        "A. NameNode",
+        "B. DataNode",
+        "C. SecondaryNameNode",
+        "D. Client"
+      ],
+      "answer": "B",
+      "explanation": "DataNode负责管理客户端的读写请求，在NameNode的统一调度下进行数据块的创建、删除和复制，数据块保存在DataNode本地的Linux文件系统中。"
+    },
+    {
+      "id": "hdfs-087",
+      "number": 87,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "在 HDFS 中，周期性帮助 NameNode 合并 fsimage 和 edits 文件的节点是（ ）。",
+      "options": [
+        "A. DataNode",
+        "B. SecondaryNameNode",
+        "C. Client",
+        "D. ResourceManager"
+      ],
+      "answer": "B",
+      "explanation": "SecondaryNameNode辅助NameNode进行fsimage和editlog的合并，减小editlog文件大小，缩短下次NameNode的重启时间。"
+    },
+    {
+      "id": "hdfs-088",
+      "number": 88,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "关于 SecondaryNameNode，下列说法正确的是（ ）。",
+      "options": [
+        "A. 它是 NameNode 的实时热备份，NameNode 宕机后可立即接管",
+        "B. 它不能实时同步，不能作为热备份节点",
+        "C. 它负责存储真正的数据块",
+        "D. 它负责处理客户端的读写请求"
+      ],
+      "answer": "B",
+      "explanation": "SecondaryNameNode帮助NameNode合并fsimage和edits文件，但不能实时同步，不能作为热备份节点。"
+    },
+    {
+      "id": "hdfs-089",
+      "number": 89,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "DataNode 默认每隔（ ）秒向 NameNode 发送一次心跳。",
+      "options": [
+        "A. 1",
+        "B. 3",
+        "C. 10",
+        "D. 30"
+      ],
+      "answer": "B",
+      "explanation": "DataNode会定期向NameNode发送心跳，报告自己的状态，默认间隔为3秒。"
+    },
+    {
+      "id": "hdfs-090",
+      "number": 90,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "fsimage 文件是（ ）。",
+      "options": [
+        "A. 记录客户端更新操作的日志文件",
+        "B. 文件系统元数据的完整永久检查点",
+        "C. 存放数据块的文件",
+        "D. 集群的配置文件"
+      ],
+      "answer": "B",
+      "explanation": "fsimage是命名空间镜像文件，是文件系统元数据的一个完整的永久检查点，内部维护最近一次检查点的文件系统树及所有文件和目录的元数据。"
+    },
+    {
+      "id": "hdfs-091",
+      "number": 91,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "在 NameNode 本地目录中，查看 fsimage 文件内容可使用（ ）命令。",
+      "options": [
+        "A. `hdfs oiv -i fsimage_xxx -o 目标文件 -p XML`",
+        "B. `hdfs oev -i fsimage_xxx -o 目标文件 -p XML`",
+        "C. `hdfs dfs -cat fsimage_xxx`",
+        "D. `hdfs fsck fsimage_xxx`"
+      ],
+      "answer": "A",
+      "explanation": "hdfs oiv用于将fsimage文件转换为XML等格式查看；hdfs oev用于查看edit日志文件。"
+    },
+    {
+      "id": "hdfs-092",
+      "number": 92,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "将 edit 日志文件转换为 XML 格式进行查看，应使用（ ）命令。",
+      "options": [
+        "A. `hdfs oev -i edits_inprogress_xxx -o 目标文件 -p XML`",
+        "B. `hdfs oiv -i edits_inprogress_xxx -o 目标文件 -p XML`",
+        "C. `hdfs dfs -cat edits_inprogress_xxx`",
+        "D. `hdfs dfsadmin -rollEdits`"
+      ],
+      "answer": "A",
+      "explanation": "hdfs oev用于查看editlog文件，格式为hdfs oev -i <edits文件> -o <目标文件> -p XML。"
+    },
+    {
+      "id": "hdfs-093",
+      "number": 93,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "客户端读写 HDFS 文件时，NameNode 是否参与数据块的传输？",
+      "options": [
+        "A. 参与，所有数据都经过 NameNode 转发",
+        "B. 不参与，客户端直接与 DataNode 通信传输数据",
+        "C. 只参与读，不参与写",
+        "D. 只参与写，不参与读"
+      ],
+      "answer": "B",
+      "explanation": "NameNode只负责返回数据块的位置信息，客户端直接与DataNode通信获取或写入数据，NameNode不参与数据块的传输，从而实现并发访问。"
+    },
+    {
+      "id": "hdfs-094",
+      "number": 94,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "fsimage 文件默认在 NameNode 上保存（ ）份，对应最近的检查点。",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 5"
+      ],
+      "answer": "B",
+      "explanation": "fsimage默认存储两份，是最近的两次检查点。"
+    },
+    {
+      "id": "hdfs-095",
+      "number": 95,
+      "type": "multiple",
+      "module": "HDFS 的体系结构",
+      "question": "NameNode 的主要职责包括（ ）。",
+      "options": [
+        "A. 管理 HDFS 的命名空间，并以 fsimage 和 edit 持久化保存",
+        "B. 在内存中维护数据块的映射信息",
+        "C. 实施副本冗余策略",
+        "D. 处理客户端的访问请求"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "NameNode进程只有一个（HA除外），负责管理命名空间并持久化、在内存维护块映射、实施副本冗余策略、处理客户端访问请求。"
+    },
+    {
+      "id": "hdfs-096",
+      "number": 96,
+      "type": "multiple",
+      "module": "HDFS 的体系结构",
+      "question": "DataNode 的主要职责包括（ ）。",
+      "options": [
+        "A. 以块为单位存储真正的数据",
+        "B. 执行数据块的读写操作",
+        "C. 定期通过心跳向 NameNode 汇报自身状态和块信息",
+        "D. 合并 fsimage 和 edit 文件"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "DataNode负责存储真正的数据（以块存储）、执行数据块读写、通过心跳（3秒）汇报状态；合并fsimage和edit是SecondaryNameNode的职责。"
+    },
+    {
+      "id": "hdfs-097",
+      "number": 97,
+      "type": "multiple",
+      "module": "HDFS 的体系结构",
+      "question": "fsimage 文件中保存的元数据包括（ ）。",
+      "options": [
+        "A. 文件的修改时间、访问时间",
+        "B. 访问权限",
+        "C. 副本数、块大小",
+        "D. 文件的块列表信息"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "fsimage内部维护最近一次检查点的文件系统树及整棵树内所有文件和目录的元数据，如修改时间、访问时间、访问权限、副本数、块大小、文件的块列表信息等。"
+    },
+    {
+      "id": "hdfs-098",
+      "number": 98,
+      "type": "single",
+      "module": "HDFS 的体系结构",
+      "question": "关于 HDFS 命名空间，下列说法错误的是（ ）。",
+      "options": [
+        "A. 命名空间指文件系统树及整棵树内所有文件和目录的元数据",
+        "B. 每个 NameNode 只能管理唯一的一个命名空间",
+        "C. HDFS 暂不支持软链接和硬链接",
+        "D. 命名空间由 DataNode 负责管理"
+      ],
+      "answer": "D",
+      "explanation": "命名空间由NameNode负责管理，而不是DataNode，D项错误；HDFS暂不支持软链接和硬链接。"
+    },
+    {
+      "id": "hdfs-099",
+      "number": 99,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "NameNode 启动时，第一步会（ ）。",
+      "options": [
+        "A. 加载 name 目录下最近的 fsimage 文件到内存",
+        "B. 直接进入安全模式等待 DataNode 上报",
+        "C. 合并所有 edit 日志",
+        "D. 向 DataNode 发送删除指令"
+      ],
+      "answer": "A",
+      "explanation": "NameNode启动时先加载name目录下最近的fsimage文件，把其中保存的元数据加载到内存。"
+    },
+    {
+      "id": "hdfs-100",
+      "number": 100,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "NameNode 加载 fsimage 之后，还要加载 edit 日志文件，其目的是（ ）。",
+      "options": [
+        "A. 重演客户端的更新操作，使内存中的元数据达到最新状态",
+        "B. 删除旧的数据块",
+        "C. 备份数据块到其他节点",
+        "D. 启动 DataNode 进程"
+      ],
+      "answer": "A",
+      "explanation": "fsimage只包含最近一次检查点的元数据，还需加载从最近检查点到关闭系统期间的edit日志，重演客户端操作，内存中才是最新的元数据。"
+    },
+    {
+      "id": "hdfs-101",
+      "number": 101,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "NameNode 处于安全模式期间，文件系统对客户端而言是（ ）。",
+      "options": [
+        "A. 只读的，写、删除、重命名等修改操作会失败",
+        "B. 完全不可访问",
+        "C. 可读可写的",
+        "D. 只能写入不能读取"
+      ],
+      "answer": "A",
+      "explanation": "安全模式下NameNode的文件系统对客户端来说是只读的，文件修改操作如写、删除、重命名等均会失败。"
+    },
+    {
+      "id": "hdfs-102",
+      "number": 102,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "NameNode 退出安全模式需要满足的“最小副本条件”是指（ ）。",
+      "options": [
+        "A. 整个文件系统中 99.9% 的块满足最小副本级别",
+        "B. 所有 DataNode 都必须存活",
+        "C. 所有文件的副本数都达到 3",
+        "D. 集群中没有任何损坏的块"
+      ],
+      "answer": "A",
+      "explanation": "最小副本条件指整个文件系统中99.9%的块满足最小副本级别（dfs.replication.min默认值为1），满足后NameNode在30秒之后退出安全模式。"
+    },
+    {
+      "id": "hdfs-103",
+      "number": 103,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "刚刚格式化完成、还没有任何操作的集群启动时，NameNode（ ）。",
+      "options": [
+        "A. 不会进入安全模式",
+        "B. 会一直停留在安全模式",
+        "C. 会进入安全模式并在 30 分钟后退出",
+        "D. 无法启动"
+      ],
+      "answer": "A",
+      "explanation": "启动一个刚刚格式化完的集群时，HDFS还没有任何操作，因此NameNode不会进入安全模式。"
+    },
+    {
+      "id": "hdfs-104",
+      "number": 104,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "查看 NameNode 当前是否处于安全模式的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfsadmin -safemode get`",
+        "B. `hdfs dfsadmin -safemode enter`",
+        "C. `hdfs dfsadmin -safemode leave`",
+        "D. `hdfs dfsadmin -rollEdits`"
+      ],
+      "answer": "A",
+      "explanation": "hdfs dfsadmin -safemode get查看安全模式状态，enter进入，leave离开，wait等待。"
+    },
+    {
+      "id": "hdfs-105",
+      "number": 105,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "管理员强制 NameNode 离开安全模式的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfsadmin -safemode leave`",
+        "B. `hdfs dfsadmin -safemode enter`",
+        "C. `hdfs dfsadmin -safemode get`",
+        "D. `hdfs dfsadmin -safemode wait`"
+      ],
+      "answer": "A",
+      "explanation": "管理员可以随时让NameNode进入或离开安全模式，必要时可通过hdfs dfsadmin -safemode leave强制离开。"
+    },
+    {
+      "id": "hdfs-106",
+      "number": 106,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "DataNode 向 NameNode 发送心跳的默认间隔是（ ）秒。",
+      "options": [
+        "A. 3",
+        "B. 5",
+        "C. 10",
+        "D. 30"
+      ],
+      "answer": "A",
+      "explanation": "dfs.heartbeat.interval默认值为3秒，DataNode每隔3秒通过心跳向NameNode汇报信息。"
+    },
+    {
+      "id": "hdfs-107",
+      "number": 107,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "NameNode 判定某个 DataNode 宕机的超时时间，默认约为（ ）。",
+      "options": [
+        "A. 30 秒",
+        "B. 3 分钟",
+        "C. 10 分 30 秒",
+        "D. 30 分钟"
+      ],
+      "answer": "C",
+      "explanation": "超时时间计算公式为2×recheck+10×heartbeat，recheck默认5分钟，heartbeat默认3秒，结果为10分30秒。"
+    },
+    {
+      "id": "hdfs-108",
+      "number": 108,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "SecondaryNameNode 执行检查点（checkpoint）的默认周期是（ ）。",
+      "options": [
+        "A. 60 秒",
+        "B. 600 秒",
+        "C. 3600 秒（1 小时）",
+        "D. 86400 秒（1 天）"
+      ],
+      "answer": "C",
+      "explanation": "dfs.namenode.checkpoint.period默认3600秒，即两次检查点的间隔为1小时。"
+    },
+    {
+      "id": "hdfs-109",
+      "number": 109,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "SecondaryNameNode 合并 fsimage 和 editlog 后，生成的新文件名是（ ）。",
+      "options": [
+        "A. `fsimage_x.ckpt`",
+        "B. `fsimage.new`",
+        "C. `edits.new`",
+        "D. `fsimage.tmp`"
+      ],
+      "answer": "A",
+      "explanation": "SecondaryNameNode把fsimage读入内存，分析editlog并合并，写入新文件fsimage_x.ckpt，再通过HTTP发回NameNode，由NameNode更名。"
+    },
+    {
+      "id": "hdfs-110",
+      "number": 110,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "管理员需要手动让 NameNode 进入安全模式进行维护，应使用的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfsadmin -safemode get`",
+        "B. `hdfs dfsadmin -safemode enter`",
+        "C. `hdfs dfsadmin -safemode leave`",
+        "D. `hdfs dfsadmin -safemode wait`"
+      ],
+      "answer": "B",
+      "explanation": "get查看安全模式状态、enter进入安全模式、leave离开安全模式、wait等待安全模式结束；进入安全模式应使用enter。"
+    },
+    {
+      "id": "hdfs-111",
+      "number": 111,
+      "type": "single",
+      "module": "HDFS 的工作机制",
+      "question": "下列情况中，不会触发检查点（checkpoint）的是（ ）。",
+      "options": [
+        "A. 距离上一次检查点的时间达到 1 小时",
+        "B. 事务（txid）执行次数达到 100 万次",
+        "C. edits 文件写满 64MB",
+        "D. 每次客户端执行一条查询命令"
+      ],
+      "answer": "D",
+      "explanation": "滚动编辑日志并触发checkpoint的情形有：edits.inprogress写满64MB、操作数量达到100万次、时间达到1小时（默认）；客户端执行查询命令不会触发检查点。"
+    },
+    {
+      "id": "hdfs-112",
+      "number": 112,
+      "type": "multiple",
+      "module": "HDFS 的工作机制",
+      "question": "关于 NameNode 的启动过程，下列说法正确的有（ ）。",
+      "options": [
+        "A. 先加载最近的 fsimage 文件到内存",
+        "B. 再加载 edit 日志文件并重演客户端操作",
+        "C. 满足条件时终止旧 edit 文件、创建空 edit 文件，并合并生成新的 fsimage",
+        "D. 处于安全模式等待 DataNode 心跳反馈，满足条件后退出安全模式"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "NameNode启动依次经历：加载fsimage→加载edit日志→检查点设置（生成新fsimage和空edit）→安全模式等待心跳，收到99.9%块至少一个副本后退出安全模式。"
+    },
+    {
+      "id": "hdfs-113",
+      "number": 113,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "客户端读取 HDFS 文件时，首先调用 `FileSystem` 对象的（ ）方法打开文件。",
+      "options": [
+        "A. `open()`",
+        "B. `create()`",
+        "C. `delete()`",
+        "D. `rename()`"
+      ],
+      "answer": "A",
+      "explanation": "读文件时客户端调用FileSystem对象的open()方法打开文件，对于HDFS该对象是DistributedFileSystem，它通过RPC调用NameNode确定起始块的位置。"
+    },
+    {
+      "id": "hdfs-114",
+      "number": 114,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "客户端打开文件后，`DistributedFileSystem` 返回给客户端用于读取数据的对象是（ ）。",
+      "options": [
+        "A. `FSDataInputStream`",
+        "B. `FSDataOutputStream`",
+        "C. `DFSOutputStream`",
+        "D. `FileInputStream`"
+      ],
+      "answer": "A",
+      "explanation": "DistributedFileSystem返回一个FSDataInputStream对象（支持文件定位功能）给客户端，客户端对其调用read()方法读取数据。"
+    },
+    {
+      "id": "hdfs-115",
+      "number": 115,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "客户端向 HDFS 写入新文件时，调用 `DistributedFileSystem` 的（ ）方法。",
+      "options": [
+        "A. `create()`",
+        "B. `open()`",
+        "C. `mkdirs()`",
+        "D. `copyToLocalFile()`"
+      ],
+      "answer": "A",
+      "explanation": "写文件时客户端调用DistributedFileSystem对象的create()方法，通过RPC在NameNode上创建新文件并返回FSDataOutputStream对象。"
+    },
+    {
+      "id": "hdfs-116",
+      "number": 116,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "客户端创建文件成功后，得到的输出流对象是（ ）。",
+      "options": [
+        "A. `FSDataInputStream`",
+        "B. `FSDataOutputStream`",
+        "C. `FileOutputStream`",
+        "D. `FSInputStream`"
+      ],
+      "answer": "B",
+      "explanation": "create()成功后DistributedFileSystem向客户端返回一个FSDataOutputStream对象，客户端由此开始写入数据。"
+    },
+    {
+      "id": "hdfs-117",
+      "number": 117,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "写数据时，`DFSOutputStream` 将数据分成一个个数据包（packet），先写入的内部队列称为（ ）。",
+      "options": [
+        "A. 数据队列（data queue）",
+        "B. 确认队列（ack queue）",
+        "C. 任务队列",
+        "D. 消息队列"
+      ],
+      "answer": "A",
+      "explanation": "DFSOutputStream把数据分成一个个packet写入内部的数据队列（data queue），DataStreamer线程负责处理该队列。"
+    },
+    {
+      "id": "hdfs-118",
+      "number": 118,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "`DataStreamer` 把 packet 发送给管道中的 DataNode 后，会将 packet 从数据队列移动到（ ），等待 DataNode 确认。",
+      "options": [
+        "A. 确认队列（ack queue）",
+        "B. 重试队列",
+        "C. 阻塞队列",
+        "D. 回收队列"
+      ],
+      "answer": "A",
+      "explanation": "DataStreamer把packet流式传输到第一个DataNode后，会把packet从数据队列移动到确认队列（ack queue），等待管道中所有DataNode的确认信息。"
+    },
+    {
+      "id": "hdfs-119",
+      "number": 119,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "客户端写完数据后，通知 NameNode 数据传输完成所调用的方法是（ ）。",
+      "options": [
+        "A. `complete()`",
+        "B. `close()`",
+        "C. `flush()`",
+        "D. `sync()`"
+      ],
+      "answer": "A",
+      "explanation": "客户端调用close()关闭写入流，DataStreamer把剩余的包刷到管道并等待ack，收到最后一个ack后，客户端调用DistributedFileSystem对象的complete()方法告知NameNode数据传输完成。"
+    },
+    {
+      "id": "hdfs-120",
+      "number": 120,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "写入过程中某个 DataNode 发生故障时，首先应执行的操作是（ ）。",
+      "options": [
+        "A. 关闭管道，把确认队列中的所有数据包添加回数据队列的最前端",
+        "B. 直接删除整个文件",
+        "C. 重启 NameNode",
+        "D. 删除该 DataNode 上的所有数据"
+      ],
+      "answer": "A",
+      "explanation": "DataNode故障时先关闭管道，把确认队列中的所有数据包添加回数据队列最前端，确保故障节点下游的DataNode不会漏掉数据包。"
+    },
+    {
+      "id": "hdfs-121",
+      "number": 121,
+      "type": "single",
+      "module": "HDFS 的读写流程",
+      "question": "关于正在写入的数据块，下列说法正确的是（ ）。",
+      "options": [
+        "A. 写完的 block 才对客户端可见，正在写的 block 不可见，调用 sync 后才确保写操作完成",
+        "B. 正在写的 block 实时可见",
+        "C. 写入过程中其他客户端可以读取该 block",
+        "D. `close()` 不会调用 `sync()`"
+      ],
+      "answer": "A",
+      "explanation": "客户端写完的block才是可见的，正在写的block对客户端不可见，只有调用sync方法才确保写操作全部完毕；close()方法默认会调用sync。"
+    },
+    {
+      "id": "hdfs-122",
+      "number": 122,
+      "type": "multiple",
+      "module": "HDFS 的读写流程",
+      "question": "关于 HDFS 的读流程，下列说法正确的有（ ）。",
+      "options": [
+        "A. 客户端通过 RPC 调用 NameNode 确定文件起始块的位置",
+        "B. NameNode 返回存有该块副本的 DataNode 地址，并按距离客户端的远近排序",
+        "C. 客户端通过 `FSDataInputStream` 的 `read()` 方法读取数据",
+        "D. 读取过程中 NameNode 参与每个数据块的传输"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "NameNode只返回块的位置信息，不参与数据块的传输；客户端直接连接最近的DataNode读取数据。"
+    },
+    {
+      "id": "hdfs-123",
+      "number": 123,
+      "type": "multiple",
+      "module": "HDFS 的读写流程",
+      "question": "HDFS 写流程中涉及的概念或组件有（ ）。",
+      "options": [
+        "A. `DFSOutputStream`",
+        "B. `packet`（数据包）",
+        "C. `DataStreamer`",
+        "D. `pipeline`（管道）"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "写流程中，FSDataOutputStream被封装成DFSOutputStream，数据被切成packet，由DataStreamer线程按pipeline管道依次发送给各个DataNode。"
+    },
+    {
+      "id": "hdfs-124",
+      "number": 124,
+      "type": "multiple",
+      "module": "HDFS 的读写流程",
+      "question": "写入期间 DataNode 发生故障后，HDFS 的处理包括（ ）。",
+      "options": [
+        "A. 关闭管道，把确认队列中的数据包放回数据队列最前端",
+        "B. 为当前数据块制定新标识并传送给 NameNode",
+        "C. 从管道中删除故障 DataNode，用正常节点构建新管道继续写入",
+        "D. NameNode 发现副本不足时，会在新的 DataNode 上创建新副本"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "四项均为DataNode写入故障时的处理步骤：关闭管道并回退数据包、新标识通知NameNode、删除故障节点重建管道、NameNode补充副本。"
+    },
+    {
+      "id": "hdfs-125",
+      "number": 125,
+      "type": "single",
+      "module": "HDFS 的 Java API",
+      "question": "在 Java API 中，用于加载 Hadoop 配置信息的类是（ ）。",
+      "options": [
+        "A. `Configuration`",
+        "B. `FileSystem`",
+        "C. `Path`",
+        "D. `IOUtils`"
+      ],
+      "answer": "A",
+      "explanation": "Configuration用于加载配置信息（core-default.xml、hdfs-default.xml、mapred-default.xml、yarn-default.xml），可通过conf.set修改属性值。"
+    },
+    {
+      "id": "hdfs-126",
+      "number": 126,
+      "type": "single",
+      "module": "HDFS 的 Java API",
+      "question": "通过 `Configuration` 设置 `fs.defaultFS` 后，获取 HDFS 文件系统对象的语句是（ ）。",
+      "options": [
+        "A. `FileSystem fs = FileSystem.get(conf);`",
+        "B. `FileSystem fs = new FileSystem(conf);`",
+        "C. `FileSystem fs = FileSystem.open(conf);`",
+        "D. `FileSystem fs = conf.get();`"
+      ],
+      "answer": "A",
+      "explanation": "使用FileSystem类的静态方法get(Configuration conf)返回fs.defaultFS定义的文件系统，实际类型为DistributedFileSystem。"
+    },
+    {
+      "id": "hdfs-127",
+      "number": 127,
+      "type": "single",
+      "module": "HDFS 的 Java API",
+      "question": "将本地文件 `D:/file1` 上传到 HDFS 的 `/file1`，应调用的方法是（ ）。",
+      "options": [
+        "A. `fs.copyFromLocalFile(localPath, hdfsPath)`",
+        "B. `fs.copyToLocalFile(localPath, hdfsPath)`",
+        "C. `fs.mkdirs(hdfsPath)`",
+        "D. `fs.rename(localPath, hdfsPath)`"
+      ],
+      "answer": "A",
+      "explanation": "copyFromLocalFile用于把本地文件上传到HDFS；copyToLocalFile用于从HDFS下载到本地。"
+    },
+    {
+      "id": "hdfs-128",
+      "number": 128,
+      "type": "single",
+      "module": "HDFS 的 Java API",
+      "question": "在 HDFS 上创建目录 `/dir1`，应调用的方法是（ ）。",
+      "options": [
+        "A. `fs.mkdirs(new Path(\"/dir1\"))`",
+        "B. `fs.create(new Path(\"/dir1\"))`",
+        "C. `fs.delete(new Path(\"/dir1\"), true)`",
+        "D. `fs.listStatus(new Path(\"/dir1\"))`"
+      ],
+      "answer": "A",
+      "explanation": "创建目录调用fs.mkdirs(Path)；create用于创建文件，delete用于删除，listStatus用于查看状态。"
+    },
+    {
+      "id": "hdfs-129",
+      "number": 129,
+      "type": "single",
+      "module": "HDFS 的 Java API",
+      "question": "在 Java 程序中操作 HDFS 时出现权限不足，可以通过设置（ ）系统属性来指定操作 HDFS 的用户。",
+      "options": [
+        "A. `HADOOP_USER_NAME`",
+        "B. `JAVA_HOME`",
+        "C. `HADOOP_HOME`",
+        "D. `USER_HOME`"
+      ],
+      "answer": "A",
+      "explanation": "System.setProperty(\"HADOOP_USER_NAME\", \"root\") 可指定操作HDFS的用户，解决权限不足的问题。"
+    },
+    {
+      "id": "hdfs-130",
+      "number": 130,
+      "type": "single",
+      "module": "HDFS 的 Java API",
+      "question": "`Configuration` 对象默认加载的配置文件中，不包括（ ）。",
+      "options": [
+        "A. `core-default.xml`",
+        "B. `hdfs-default.xml`",
+        "C. `yarn-default.xml`",
+        "D. `log4j.properties`"
+      ],
+      "answer": "D",
+      "explanation": "Configuration默认加载core-default.xml、hdfs-default.xml、mapred-default.xml、yarn-default.xml四个默认配置文件；log4j.properties是日志配置文件，不由Configuration加载。"
+    },
+    {
+      "id": "hdfs-131",
+      "number": 131,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "检查 HDFS 文件系统健康状态、发现损坏数据块的命令是（ ）。",
+      "options": [
+        "A. `hdfs fsck /`",
+        "B. `hdfs dfs -ls /`",
+        "C. `hdfs balancer`",
+        "D. `hdfs dfsadmin -safemode get`"
+      ],
+      "answer": "A",
+      "explanation": "hdfs fsck用于检查文件系统健康状态，正常情况下最后会显示 The filesystem under path '/' is HEALTHY。"
+    },
+    {
+      "id": "hdfs-132",
+      "number": 132,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "使用 `hdfs fsck /test -move` 的作用是（ ）。",
+      "options": [
+        "A. 将损坏的文件移动到 `/lost+found` 目录下",
+        "B. 删除损坏的文件",
+        "C. 自动修复损坏的块",
+        "D. 列出所有块的位置信息"
+      ],
+      "answer": "A",
+      "explanation": "fsck的-move选项将损坏的文件移动到/lost+found目录下；-delete选项删除损坏的文件；-locations输出块的位置信息。"
+    },
+    {
+      "id": "hdfs-133",
+      "number": 133,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "新 DataNode 节点上线后，其上 Block 数量为 0，为实现集群数据均衡应使用的命令是（ ）。",
+      "options": [
+        "A. `hdfs balancer`",
+        "B. `hdfs fsck`",
+        "C. `hdfs diskbalancer -plan`",
+        "D. `hdfs dfsadmin -refreshNodes`"
+      ],
+      "answer": "A",
+      "explanation": "新节点上线后没有数据，集群负载不均衡，可在主节点执行hdfs balancer实现不同DataNode之间的数据均衡。"
+    },
+    {
+      "id": "hdfs-134",
+      "number": 134,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "`hdfs balancer` 命令的 `threshold` 参数默认值是（ ），表示均衡阈值为 10%。",
+      "options": [
+        "A. 1",
+        "B. 5",
+        "C. 10",
+        "D. 20"
+      ],
+      "answer": "C",
+      "explanation": "balancer的threshold参数默认值为10（即10%），表示均衡后每个DataNode的磁盘使用量与集群总体使用量的差值不超过该阈值。"
+    },
+    {
+      "id": "hdfs-135",
+      "number": 135,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "动态下线 DataNode 节点时，需要在 `hdfs-site.xml` 中配置的属性是（ ）。",
+      "options": [
+        "A. `dfs.hosts.exclude`",
+        "B. `dfs.replication`",
+        "C. `dfs.blocksize`",
+        "D. `dfs.datanode.data.dir`"
+      ],
+      "answer": "A",
+      "explanation": "dfs.hosts.exclude指向一个黑名单文件（exclude），文件中的机器会被NameNode移除集群；该属性修改后需要重启集群才生效。"
+    },
+    {
+      "id": "hdfs-136",
+      "number": 136,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "将待下线节点写入 `exclude` 文件后，使配置在 NameNode 上生效的命令是（ ）。",
+      "options": [
+        "A. `hdfs dfsadmin -refreshNodes`",
+        "B. `hdfs dfsadmin -rollEdits`",
+        "C. `hdfs dfsadmin -safemode leave`",
+        "D. `start-dfs.sh`"
+      ],
+      "answer": "A",
+      "explanation": "在NameNode节点执行hdfs dfsadmin -refreshNodes刷新节点，节点状态变为Decommissioning（退役中），数据块会拷贝到其他节点。"
+    },
+    {
+      "id": "hdfs-137",
+      "number": 137,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "Hadoop 3 中，用于平衡同一个 DataNode 内部多块磁盘之间数据分布的工具是（ ）。",
+      "options": [
+        "A. `diskbalancer`",
+        "B. `balancer`",
+        "C. `fsck`",
+        "D. `distcp`"
+      ],
+      "answer": "A",
+      "explanation": "balancer只能均衡DataNode之间的负载，无法均衡单节点内多块磁盘；Hadoop 3新增的Disk Balancer（diskbalancer）用于平衡DataNode内不同磁盘的数据分布。"
+    },
+    {
+      "id": "hdfs-138",
+      "number": 138,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "`distcp` 命令的拷贝过程本质上是（ ）任务。",
+      "options": [
+        "A. MapReduce",
+        "B. Spark",
+        "C. Hive",
+        "D. HBase"
+      ],
+      "answer": "A",
+      "explanation": "distcp（Distributed Copy）本质依然是MapReduce任务，以文件或目录列表作为MapTask的输入，每个MapTask拷贝指定路径下的文件。"
+    },
+    {
+      "id": "hdfs-139",
+      "number": 139,
+      "type": "multiple",
+      "module": "HDFS 的高级操作",
+      "question": "关于 DataNode 的动态下线，下列说法正确的有（ ）。",
+      "options": [
+        "A. 需要配置 `dfs.hosts.exclude` 指向 exclude 黑名单文件",
+        "B. 将节点写入 exclude 文件后执行 `hdfs dfsadmin -refreshNodes`",
+        "C. 节点状态显示 `Decommissioning` 表示正在退役，会把该节点的数据块拷贝到其他节点",
+        "D. 下线之后的节点数量不能少于副本数量"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "四项均正确；若副本因子为3而在线节点数小于等于3时无法下线，需要先修改副本数再下线。"
+    },
+    {
+      "id": "hdfs-140",
+      "number": 140,
+      "type": "single",
+      "module": "HDFS 的高级操作",
+      "question": "关于 HDFS 归档（archive），下列说法错误的是（ ）。",
+      "options": [
+        "A. 归档文件以 `.har` 为扩展名",
+        "B. 归档文件通过 `har://` 协议访问",
+        "C. 创建归档后，原来的小文件不会自动删除",
+        "D. 归档文件支持压缩，并能减少 MapTask 的数量"
+      ],
+      "answer": "D",
+      "explanation": "归档文件本身不支持压缩；归档只是减少小文件带来的NameNode内存占用，并不减少分片数量，也无法减少MapTask的数量，D项错误。"
+    },
+    {
+      "id": "hdfs-141",
+      "number": 141,
+      "type": "short_answer",
+      "module": "简答题",
+      "question": "简述 NameNode 的主要作用。",
+      "answer": "① 管理 HDFS 的命名空间（文件系统树及整棵树内所有文件和目录的元数据），并以 fsimage 和 edit 日志文件进行持久化保存；\n② 在内存中维护数据块的映射信息（数据块与 DataNode 的对应关系）；\n③ 实施副本冗余策略，统一调度数据块的创建、删除和复制；\n④ 处理客户端的访问请求（如权限验证、返回数据块所在 DataNode 的位置列表），但不参与数据块的实际传输。",
+      "keyPoints": [
+        "管理 HDFS 命名空间（元数据），用 fsimage 和 edit 持久化",
+        "内存中维护数据块与 DataNode 的映射信息",
+        "实施副本冗余策略，调度块的创建、删除和复制",
+        "处理客户端访问请求，但不参与数据块实际传输"
+      ],
+      "scoringNote": "答出1点得2.5分，共4点，满分10分；意思相近即可。",
+      "explanation": "NameNode 是 HDFS 的主节点（Master），核心职责聚焦于元数据管理、块映射维护、副本调度和响应客户端请求，避免数据流量经过主节点造成瓶颈。"
+    },
+    {
+      "id": "hdfs-142",
+      "number": 142,
+      "type": "short_answer",
+      "module": "简答题",
+      "question": "简述 DataNode 的主要作用。",
+      "answer": "① 以块（Block）为单位存储真正的数据，数据块保存在 DataNode 本地的 Linux 文件系统中；\n② 执行数据块的读写操作，在 NameNode 的统一调度下完成数据块的创建、删除和复制；\n③ 通过心跳机制（默认每 3 秒一次）定期向 NameNode 汇报自己的状态和所持有的数据块信息，使 NameNode 能够判断节点是否存活。",
+      "keyPoints": [
+        "以块（Block）为单位在本地 Linux 文件系统存储真正数据",
+        "执行数据块读写，按 NameNode 调度完成创建、删除、复制",
+        "通过心跳机制（默认每 3 秒）汇报状态和块信息"
+      ],
+      "scoringNote": "答出1点得3分，答出3点得10分（第3点需提到心跳机制与汇报状态）。",
+      "explanation": "DataNode 是 HDFS 的从节点（Slave），承担实际数据存储与 I/O 读写任务，并通过周期性心跳和块汇报与 NameNode 保持同步。"
+    },
+    {
+      "id": "hdfs-143",
+      "number": 143,
+      "type": "short_answer",
+      "module": "简答题",
+      "question": "简述 SecondaryNameNode 的作用，并说明其检查点（checkpoint）的工作流程。",
+      "answer": "**作用**：周期性地帮助 NameNode 合并 fsimage 和 edit 日志文件，减小 edit 日志文件大小，缩短下次 NameNode 的重启时间，使集群尽快退出安全模式；但它不能实时同步，不能作为 NameNode 的热备份节点。\n\n**工作流程**：\n① SecondaryNameNode 请求 NameNode 停止使用正在编辑的 editlog 文件，NameNode 创建新的 editlog 文件，同时更新 seed_txid 文件；\n② SecondaryNameNode 通过 HTTP 协议获取 NameNode 上的 fsimage 和 editlog 文件；\n③ SecondaryNameNode 将 fsimage 读入内存，逐步分析 editlog 中的数据并进行合并，将结果写入新文件 `fsimage_x.ckpt`；\n④ SecondaryNameNode 通过 HTTP 协议将 `fsimage_x.ckpt` 发送回 NameNode；\n⑤ NameNode 进行更名操作，用新文件替换原来的 fsimage。",
+      "keyPoints": [
+        "作用：周期合并 fsimage 和 editlog，缩短重启时间；非热备份",
+        "① 请求 NameNode 滚动切换新的 editlog",
+        "② HTTP 拉取 fsimage 和旧 editlog",
+        "③ 内存加载 fsimage 并合并 editlog，生成 fsimage_x.ckpt",
+        "④ HTTP 传回 NameNode，⑤ NameNode 重命名替换旧 fsimage"
+      ],
+      "scoringNote": "作用2分；工作流程5步，每步1.6分（意思对即可），满分10分。",
+      "explanation": "记忆口诀：先说作用（辅助合并、非热备），再记五步流转：滚动日志 → HTTP拉取 → 内存合并生成ckpt → HTTP回传 → 更名替换。"
+    },
+    {
+      "id": "hdfs-144",
+      "number": 144,
+      "type": "short_answer",
+      "module": "简答题",
+      "question": "简述 HDFS 的读数据流程。",
+      "answer": "① 客户端调用 `FileSystem` 对象的 `open()` 方法打开要读取的文件，对于 HDFS 该对象是 `DistributedFileSystem`，它通过 RPC 调用 NameNode 确定文件起始块的位置；\n② 对于每一个块，NameNode 返回存有该块副本的 DataNode 地址，并按距离客户端的远近排序；\n③ `DistributedFileSystem` 返回一个 `FSDataInputStream` 对象给客户端，客户端对其调用 `read()` 方法；\n④ `FSDataInputStream` 连接距离最近的、存放第一个块的 DataNode，反复调用 `read()` 方法把数据从 DataNode 传输到客户端；\n⑤ 读到块的末端时，关闭与该 DataNode 的连接，再寻找下一个块的最佳 DataNode；\n⑥ 客户端按与 DataNode 建立连接的顺序读取各个块，必要时询问 NameNode 获取下一批块的 DataNode 位置，读取完成后调用 `close()` 方法关闭流。",
+      "keyPoints": [
+        "调用 open()，通过 RPC 向 NameNode 请求块位置",
+        "NameNode 返回副本所在 DataNode 列表并按距离排序",
+        "返回 FSDataInputStream，调用 read() 连接最近节点读数据",
+        "读完一块关闭连接并切换下一块最佳节点",
+        "必要时请求下一批块位置，全部读完调用 close()"
+      ],
+      "scoringNote": "答出 open()、RPC 获取块位置并按距离排序、返回 FSDataInputStream、read() 读取、块末切换 DataNode、close() 等要点，每点约1.6分，满分10分。",
+      "explanation": "核心脉络：`open()` → RPC 问 NameNode 拿就近排序列表 → `FSDataInputStream.read()` 直连 DataNode 顺序读块 → 切块续读 → `close()`。"
+    },
+    {
+      "id": "hdfs-145",
+      "number": 145,
+      "type": "short_answer",
+      "module": "简答题",
+      "question": "简述 HDFS 的写数据流程。",
+      "answer": "① 客户端调用 `DistributedFileSystem` 对象的 `create()` 方法新建文件；\n② `DistributedFileSystem` 通过 RPC 调用 NameNode，在命名空间中创建一个没有关联任何数据块的新文件；\n③ NameNode 执行检查（文件是否已存在、客户端是否有创建权限），检查通过后记录一条事务记录，并返回 `FSDataOutputStream` 对象；\n④ 客户端写入数据时，`FSDataOutputStream` 被封装为 `DFSOutputStream`，它把数据分成一个个数据包（packet）写入数据队列（data queue）；\n⑤ `DataStreamer` 线程处理数据队列，向 NameNode 请求分配存放副本的 DataNode 并组成管道（pipeline），把 packet 依次流式传输到管道中的各个 DataNode，同时把 packet 移到确认队列（ack queue）等待确认；\n⑥ DataNode 写入成功后返回确认信息，收到管道中所有 DataNode 的确认后，从确认队列中删除该 packet；\n⑦ 客户端调用 `close()` 关闭流，`DataStreamer` 把剩余 packet 刷到管道并等待 ack，最后客户端调用 `complete()` 通知 NameNode 数据写完。",
+      "keyPoints": [
+        "调用 create()，RPC 请求 NameNode 新建文件",
+        "NameNode 校验权限/重名并记事务，返回 FSDataOutputStream",
+        "DFSOutputStream 切分 packet 写入 data queue",
+        "DataStreamer 请求分配节点组建 pipeline 传输，移入 ack queue",
+        "收到管道所有 DataNode 的 ack 后移除 packet",
+        "调用 close() 刷完剩余包并调用 complete() 通知 NameNode"
+      ],
+      "scoringNote": "答出 create() 创建文件、NameNode 检查并记录事务、返回 FSDataOutputStream、切分 packet 入 data queue、DataStreamer 组 pipeline 传输、ack queue 确认、close() 与 complete() 等要点，每点约1.4分，满分10分。",
+      "explanation": "核心脉络：`create()` → NameNode 校验 → `FSDataOutputStream/DFSOutputStream` 切 packet 入 `data queue` → `DataStreamer` 建 `pipeline` 流式传输并入 `ack queue` → 确认移除 → `close()` + `complete()`。"
+    },
+    {
+      "id": "hdfs-146",
+      "number": 146,
+      "type": "short_answer",
+      "module": "简答题",
+      "question": "如果需要重复格式化 Hadoop 集群，需要注意什么问题？为什么？",
+      "answer": "**注意问题**：重复格式化之前，必须先停止 HDFS 集群，并删除每台机器上 `core-site.xml` 中 `hadoop.tmp.dir` 所指定路径下的所有内容（例如 NameNode 的 `name` 目录、DataNode 的 `data` 目录），最好同时清空 `logs` 目录下的旧日志，然后再执行 `hdfs namenode -format` 重新格式化。\n\n**原因**：HDFS 启动并正常工作后会在 `hadoop.tmp.dir` 下生成 `name`、`data` 等目录。如果不删除这些目录就重新格式化，会生成新的集群 ID（ClusterID）和块池信息，与之前的数据不一致，NameNode 将找不到原有 DataNode 的信息，表现为集群中 DataNode 无法启动或集群里没有 DataNode。",
+      "keyPoints": [
+        "先停止集群，删除每台节点 hadoop.tmp.dir 下的 name/data 内容（并清理 logs）后再格式化",
+        "原因：重新格式化会生成新的集群 ID 和块池信息",
+        "新旧 ClusterID 不一致会导致 DataNode 无法启动或无法注册到 NameNode"
+      ],
+      "scoringNote": "答出“停止集群并删除 hadoop.tmp.dir 下内容后再格式化”4分；答出集群ID/块池不一致、NameNode 找不到 DataNode 的原因4分；表述完整2分。",
+      "explanation": "这是 Hadoop 运维最高频的踩坑点：格式化只刷新了 NameNode 的 ClusterID，若不清理 DataNode 的旧数据目录，两边 ID 对不上，DataNode 进程就会启动失败。"
+    }
+  ]
+}

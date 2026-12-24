@@ -10,6 +10,7 @@ import {
   Settings,
   Sun,
   XCircle,
+  Zap,
 } from 'lucide-react';
 import type { BankIndexItem, QuestionBank, SessionMode, UserData } from '../types';
 import { getTodayKey, makeProgressKey } from '../lib/storage';
@@ -25,6 +26,7 @@ interface HomeViewProps {
   onOpenSearch: () => void;
   onOpenSettings: () => void;
   onLaunchBank: (bankId: string, mode: SessionMode) => void;
+  onOpenSpeedMode: (bankId: string) => void;
   onStartSpecial: (kind: 'wrong' | 'bookmark' | 'review', bankId?: string) => void;
 }
 
@@ -37,6 +39,7 @@ export function HomeView({
   onOpenSearch,
   onOpenSettings,
   onLaunchBank,
+  onOpenSpeedMode,
   onStartSpecial,
 }: HomeViewProps) {
   const todayCount = userData.dailyActivity[getTodayKey()] ?? 0;
@@ -259,27 +262,34 @@ export function HomeView({
                   </div>
                 </div>
 
-                {/* Primary 3 Mode Buttons */}
-                <div className="grid grid-cols-3 gap-2 pt-0.5">
+                {/* Primary 4 Mode Buttons */}
+                <div className="grid grid-cols-4 gap-2 pt-0.5">
                   <button
                     onClick={() => onLaunchBank(item.id, 'practice')}
-                    className="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-indigo-600 text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 active:scale-[0.97] transition"
+                    className="flex items-center justify-center gap-1 py-2.5 rounded-2xl bg-indigo-600 text-white text-[13px] font-semibold shadow-sm shadow-indigo-600/20 active:scale-[0.97] transition"
                   >
-                    <PenLine className="w-4 h-4" />
+                    <PenLine className="w-3.5 h-3.5" />
                     做题
                   </button>
                   <button
-                    onClick={() => onLaunchBank(item.id, 'study')}
-                    className="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 text-sm font-semibold active:scale-[0.97] transition"
+                    onClick={() => onOpenSpeedMode(item.id)}
+                    className="flex items-center justify-center gap-1 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[13px] font-semibold shadow-sm shadow-orange-500/20 active:scale-[0.97] transition"
                   >
-                    <BookOpen className="w-4 h-4" />
+                    <Zap className="w-3.5 h-3.5 fill-current" />
+                    极速
+                  </button>
+                  <button
+                    onClick={() => onLaunchBank(item.id, 'study')}
+                    className="flex items-center justify-center gap-1 py-2.5 rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 text-[13px] font-semibold active:scale-[0.97] transition"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
                     背题
                   </button>
                   <button
                     onClick={() => onLaunchBank(item.id, 'exam')}
-                    className="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-slate-100 text-slate-800 dark:bg-white/10 dark:text-slate-100 text-sm font-semibold active:scale-[0.97] transition"
+                    className="flex items-center justify-center gap-1 py-2.5 rounded-2xl bg-slate-100 text-slate-800 dark:bg-white/10 dark:text-slate-100 text-[13px] font-semibold active:scale-[0.97] transition"
                   >
-                    <ClipboardCheck className="w-4 h-4" />
+                    <ClipboardCheck className="w-3.5 h-3.5" />
                     考试
                   </button>
                 </div>

@@ -85,12 +85,20 @@ export interface DailyActivity {
   [dateKey: string]: number; // YYYY-MM-DD -> count of questions practiced
 }
 
+export interface SpeedBankState {
+  groupSize: number;
+  shuffleOptions: boolean;
+  masteryThreshold: 1 | 2;
+  clearedGroups: number[];
+}
+
 export interface UserData {
   version: number;
   progress: Record<string, QuestionProgress>; // key: `${bankId}:${questionId}`
   settings: UserSettings;
   sequentialCursor: SequentialCursor;
   dailyActivity: DailyActivity;
+  speedProgress: Record<string, SpeedBankState>;
 }
 
 export type SessionMode = 'practice' | 'exam' | 'study' | 'review';

@@ -1,4 +1,4 @@
-import type { QuestionProgress, SrsRating, UserData, UserSettings } from '../types';
+import type { QuestionProgress, SpeedBankState, SrsRating, UserData, UserSettings } from '../types';
 import { calculateNextSrs } from './srs';
 
 const STORAGE_KEY = 'quizflow_user_data_v1';
@@ -9,6 +9,20 @@ export const DEFAULT_SETTINGS: UserSettings = {
   autoNextOnCorrect: false,
 };
 
+export const DEFAULT_SPEED_STATE: SpeedBankState = {
+  groupSize: 15,
+  shuffleOptions: true,
+  masteryThreshold: 1,
+  clearedGroups: [],
+};
+
+export function getSpeedBankState(data: UserData, bankId: string): SpeedBankState {
+  return {
+    ...DEFAULT_SPEED_STATE,
+    ...(data.speedProgress?.[bankId] ?? {}),
+  };
+}
+
 export function createEmptyUserData(): UserData {
   return {
     version: 1,
@@ -16,6 +30,7 @@ export function createEmptyUserData(): UserData {
     settings: { ...DEFAULT_SETTINGS },
     sequentialCursor: {},
     dailyActivity: {},
+    speedProgress: {},
   };
 }
 
@@ -57,6 +72,7 @@ export function loadUserData(): UserData {
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
       sequentialCursor: parsed.sequentialCursor ?? {},
       dailyActivity: parsed.dailyActivity ?? {},
+      speedProgress: parsed.speedProgress ?? {},
     };
   } catch {
     return createEmptyUserData();
@@ -188,6 +204,7 @@ export function validateImportedUserData(raw: string): UserData | null {
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
       sequentialCursor: parsed.sequentialCursor ?? {},
       dailyActivity: parsed.dailyActivity ?? {},
+      speedProgress: parsed.speedProgress ?? {},
     };
   } catch {
     return null;

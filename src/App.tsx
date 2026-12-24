@@ -6,6 +6,7 @@ import type {
   QuestionBank,
   SessionConfig,
   SessionMode,
+  SpeedBankState,
   SrsRating,
   UserData,
   UserSettings,
@@ -16,6 +17,7 @@ import {
   applySubjectiveCompleted,
   createEmptyUserData,
   getOrInitProgress,
+  getSpeedBankState,
   loadUserData,
   makeProgressKey,
   saveUserData,
@@ -25,6 +27,7 @@ import { shuffle } from './lib/quiz';
 import { HomeView } from './components/HomeView';
 import { LaunchModal } from './components/LaunchModal';
 import { QuizSessionView } from './components/QuizSessionView';
+import { SpeedModeView } from './components/SpeedModeView';
 import { SearchModal } from './components/SearchModal';
 import { SettingsModal } from './components/SettingsModal';
 
@@ -39,6 +42,7 @@ export function App() {
 
   const [launchTarget, setLaunchTarget] = useState<{ bankId: string; mode: SessionMode } | null>(null);
   const [activeSession, setActiveSession] = useState<SessionConfig | null>(null);
+  const [speedBankId, setSpeedBankId] = useState<string | null>(null);
   const [showSearch, setShowSearch] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -168,6 +172,36 @@ export function App() {
     }));
   }, []);
 
+  const handleUpdateSpeedState = useCallback((bankId: string, patch: Partial<SpeedBankState>) => {
+    setUserData((prev) => {
+      const cur = getSpeedBankState(prev, bankId);
+      return {
+        ...prev,
+        speedProgress: {
+          ...prev.speedProgress,
+          [bankId]: { ...cur, ...patch },
+        },
+      };
+    });
+  }, []);
+
+  const handleMarkGroupCleared = useCallback((bankId: string, groupIndex: number) => {
+    setUserData((prev) => {
+      const cur = getSpeedBankState(prev, bankId);
+      if (cur.clearedGroups.includes(groupIndex)) return prev;
+      return {
+        ...prev,
+        speedProgress: {
+          ...prev.speedProgress,
+          [bankId]: {
+            ...cur,
+            clearedGroups: [...cur.clearedGroups, groupIndex].sort((a, b) => a - b),
+          },
+        },
+      };
+    });
+  }, []);
+
   const handleStartSpecial = (kind: 'wrong' | 'bookmark' | 'review', targetBankId?: string) => {
     const now = Date.now();
     const banksToScan = targetBankId
@@ -221,6 +255,19 @@ export function App() {
     );
   }
 
+  if (speedBankId && loadedBanks[speedBankId]) {
+    return (
+      <SpeedModeView
+        bank={loadedBanks[speedBankId]}
+        speedState={getSpeedBankState(userData, speedBankId)}
+        onUpdateSpeedState={handleUpdateSpeedState}
+        onMarkGroupCleared={handleMarkGroupCleared}
+        onObjectiveAnswer={handleObjectiveAnswer}
+        onExit={() => setSpeedBankId(null)}
+      />
+    );
+  }
+
   if (activeSession) {
     return (
       <QuizSessionView
@@ -251,6 +298,7 @@ export function App() {
         onOpenSearch={() => setShowSearch(true)}
         onOpenSettings={() => setShowSettings(true)}
         onLaunchBank={(bankId, mode) => setLaunchTarget({ bankId, mode })}
+        onOpenSpeedMode={(bankId) => setSpeedBankId(bankId)}
         onStartSpecial={handleStartSpecial}
       />
 

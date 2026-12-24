@@ -129,3 +129,22 @@
 .pt-safe {
   padding-top: max(0.75rem, env(safe-area-inset-top));
 }
+
+/* KaTeX & embedded question images */
+.md-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.85rem;
+  margin: 0.6rem 0;
+  background-color: #ffffff;
+  padding: 0.25rem;
+}
+.katex-block-wrap {
+  overflow-x: auto;
+  padding: 0.35rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+.md-content .katex {
+  font-size: 1.06em;
+}
+

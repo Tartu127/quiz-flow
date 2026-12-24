@@ -116,7 +116,9 @@ export function QuizSessionView({
       ? 'hdfs-final'
       : currentQ.id.startsWith('py-')
         ? 'python-crawler-final'
-        : bankId;
+        : currentQ.id.startsWith('calc-')
+          ? 'calculus-final'
+          : bankId;
     const prog = getOrInitProgress(userData, realBankId, currentQ.id);
     setNoteDraft(prog.note);
     setShowNoteEditor(false);
@@ -144,6 +146,7 @@ export function QuizSessionView({
     if (bankId !== 'mixed') return bankId;
     if (q.id.startsWith('hdfs-')) return 'hdfs-final';
     if (q.id.startsWith('py-')) return 'python-crawler-final';
+    if (q.id.startsWith('calc-')) return 'calculus-final';
     return bankId;
   };
 

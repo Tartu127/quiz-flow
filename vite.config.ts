@@ -11,7 +11,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.svg', 'banks/*.json'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.svg', 'banks/*.json', 'banks/images/**/*'],
       manifest: {
         name: '刷题背题助手 · QuizFlow',
         short_name: '刷题助手',
@@ -32,7 +32,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
       }
     })

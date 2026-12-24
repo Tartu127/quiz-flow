@@ -1,6 +1,28 @@
 {
-  "generatedAt": "2026-12-22T14:13:44.499Z",
+  "generatedAt": "2026-12-24T12:04:12.832Z",
   "banks": [
+    {
+      "id": "calculus-final",
+      "title": "高等数学期末题库",
+      "subtitle": "单选 223 · 填空 5 · 计算 5 · 支持数学公式与图像",
+      "description": "涵盖极限与连续、导数与微分、中值定理与导数应用、不定积分、填空题与计算题，共 233 题完整答案与解析。",
+      "accentColor": "#8b5cf6",
+      "file": "calculus-final.json",
+      "updatedAt": "2026-12-24",
+      "total": 233,
+      "typeCounts": {
+        "single": 223,
+        "short_answer": 10
+      },
+      "modules": [
+        "极限与连续",
+        "导数与微分",
+        "中值定理与导数应用",
+        "不定积分",
+        "填空题",
+        "计算题"
+      ]
+    },
     {
       "id": "hdfs-final",
       "title": "大数据平台基础期末题库（HDFS）",

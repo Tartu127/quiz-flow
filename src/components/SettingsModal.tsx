@@ -81,11 +81,12 @@ export function SettingsModal({
           {/* Theme */}
           <div className="space-y-2">
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">外观主题</div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
               {(
                 [
                   { v: 'system', l: '跟随系统' },
-                  { v: 'light', l: '浅色模式' },
+                  { v: 'light', l: '浅色' },
+                  { v: 'paper', l: '护眼暖纸' },
                   { v: 'dark', l: '深色护眼' },
                 ] as const
               ).map((t) => (
@@ -99,6 +100,31 @@ export function SettingsModal({
                   }`}
                 >
                   {t.l}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Font Size */}
+          <div className="space-y-2">
+            <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">字体大小</div>
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  { v: 'normal', l: '标准字号' },
+                  { v: 'large', l: '偏大（看公式更舒适）' },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.v}
+                  onClick={() => onUpdateSettings({ fontSize: f.v })}
+                  className={`py-2.5 rounded-2xl text-xs font-semibold transition ${
+                    userData.settings.fontSize === f.v
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-700 dark:bg-white/8 dark:text-slate-300'
+                  }`}
+                >
+                  {f.l}
                 </button>
               ))}
             </div>
@@ -127,25 +153,56 @@ export function SettingsModal({
           </div>
 
           {/* Auto next on correct */}
-          <div className="flex items-center justify-between rounded-2xl bg-slate-50 dark:bg-white/5 px-4 py-3">
-            <div>
-              <div className="text-sm font-medium">做题答对自动跳下一题</div>
-              <div className="text-[11px] text-slate-400">客观题选对后 0.5 秒自动切题</div>
-            </div>
-            <button
-              onClick={() =>
-                onUpdateSettings({ autoNextOnCorrect: !userData.settings.autoNextOnCorrect })
-              }
-              className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
-                userData.settings.autoNextOnCorrect ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-white/20'
-              }`}
-            >
-              <div
-                className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                  userData.settings.autoNextOnCorrect ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
+          <div className="space-y-2">
+            {(
+              [
+                {
+                  key: 'autoNextOnCorrect',
+                  title: '做题答对自动跳下一题',
+                  sub: '客观题选对后 0.5 秒自动切题（支持左右滑动切题）',
+                },
+                {
+                  key: 'enableHaptics',
+                  title: '答题轻震动反馈',
+                  sub: '答对轻震一下、答错双震提示（部分手机浏览器支持）',
+                },
+                {
+                  key: 'enableSound',
+                  title: '答题柔和提示音',
+                  sub: '选对/选错播放轻柔反馈音效，极速刷题更有节奏感',
+                },
+                {
+                  key: 'keepScreenAwake',
+                  title: '扫题 / 背题保持屏幕常亮',
+                  sub: '极速扫题、大题速背与背题模式下防止手机自动息屏',
+                },
+              ] as const
+            ).map((item) => {
+              const on = userData.settings[item.key];
+              return (
+                <div
+                  key={item.key}
+                  className="flex items-center justify-between rounded-2xl bg-slate-50 dark:bg-white/5 px-4 py-3"
+                >
+                  <div className="pr-3">
+                    <div className="text-sm font-medium">{item.title}</div>
+                    <div className="text-[11px] text-slate-400">{item.sub}</div>
+                  </div>
+                  <button
+                    onClick={() => onUpdateSettings({ [item.key]: !on })}
+                    className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 ${
+                      on ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-white/20'
+                    }`}
+                  >
+                    <div
+                      className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                        on ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           {/* Backup & Restore */}

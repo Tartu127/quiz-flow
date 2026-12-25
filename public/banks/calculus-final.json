@@ -3500,5 +3500,27 @@
       "explanation": "求隐函数微分时，直接对两边同时取微分并利用一阶微分形式不变性（或先求 $y'$ 再乘以 $\\mathrm{d}x$）均可，注意最终结果必须保留 $\\mathrm{d}x$。",
       "number": 233
     }
-  ]
+  ],
+  "cheatSheet": {
+    "title": "高等数学考前核心公式速查表",
+    "subtitle": "等价无穷小 · 重要极限 · 求导公式 · 积分公式",
+    "sections": [
+      {
+        "heading": "一、常用等价无穷小（$x \\to 0$ 时）",
+        "content": "- $\\sin x \\sim x$，$\\tan x \\sim x$，$\\arcsin x \\sim x$，$\\arctan x \\sim x$\n- $1 - \\cos x \\sim \\frac{1}{2}x^2$\n- $e^x - 1 \\sim x$，$a^x - 1 \\sim x\\ln a$，$\\ln(1+x) \\sim x$\n- $(1+x)^\\alpha - 1 \\sim \\alpha x$（特例：$\\sqrt{1+x}-1 \\sim \\frac{1}{2}x$）\n- **注意**：乘除因子可直接替换，加减项替换需谨慎（防主部相消）。"
+      },
+      {
+        "heading": "二、两个重要极限与连续/可导关系",
+        "content": "- 第一重要极限：$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$（推广：$\\lim_{x \\to 0} \\frac{\\sin ax}{bx} = \\frac{a}{b}$）\n- 第二重要极限：$\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x = e$，$\\lim_{x \\to 0} (1+x)^{\\frac{1}{x}} = e$\n- 推广公式：$\\lim_{x \\to \\infty} \\left(1 + \\frac{a}{x}\\right)^{bx+d} = e^{ab}$\n- **核心逻辑链**：**可导 $\\Leftrightarrow$ 可微 $\\Rightarrow$ 连续 $\\Rightarrow$ 极限存在**（逆命题均不成立）；左右极限存在且相等 $\\Leftrightarrow$ 极限存在。"
+      },
+      {
+        "heading": "三、基本求导公式与微分法则",
+        "content": "| 函数 $y$ | 导数 $y'$ | 函数 $y$ | 导数 $y'$ |\n| :--- | :--- | :--- | :--- |\n| $x^\\alpha$ | $\\alpha x^{\\alpha-1}$ | $e^x$ / $a^x$ | $e^x$ / $a^x\\ln a$ |\n| $\\ln x$ | $\\frac{1}{x}$ | $\\log_a x$ | $\\frac{1}{x\\ln a}$ |\n| $\\sin x$ / $\\cos x$ | $\\cos x$ / $-\\sin x$ | $\\tan x$ / $\\cot x$ | $\\sec^2 x$ / $-\\csc^2 x$ |\n| $\\arcsin x$ | $\\frac{1}{\\sqrt{1-x^2}}$ | $\\arctan x$ | $\\frac{1}{1+x^2}$ |\n\n- **微分**：$dy = f'(x)\\,dx$；**参数方程**：$\\frac{dy}{dx} = \\frac{y'(t)}{x'(t)}$；**幂指函数**：两边取对数 $\\ln y$ 再求导。\n- **高阶导数**：$(\\sin ax)^{(n)} = a^n\\sin(ax + \\frac{n\\pi}{2})$，$(\\cos ax)^{(n)} = a^n\\cos(ax + \\frac{n\\pi}{2})$。"
+      },
+      {
+        "heading": "四、中值定理、洛必达与常用不定积分",
+        "content": "- **洛必达法则**：仅适用于 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 型，上下分别求导。\n- **极值与拐点**：$f'(x_0)=0$ 为驻点（极值看一阶导变号或 $f''(x_0)$ 符号）；拐点看二阶导 $f''(x)$ 变号。\n- **常用不定积分**：\n  - $\\int x^\\alpha\\,dx = \\frac{x^{\\alpha+1}}{\\alpha+1}+C$ ($\\alpha\\neq -1$)，$\\int \\frac{1}{x}\\,dx = \\ln|x|+C$\n  - $\\int e^x\\,dx = e^x+C$，$\\int \\cos x\\,dx = \\sin x+C$，$\\int \\sin x\\,dx = -\\cos x+C$\n  - $\\int \\sec^2 x\\,dx = \\tan x+C$，$\\int \\frac{1}{1+x^2}\\,dx = \\arctan x+C$，$\\int \\frac{1}{\\sqrt{1-x^2}}\\,dx = \\arcsin x+C$\n  - **分部积分**：$\\int u\\,dv = uv - \\int v\\,du$（口诀：**反对幂指三**，越靠后越优先凑进 $dv$）。"
+      }
+    ]
+  }
 }

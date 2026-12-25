@@ -1608,5 +1608,27 @@
       ],
       "explanation": "注意示例 JSON 中第一个商品名 `\"Python 编程手册 \"` 末尾带有空格，提取时顺手 `.strip()` 是一个加分细节；`response.json()` 解析失败时会抛出 `ValueError`（或其子类 `requests.exceptions.JSONDecodeError`）。"
     }
-  ]
+  ],
+  "cheatSheet": {
+    "title": "Python 爬虫考前高频速查表",
+    "subtitle": "HTTP · 解析三剑客 · 存储 · 动态网页 · 常用库",
+    "sections": [
+      {
+        "heading": "一、爬虫流程、状态码与基础易错点",
+        "content": "- **四步流程**：发送请求 → 获取响应 → 解析内容 → 保存数据。\n- **常见状态码**：`200` 成功 · `403` 服务器拒绝访问 · `404` 页面不存在 · `500` 服务器内部错误。\n- **GET vs POST**：GET 参数拼在 URL（`params=`）；POST 参数在请求体（表单 `data=dict` / JSON `json=dict`）。\n- **高频易错判断**：\n  - `strip()` 只去首尾空白，不去中间空格；字符串不可变（`replace()` 不改原串）。\n  - `Min-Max` 标准化：$(x - \\min)/(\\max - \\min)$ 映射到 $[0, 1]$。\n  - 字典键必须不可变（列表不能做键）；`len(\"Python 爬虫\") == 9`（含空格和汉字逐字计数）。"
+      },
+      {
+        "heading": "二、三大解析方式速查对比",
+        "content": "| 方式 | 核心用法 | 关键易错点 |\n| :--- | :--- | :--- |\n| **正则 `re`** | `re.findall()` 返回列表；`re.search()` 全串首个；`re.match()` 仅开头 | `r\"\\d+\"` 防转义；`.` 默认不匹配换行；`re.sub()` 是替换 |\n| **BeautifulSoup** | `from bs4 import BeautifulSoup`；`find()` 首个 / `find_all()` 列表 | `class_='title'` 带下划线；`tag.get_text()` 取文本；`tag.get('href')` 取属性 |\n| **lxml + XPath** | `tree = etree.HTML(html)`；`tree.xpath(...)` **总返回列表** | `/` 直接子节点、`//` 所有后代；`text()` 取文本；`contains(@class,'item')`；`lxml` 是第三方库 |"
+      },
+      {
+        "heading": "三、文件、图片与 MySQL 存储",
+        "content": "- **文件模式**：`'r'` 只读 · `'w'` 清空重写 · `'a'` 追加 · `'wb'` 二进制写图片（配合 `response.content`，不能用 `.text`）。\n- **CSV 与中文**：`with open('a.csv', 'w', encoding='utf-8', newline='') as f:` 自动关文件、防乱码、防空行。\n- **Pillow**：`img = Image.open('a.jpg')`，`img.size` 获取宽高。\n- **PyMySQL**：`cursor = conn.cursor()` → 参数化防注入 `cursor.execute(\"INSERT ... VALUES(%s)\", (val,))` → 必须 **`conn.commit()`** 生效 → 关闭游标与连接。"
+      },
+      {
+        "heading": "四、动态网页、会话与后处理库",
+        "content": "- **AJAX 抓包**：Network → `XHR/Fetch` 过滤 → `response.json()` 解析为字典/列表。\n- **Cookie / Session**：`requests.Session()` 自动跨请求保持 Cookie；服务端通过 `Set-Cookie` 下发。\n- **Selenium 4**：`driver.find_element(By.ID, 'kw')`；`close()` 关当前窗口，**`quit()` 结束整个会话释放驱动**。\n- **标准库 `urllib`**：`urllib.request.urlopen(urllib.request.Request(url, headers=headers))`；POST 的 `data` 必须编码为 `bytes`。\n- **`jieba`**：`jieba.cut(s, cut_all=False)` 默认**精确模式**。\n- **`matplotlib`**：`plt.bar()` 柱状图、`plt.plot()` 折线图；中文方框设 `rcParams['font.sans-serif'] = ['SimHei']`；**`plt.savefig()` 必须在 `plt.show()` 之前调用**！"
+      }
+    ]
+  }
 }

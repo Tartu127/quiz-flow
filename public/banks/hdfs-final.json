@@ -2309,5 +2309,27 @@
       "scoringNote": "答出“停止集群并删除 hadoop.tmp.dir 下内容后再格式化”4分；答出集群ID/块池不一致、NameNode 找不到 DataNode 的原因4分；表述完整2分。",
       "explanation": "这是 Hadoop 运维最高频的踩坑点：格式化只刷新了 NameNode 的 ClusterID，若不清理 DataNode 的旧数据目录，两边 ID 对不上，DataNode 进程就会启动失败。"
     }
-  ]
+  ],
+  "cheatSheet": {
+    "title": "HDFS 考前高频考点速查表",
+    "subtitle": "端口 · 配置 · Shell 命令 · 核心机制口诀",
+    "sections": [
+      {
+        "heading": "一、核心默认参数与端口（必背数字）",
+        "content": "| 项目 | 默认值 / 端口 | 备注 |\n| :--- | :--- | :--- |\n| Hadoop 3.x RPC 端口 (`fs.defaultFS`) | `9820` | 1.x 为 9000，2.x 为 8020 |\n| NameNode Web UI | `9870` | SecondaryNameNode 为 `9868` |\n| 默认块大小 (`dfs.blocksize`) | `128MB` | 1.x 为 64MB；末块按实际大小占空间 |\n| 单块元数据内存占用 | 约 `150 字节` | 大量小文件耗尽 NameNode 内存 |\n| 默认副本数 (`dfs.replication`) | `3` | 伪分布式设为 `1` |\n| DataNode 心跳间隔 | `3 秒` | 宕机超时默认 `10分30秒` |\n| SecondaryNN 检查点周期 | `3600 秒` (1小时) | 或事务 100 万次 / edits 满 64MB |\n| 安全模式退出条件 | `99.9%` 块满足最小副本 | 满足后 30 秒退出 |\n| 回收站属性 (`fs.trash.interval`) | 单位：**分钟** | 0 表示关闭回收站 |\n| 负载均衡阈值 (`balancer -threshold`) | `10` (10%) | 单节点内多盘用 `diskbalancer` |"
+      },
+      {
+        "heading": "二、高频 HDFS Shell 与管理命令",
+        "content": "- **目录/文件**：`-mkdir -p` 多级创建 · `-touchz` 空文件 · `-ls -R` 递归查看 · `-cat` 看内容\n- **上传**：`-put` / `-copyFromLocal`（保留本地） · `-moveFromLocal`（上传后**删本地**）\n- **下载**：`-get` / `-copyToLocal` · `-getmerge` 合并下载\n- **追加/副本**：`-appendToFile` 末尾追加（不支持中间修改） · `-setrep 3 /path` 改副本\n- **删除**：`-rm -r` 删非空目录 · `-rmdir` 只能删空目录 · `-skipTrash` 跳过回收站直接删\n- **属性/判断**：`-stat` 默认打印**创建时间**（`%o` 块大小、`%b` 文件大小、`%r` 副本数）；`-test -e/-z/-d`（无 `-x`）\n- **集群管理**：`hdfs namenode -format` 格式化 · `start-dfs.sh` 启动 · `hdfs dfsadmin -safemode get/enter/leave` 安全模式 · `hdfs fsck /` 健康检查 · `hdfs oiv` 看 fsimage / `hdfs oev` 看 edits"
+      },
+      {
+        "heading": "三、核心配置文件与组件定位",
+        "content": "- **`core-site.xml`**：`fs.defaultFS`、`hadoop.tmp.dir`、`fs.trash.interval`\n- **`hdfs-site.xml`**：`dfs.replication`、`dfs.blocksize`、`dfs.datanode.data.dir`、`dfs.hosts.exclude`\n- **Google 三篇论文**：2003 `GFS`（存储）→ 2004 `MapReduce`（计算）→ 2006 `BigTable`（非结构化）\n- **生态分工**：`Sqoop` 关系库↔HDFS · `Flume` 采日志 · `Kafka` 实时流 · `Hive` 类SQL数仓 · `ZooKeeper` 协调 · `Oozie` 工作流调度"
+      },
+      {
+        "heading": "四、简答题极速口诀",
+        "content": "- **读流程**：`open()` → RPC 问 NameNode 拿就近排序列表 → 返回 `FSDataInputStream` → `read()` 直连 DataNode 读块 → 切块续读 → `close()`。\n- **写流程**：`create()` → NameNode 校验建文件 → 返回 `FSDataOutputStream/DFSOutputStream` → 切 `packet` 入 `data queue` → `DataStreamer` 建 `pipeline` 流式传输并移入 `ack queue` → 确认移除 → `close()` + `complete()`。\n- **SecondaryNN**：周期合并 `fsimage` + `editlog`（**不是热备份**）：停旧建新日志 → HTTP 拉取 → 内存合并生成 `fsimage_x.ckpt` → HTTP 回传 → NameNode 更名替换。\n- **重复格式化**：必先**停集群 + 删除 `hadoop.tmp.dir` 下旧数据**，否则新旧 ClusterID 不一致导致 DataNode 无法启动。"
+      }
+    ]
+  }
 }

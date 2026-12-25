@@ -20,6 +20,17 @@ export interface ExamConfig {
   scores?: Partial<Record<'single' | 'multiple' | 'boolean', number>>;
 }
 
+export interface CheatSheetSection {
+  heading: string;
+  content: string; // Markdown + KaTeX supported
+}
+
+export interface CheatSheet {
+  title: string;
+  subtitle?: string;
+  sections: CheatSheetSection[];
+}
+
 export interface QuestionBank {
   id: string;
   title: string;
@@ -28,6 +39,7 @@ export interface QuestionBank {
   accentColor?: string;
   updatedAt: string;
   examConfig?: ExamConfig;
+  cheatSheet?: CheatSheet;
   questions: Question[];
 }
 
@@ -71,10 +83,32 @@ export interface QuestionProgress {
   srs?: SrsRecord;
 }
 
+export type ThemeMode = 'system' | 'light' | 'dark' | 'paper';
+export type FontScale = 'normal' | 'large';
+
 export interface UserSettings {
-  theme: 'system' | 'light' | 'dark';
+  theme: ThemeMode;
+  fontSize: FontScale;
   autoRemoveWrongAfter: number; // consecutive correct count to auto-remove from wrong book (0 = disabled)
   autoNextOnCorrect: boolean;
+  enableHaptics: boolean;
+  enableSound: boolean;
+  keepScreenAwake: boolean;
+}
+
+export interface ExamHistoryRecord {
+  id: string;
+  bankId: string;
+  bankTitle: string;
+  timestamp: number;
+  earnedScore: number;
+  maxScore: number;
+  accuracy: number;
+  elapsedSec: number;
+  correct: number;
+  wrong: number;
+  unanswered: number;
+  wrongQuestionIds: string[];
 }
 
 export interface SequentialCursor {
@@ -90,6 +124,7 @@ export interface SpeedBankState {
   shuffleOptions: boolean;
   masteryThreshold: 1 | 2;
   clearedGroups: number[];
+  clearedSubjectiveIds?: string[];
 }
 
 export interface UserData {
@@ -99,6 +134,7 @@ export interface UserData {
   sequentialCursor: SequentialCursor;
   dailyActivity: DailyActivity;
   speedProgress: Record<string, SpeedBankState>;
+  examHistory: ExamHistoryRecord[];
 }
 
 export type SessionMode = 'practice' | 'exam' | 'study' | 'review';

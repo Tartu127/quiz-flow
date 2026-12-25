@@ -23,6 +23,24 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
+/* Warm Paper eye-care theme */
+html.paper body {
+  background-color: #f6f1e7 !important;
+  color: #2b2620 !important;
+}
+.paper .ios-card {
+  background-color: #fffdf8;
+  box-shadow: 0 2px 12px rgba(92, 72, 42, 0.07), 0 0 0 1px rgba(140, 115, 78, 0.12);
+}
+.paper .ios-glass {
+  background-color: rgba(246, 241, 231, 0.88);
+}
+
+/* Large font scale mode */
+html.font-large {
+  font-size: 17.5px;
+}
+
 .ios-glass {
   background-color: rgba(255, 255, 255, 0.84);
   backdrop-filter: saturate(180%) blur(20px);
@@ -147,4 +165,31 @@
 .md-content .katex {
   font-size: 1.06em;
 }
+
+/* Markdown tables inside Cheat Sheets */
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84em;
+  margin: 0.5rem 0;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.md-content th,
+.md-content td {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  padding: 0.42rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.md-content th {
+  background-color: rgba(79, 70, 229, 0.07);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dark .md-content th {
+  background-color: rgba(129, 140, 248, 0.14);
+}
+
 

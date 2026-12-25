@@ -1,12 +1,23 @@
-import type { QuestionProgress, SpeedBankState, SrsRating, UserData, UserSettings } from '../types';
+import type {
+  ExamHistoryRecord,
+  QuestionProgress,
+  SpeedBankState,
+  SrsRating,
+  UserData,
+  UserSettings,
+} from '../types';
 import { calculateNextSrs } from './srs';
 
 const STORAGE_KEY = 'quizflow_user_data_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
   theme: 'system',
+  fontSize: 'normal',
   autoRemoveWrongAfter: 2,
   autoNextOnCorrect: false,
+  enableHaptics: true,
+  enableSound: false,
+  keepScreenAwake: true,
 };
 
 export const DEFAULT_SPEED_STATE: SpeedBankState = {
@@ -14,6 +25,7 @@ export const DEFAULT_SPEED_STATE: SpeedBankState = {
   shuffleOptions: true,
   masteryThreshold: 1,
   clearedGroups: [],
+  clearedSubjectiveIds: [],
 };
 
 export function getSpeedBankState(data: UserData, bankId: string): SpeedBankState {
@@ -31,6 +43,14 @@ export function createEmptyUserData(): UserData {
     sequentialCursor: {},
     dailyActivity: {},
     speedProgress: {},
+    examHistory: [],
+  };
+}
+
+export function appendExamHistory(data: UserData, record: ExamHistoryRecord): UserData {
+  return {
+    ...data,
+    examHistory: [record, ...(data.examHistory ?? [])].slice(0, 50),
   };
 }
 
@@ -73,6 +93,7 @@ export function loadUserData(): UserData {
       sequentialCursor: parsed.sequentialCursor ?? {},
       dailyActivity: parsed.dailyActivity ?? {},
       speedProgress: parsed.speedProgress ?? {},
+      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
     };
   } catch {
     return createEmptyUserData();
@@ -205,6 +226,7 @@ export function validateImportedUserData(raw: string): UserData | null {
       sequentialCursor: parsed.sequentialCursor ?? {},
       dailyActivity: parsed.dailyActivity ?? {},
       speedProgress: parsed.speedProgress ?? {},
+      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
     };
   } catch {
     return null;

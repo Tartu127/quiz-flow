@@ -19,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type {
+  ExamHistoryRecord,
   Question,
   SessionConfig,
   SrsRating,
@@ -33,6 +34,8 @@ import {
 } from '../lib/quiz';
 import { formatNextReviewLabel } from '../lib/srs';
 import { getOrInitProgress } from '../lib/storage';
+import { triggerFeedback } from '../lib/feedback';
+import { useSwipeNavigation, useWakeLock } from '../lib/hooks';
 import { MarkdownView } from './MarkdownView';
 
 interface QuizSessionViewProps {
@@ -46,6 +49,7 @@ interface QuizSessionViewProps {
   onToggleWrongBook: (bankId: string, questionId: string) => void;
   onSaveNote: (bankId: string, questionId: string, note: string) => void;
   onUpdateSequentialCursor: (bankId: string, index: number) => void;
+  onSaveExamHistory?: (record: ExamHistoryRecord) => void;
 }
 
 type AnswerValue = string | string[] | boolean;
@@ -67,6 +71,7 @@ export function QuizSessionView({
   onToggleWrongBook,
   onSaveNote,
   onUpdateSequentialCursor,
+  onSaveExamHistory,
 }: QuizSessionViewProps) {
   const { mode, bankId, questions } = session;
   const isExam = mode === 'exam';
@@ -101,6 +106,16 @@ export function QuizSessionView({
   const [reportTab, setReportTab] = useState<'all_obj' | 'wrong_obj' | 'subjective'>('all_obj');
 
   const currentQ: Question | undefined = questions[currentIdx];
+
+  // Keep screen awake in study mode if enabled
+  useWakeLock(userData.settings.keepScreenAwake && isStudy && !examSubmitted);
+
+  // Swipe left/right to navigate between questions
+  const swipeHandlers = useSwipeNavigation({
+    enabled: !examSubmitted && !showSheet,
+    onSwipeLeft: () => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)),
+    onSwipeRight: () => setCurrentIdx((i) => Math.max(0, i - 1)),
+  });
 
   // Track sequential cursor
   useEffect(() => {
@@ -152,17 +167,58 @@ export function QuizSessionView({
 
   const handleSubmitExam = () => {
     if (examSubmitted) return;
-    setExamElapsedSec(Math.floor((Date.now() - examStartedAt) / 1000));
-    // Record objective results into user progress (wrong book, stats, SRS)
+    const elapsed = Math.floor((Date.now() - examStartedAt) / 1000);
+    setExamElapsedSec(elapsed);
+
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+    let earnedScore = 0;
+    let maxScore = 0;
+    const wrongQuestionIds: string[] = [];
+
     for (const q of questions) {
       if (isObjectiveType(q.type)) {
+        const unitScore =
+          session.examScores?.[q.type as 'single' | 'multiple' | 'boolean'] ??
+          (q.type === 'multiple' ? 2 : 1);
+        maxScore += unitScore;
         const ans = answers[q.id];
-        if (ans !== undefined) {
+        if (ans === undefined || (Array.isArray(ans) && ans.length === 0)) {
+          unanswered++;
+          wrongQuestionIds.push(q.id);
+        } else {
           const ok = checkObjectiveAnswer(q, ans);
           onObjectiveAnswer(resolveBankId(q), q.id, ok);
+          if (ok) {
+            correct++;
+            earnedScore += unitScore;
+          } else {
+            wrong++;
+            wrongQuestionIds.push(q.id);
+          }
         }
       }
     }
+
+    const totalObj = correct + wrong + unanswered;
+    if (onSaveExamHistory && totalObj > 0) {
+      onSaveExamHistory({
+        id: `exam_${Date.now()}`,
+        bankId: session.bankId,
+        bankTitle: session.bankTitle,
+        timestamp: Date.now(),
+        earnedScore,
+        maxScore,
+        accuracy: Math.round((correct / totalObj) * 100),
+        elapsedSec: elapsed,
+        correct,
+        wrong,
+        unanswered,
+        wrongQuestionIds,
+      });
+    }
+
     setExamSubmitted(true);
     setShowSheet(false);
   };
@@ -445,6 +501,7 @@ export function QuizSessionView({
     if (!isExam) {
       const ok = checkObjectiveAnswer(currentQ, letter);
       onObjectiveAnswer(realBankId, currentQ.id, ok);
+      triggerFeedback(ok ? 'correct' : 'wrong', userData.settings);
       if (ok && userData.settings.autoNextOnCorrect && currentIdx < questions.length - 1) {
         window.setTimeout(() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)), 550);
       }
@@ -474,6 +531,7 @@ export function QuizSessionView({
     setAnswers((prev) => ({ ...prev, [currentQ.id]: picked }));
     const ok = checkObjectiveAnswer(currentQ, picked);
     onObjectiveAnswer(realBankId, currentQ.id, ok);
+    triggerFeedback(ok ? 'correct' : 'wrong', userData.settings);
     if (ok && userData.settings.autoNextOnCorrect && currentIdx < questions.length - 1) {
       window.setTimeout(() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)), 550);
     }
@@ -487,6 +545,7 @@ export function QuizSessionView({
     if (!isExam) {
       const ok = checkObjectiveAnswer(currentQ, val);
       onObjectiveAnswer(realBankId, currentQ.id, ok);
+      triggerFeedback(ok ? 'correct' : 'wrong', userData.settings);
       if (ok && userData.settings.autoNextOnCorrect && currentIdx < questions.length - 1) {
         window.setTimeout(() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)), 550);
       }
@@ -592,7 +651,10 @@ export function QuizSessionView({
       </header>
 
       {/* Main Question Card */}
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-4">
+      <main
+        {...swipeHandlers}
+        className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-4"
+      >
         <article className="ios-card rounded-3xl p-5 space-y-4">
           {/* Meta row */}
           <div className="flex flex-wrap items-center gap-1.5">

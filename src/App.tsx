@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type {
   BankIndex,
   BankIndexItem,
+  ExamHistoryRecord,
   Question,
   QuestionBank,
   SessionConfig,
@@ -12,6 +13,7 @@ import type {
   UserSettings,
 } from './types';
 import {
+  appendExamHistory,
   applyObjectiveAnswer,
   applySrsRating,
   applySubjectiveCompleted,
@@ -28,6 +30,9 @@ import { HomeView } from './components/HomeView';
 import { LaunchModal } from './components/LaunchModal';
 import { QuizSessionView } from './components/QuizSessionView';
 import { SpeedModeView } from './components/SpeedModeView';
+import { CollectionView } from './components/CollectionView';
+import { CheatSheetModal } from './components/CheatSheetModal';
+import { ExamHistoryModal } from './components/ExamHistoryModal';
 import { SearchModal } from './components/SearchModal';
 import { SettingsModal } from './components/SettingsModal';
 
@@ -43,6 +48,17 @@ export function App() {
   const [launchTarget, setLaunchTarget] = useState<{ bankId: string; mode: SessionMode } | null>(null);
   const [activeSession, setActiveSession] = useState<SessionConfig | null>(null);
   const [speedBankId, setSpeedBankId] = useState<string | null>(null);
+  const [customSpeedDrill, setCustomSpeedDrill] = useState<{
+    bankId: string;
+    label: string;
+    questions: Question[];
+  } | null>(null);
+  const [collectionView, setCollectionView] = useState<{
+    kind: 'wrong' | 'bookmark';
+    bankId?: string;
+  } | null>(null);
+  const [cheatSheetBankId, setCheatSheetBankId] = useState<string | null>(null);
+  const [showExamHistory, setShowExamHistory] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -51,22 +67,25 @@ export function App() {
     saveUserData(userData);
   }, [userData]);
 
-  // Apply theme
+  // Apply theme (light / dark / paper / system) & font scale
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const syncTheme = () => {
       const dark =
         userData.settings.theme === 'dark' ||
         (userData.settings.theme === 'system' && media.matches);
+      const paper = userData.settings.theme === 'paper';
       setIsDark(dark);
       document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.classList.toggle('paper', paper);
+      document.documentElement.classList.toggle('font-large', userData.settings.fontSize === 'large');
     };
     syncTheme();
     media.addEventListener('change', syncTheme);
     return () => media.removeEventListener('change', syncTheme);
-  }, [userData.settings.theme]);
+  }, [userData.settings.theme, userData.settings.fontSize]);
 
-  // Fetch bank index + all banks (small static JSON files, fast & enables instant global search/stats)
+  // Fetch bank index + all banks
   useEffect(() => {
     let cancelled = false;
     async function loadAll() {
@@ -202,7 +221,16 @@ export function App() {
     });
   }, []);
 
+  const handleSaveExamHistory = useCallback((record: ExamHistoryRecord) => {
+    setUserData((prev) => appendExamHistory(prev, record));
+  }, []);
+
   const handleStartSpecial = (kind: 'wrong' | 'bookmark' | 'review', targetBankId?: string) => {
+    if (kind === 'wrong' || kind === 'bookmark') {
+      setCollectionView({ kind, bankId: targetBankId });
+      return;
+    }
+
     const now = Date.now();
     const banksToScan = targetBankId
       ? loadedBanks[targetBankId]
@@ -214,26 +242,34 @@ export function App() {
     for (const bank of banksToScan) {
       for (const q of bank.questions) {
         const p = userData.progress[makeProgressKey(bank.id, q.id)];
-        if (kind === 'wrong' && p?.inWrongBook) picked.push(q);
-        if (kind === 'bookmark' && p?.bookmarked) picked.push(q);
-        if (kind === 'review' && isDueForReview(p, now)) picked.push(q);
+        if (isDueForReview(p, now)) picked.push(q);
       }
     }
 
     if (picked.length === 0) return;
 
-    const labelMap = {
-      wrong: '错题本专练',
-      bookmark: '收藏夹专练',
-      review: '今日遗忘曲线复习',
-    };
-
     setActiveSession({
-      mode: kind === 'review' ? 'review' : 'practice',
+      mode: 'review',
       bankId: targetBankId ?? 'mixed',
       bankTitle: targetBankId ? (loadedBanks[targetBankId]?.title ?? '题库') : '全部题库',
       questions: shuffle(picked),
-      sourceLabel: labelMap[kind],
+      sourceLabel: '今日遗忘曲线复习',
+    });
+  };
+
+  const handleRetryExamWrong = (rec: ExamHistoryRecord) => {
+    const bank = loadedBanks[rec.bankId];
+    if (!bank) return;
+    const idSet = new Set(rec.wrongQuestionIds);
+    const qs = bank.questions.filter((q) => idSet.has(q.id));
+    if (qs.length === 0) return;
+    setShowExamHistory(false);
+    setActiveSession({
+      mode: 'practice',
+      bankId: bank.id,
+      bankTitle: bank.title,
+      questions: shuffle(qs),
+      sourceLabel: '重刷模考错题',
     });
   };
 
@@ -255,19 +291,56 @@ export function App() {
     );
   }
 
-  if (speedBankId && loadedBanks[speedBankId]) {
+  // Custom speed drill (launched from Wrong Book / Bookmarks)
+  if (customSpeedDrill) {
+    const virtualBank: QuestionBank = loadedBanks[customSpeedDrill.bankId] ?? {
+      id: 'mixed',
+      title: customSpeedDrill.label,
+      updatedAt: '',
+      questions: customSpeedDrill.questions,
+    };
     return (
       <SpeedModeView
-        bank={loadedBanks[speedBankId]}
-        speedState={getSpeedBankState(userData, speedBankId)}
+        bank={virtualBank}
+        speedState={getSpeedBankState(userData, virtualBank.id)}
+        settings={userData.settings}
+        customDrill={{
+          label: customSpeedDrill.label,
+          questions: customSpeedDrill.questions,
+        }}
         onUpdateSpeedState={handleUpdateSpeedState}
         onMarkGroupCleared={handleMarkGroupCleared}
         onObjectiveAnswer={handleObjectiveAnswer}
-        onExit={() => setSpeedBankId(null)}
+        onExit={() => setCustomSpeedDrill(null)}
       />
     );
   }
 
+  // Regular per-bank Speed Mode
+  if (speedBankId && loadedBanks[speedBankId]) {
+    return (
+      <>
+        <SpeedModeView
+          bank={loadedBanks[speedBankId]}
+          speedState={getSpeedBankState(userData, speedBankId)}
+          settings={userData.settings}
+          onOpenCheatSheet={() => setCheatSheetBankId(speedBankId)}
+          onUpdateSpeedState={handleUpdateSpeedState}
+          onMarkGroupCleared={handleMarkGroupCleared}
+          onObjectiveAnswer={handleObjectiveAnswer}
+          onExit={() => setSpeedBankId(null)}
+        />
+        {cheatSheetBankId && loadedBanks[cheatSheetBankId]?.cheatSheet && (
+          <CheatSheetModal
+            cheatSheet={loadedBanks[cheatSheetBankId].cheatSheet!}
+            onClose={() => setCheatSheetBankId(null)}
+          />
+        )}
+      </>
+    );
+  }
+
+  // Active Practice / Exam / Study / SRS Review Session
   if (activeSession) {
     return (
       <QuizSessionView
@@ -281,6 +354,36 @@ export function App() {
         onToggleWrongBook={handleToggleWrongBook}
         onSaveNote={handleSaveNote}
         onUpdateSequentialCursor={handleUpdateSequentialCursor}
+        onSaveExamHistory={handleSaveExamHistory}
+      />
+    );
+  }
+
+  // Visual Wrong Book / Bookmarks Management View
+  if (collectionView) {
+    return (
+      <CollectionView
+        kind={collectionView.kind}
+        initialBankId={collectionView.bankId}
+        loadedBanks={loadedBanks}
+        userData={userData}
+        onExit={() => setCollectionView(null)}
+        onRemoveItem={(bId, qId) => {
+          if (collectionView.kind === 'wrong') handleToggleWrongBook(bId, qId);
+          else handleToggleBookmark(bId, qId);
+        }}
+        onStartPractice={(questions, bId, label, mode) => {
+          setActiveSession({
+            mode,
+            bankId: bId,
+            bankTitle: bId === 'mixed' ? '全部题库' : (loadedBanks[bId]?.title ?? '题库'),
+            questions: shuffle(questions),
+            sourceLabel: label,
+          });
+        }}
+        onStartSpeedDrill={(questions, bId, label) => {
+          setCustomSpeedDrill({ bankId: bId, label, questions });
+        }}
       />
     );
   }
@@ -297,6 +400,8 @@ export function App() {
         }
         onOpenSearch={() => setShowSearch(true)}
         onOpenSettings={() => setShowSettings(true)}
+        onOpenExamHistory={() => setShowExamHistory(true)}
+        onOpenCheatSheet={(bId) => setCheatSheetBankId(bId)}
         onLaunchBank={(bankId, mode) => setLaunchTarget({ bankId, mode })}
         onOpenSpeedMode={(bankId) => setSpeedBankId(bankId)}
         onStartSpecial={handleStartSpecial}
@@ -312,6 +417,21 @@ export function App() {
             setLaunchTarget(null);
             setActiveSession(config);
           }}
+        />
+      )}
+
+      {cheatSheetBankId && loadedBanks[cheatSheetBankId]?.cheatSheet && (
+        <CheatSheetModal
+          cheatSheet={loadedBanks[cheatSheetBankId].cheatSheet!}
+          onClose={() => setCheatSheetBankId(null)}
+        />
+      )}
+
+      {showExamHistory && (
+        <ExamHistoryModal
+          history={userData.examHistory}
+          onRetryWrong={handleRetryExamWrong}
+          onClose={() => setShowExamHistory(false)}
         />
       )}
 

@@ -1,4 +1,5 @@
 import {
+  BookMarked,
   BookOpen,
   Bookmark,
   Brain,
@@ -9,6 +10,7 @@ import {
   Search,
   Settings,
   Sun,
+  TrendingUp,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -25,6 +27,8 @@ interface HomeViewProps {
   onToggleTheme: () => void;
   onOpenSearch: () => void;
   onOpenSettings: () => void;
+  onOpenExamHistory: () => void;
+  onOpenCheatSheet: (bankId: string) => void;
   onLaunchBank: (bankId: string, mode: SessionMode) => void;
   onOpenSpeedMode: (bankId: string) => void;
   onStartSpecial: (kind: 'wrong' | 'bookmark' | 'review', bankId?: string) => void;
@@ -38,6 +42,8 @@ export function HomeView({
   onToggleTheme,
   onOpenSearch,
   onOpenSettings,
+  onOpenExamHistory,
+  onOpenCheatSheet,
   onLaunchBank,
   onOpenSpeedMode,
   onStartSpecial,
@@ -105,6 +111,18 @@ export function HomeView({
               className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition"
             >
               <Search className="w-4.5 h-4.5" />
+            </button>
+            <button
+              onClick={onOpenExamHistory}
+              aria-label="模考记录"
+              className="relative w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition"
+            >
+              <TrendingUp className="w-4.5 h-4.5" />
+              {userData.examHistory.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">
+                  {userData.examHistory.length}
+                </span>
+              )}
             </button>
             <button
               onClick={onToggleTheme}
@@ -294,9 +312,18 @@ export function HomeView({
                   </button>
                 </div>
 
-                {/* Per-bank quick shortcuts if non-zero */}
-                {(st.wrong > 0 || st.bookmarks > 0 || st.due > 0) && (
+                {/* Per-bank quick shortcuts (CheatSheet + Wrong + Bookmarks + Due) */}
+                {(loadedBanks[item.id]?.cheatSheet || st.wrong > 0 || st.bookmarks > 0 || st.due > 0) && (
                   <div className="flex flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-white/8">
+                    {loadedBanks[item.id]?.cheatSheet && (
+                      <button
+                        onClick={() => onOpenCheatSheet(item.id)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300 active:scale-95 transition"
+                      >
+                        <BookMarked className="w-3.5 h-3.5" />
+                        高频速查表
+                      </button>
+                    )}
                     {st.wrong > 0 && (
                       <button
                         onClick={() => onStartSpecial('wrong', item.id)}

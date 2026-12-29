@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T12:29:31.734Z",
+  "generatedAt": "2026-12-29T11:54:37.668Z",
   "banks": [
     {
       "id": "calculus-final",
@@ -49,6 +49,28 @@
         "HDFS 的 Java API",
         "HDFS 的高级操作",
         "简答题"
+      ]
+    },
+    {
+      "id": "java-final",
+      "title": "Java 程序设计（二）期末题库",
+      "subtitle": "单选题 92 道 · 含代码高亮与完整解析",
+      "description": "覆盖 Java 语法与方法、面向对象与多态、异常处理、字符串与常用类、集合框架、IO 流及多线程等核心期末考点，含 92 题完整答案与解析。",
+      "accentColor": "#f59e0b",
+      "file": "java-final.json",
+      "updatedAt": "2026-12-29",
+      "total": 92,
+      "typeCounts": {
+        "single": 92
+      },
+      "modules": [
+        "类与对象基础",
+        "Java 语法与方法",
+        "字符串与常用类",
+        "异常处理",
+        "集合与泛型",
+        "面向对象进阶",
+        "IO 流与文件"
       ]
     },
     {

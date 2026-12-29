@@ -1,0 +1,1421 @@
+{
+  "id": "java-final",
+  "title": "Java 程序设计（二）期末题库",
+  "subtitle": "单选题 92 道 · 含代码高亮与完整解析",
+  "description": "覆盖 Java 语法与方法、面向对象与多态、异常处理、字符串与常用类、集合框架、IO 流及多线程等核心期末考点，含 92 题完整答案与解析。",
+  "accentColor": "#f59e0b",
+  "updatedAt": "2026-12-29",
+  "examConfig": {
+    "durationMinutes": 60,
+    "counts": {
+      "single": 40
+    },
+    "scores": {
+      "single": 2
+    }
+  },
+  "cheatSheet": {
+    "title": "Java 程序设计（二）高频速查表",
+    "subtitle": "语法与方法 · 面向对象 · 异常 · 字符串 · 集合 · IO 与多线程",
+    "sections": [
+      {
+        "heading": "一、方法、修饰符与面向对象核心",
+        "content": "- **方法返回与重载**：非 `void` 方法必须保证**所有执行路径**都有 `return`；方法重载看**参数列表不同**（与返回值无关）。\n- **访问修饰符范围**：`private`（本类） < 默认（同包） < `protected`（同包 + 子类） < `public`（全局）。\n- **`static` 与 `final`**：静态方法不能直接访问非静态成员/使用 `this`；`final` 类不可继承、`final` 方法不可重写、`final` 基本变量不可改值（引用不可改指向）。\n- **继承与多态**：Java 类**单继承**、接口**多实现**；子类构造器首行默认隐式调用 `super()`；**重写（Override）** 满足“两同两小一大”（方法名/参数同，返回/异常更小，权限更大）；多态运行时看**实际对象类型**（编译看左边，运行看右边）。\n- **抽象类 vs 接口**：抽象类可含构造器、普通成员变量与非抽象方法；接口成员变量默认 `public static final`，抽象方法默认 `public abstract`（Java 8+ 支持 `default` 和 `static` 方法）。"
+      },
+      {
+        "heading": "二、字符串、常用类与异常处理",
+        "content": "- **`String` vs `StringBuilder` vs `StringBuffer`**：`String` 不可变；`StringBuilder` 可变、线程不安全、效率最高；`StringBuffer` 可变、线程安全。\n- **`==` 与 `equals()`**：`==` 比较基本类型值或引用地址；`equals()` 比较内容（`String` 已重写）；重写 `equals()` 时通常应同时重写 `hashCode()`。\n- **异常体系**：`Throwable` 分 `Error`（严重错误）和 `Exception`（分受检异常 Checked 与非受检 `RuntimeException`）。\n- **`try-catch-finally`**：多 `catch` 必须**先子类后父类**；`finally` 几乎总会执行（即使 `try/catch` 有 `return`）；`throw` 在方法内抛异常对象，`throws` 在方法声明处声明异常类型。"
+      },
+      {
+        "heading": "三、集合框架核心对比",
+        "content": "| 接口 / 实现类 | 特点 | 常见考点 |\n| :--- | :--- | :--- |\n| `ArrayList` | 底层数组，**查询快、增删慢** | 允许重复与 `null`，有序 |\n| `LinkedList` | 底层双向链表，**头尾增删快** | 可作队列/栈使用 |\n| `HashSet` | 底层 `HashMap`，**无序不可重复** | 依赖 `hashCode()` 与 `equals()` 去重 |\n| `TreeSet` | 红黑树，**自然排序/定制排序** | 不可重复，不能存 `null` |\n| `HashMap` | 键值对，键唯一、允许 `null` 键/值 | JDK 8 链表长度 ≥ 8 且容量 ≥ 64 转红黑树 |"
+      },
+      {
+        "heading": "四、IO 流与多线程要点",
+        "content": "- **字节流 vs 字符流**：字节流（`InputStream` / `OutputStream`）适合任意文件（图片/音频）；字符流（`Reader` / `Writer`）适合纯文本；缓冲流（`Buffered*`）提升读写效率，使用 `try-with-resources` 自动关流。\n- **创建线程**：继承 `Thread`、实现 `Runnable`（推荐，避免单继承限制）或 `Callable`；启动线程必须调用 **`start()`**（直接调 `run()` 只是普通方法调用）。\n- **线程同步**：`synchronized` 保证原子性与可见性；`wait()` 释放锁，`sleep()` 不释放锁。"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "java-001",
+      "number": 1,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "有如下 Java 方法定义：\n\n```java\npublic static int calc(int a, int b) {\n    if (a > b) {\n        return a - b;\n    }\n}\n```\n\n该方法在编译时最可能出现的问题是（ ）。",
+      "options": [
+        "A. 参数列表不能有两个 int 类型参数",
+        "B. 缺少 return 语句，不能保证所有执行路径都有返回值",
+        "C. 方法名 calc 不符合 Java 标识符规范",
+        "D. return 语句不能返回表达式结果"
+      ],
+      "answer": "B",
+      "explanation": "非 void 方法必须保证所有可能执行路径都有返回值。当 a <= b 时没有 return 语句，因此编译不通过。"
+    },
+    {
+      "id": "java-002",
+      "number": 2,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "下列关于Java方法定义的描述，正确的是（）",
+      "options": [
+        "A. 方法名可以与局部变量同名，编译器不会报错",
+        "B. void修饰的方法中不允许出现return语句",
+        "C. 无参方法调用时不能传入任何参数",
+        "D. 所有方法都必须至少包含一个形参"
+      ],
+      "answer": "C",
+      "explanation": "无参方法定义时参数列表为空，调用时也不能传参；方法可以没有形参；void方法可以使用return;提前结束；方法名不能和同作用域的局部变量重名。"
+    },
+    {
+      "id": "java-003",
+      "number": 3,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "在 Java类中，下列哪个选项是合法的方法定义且符合语法规则（）。",
+      "options": [
+        "A. void display String s; { }",
+        "B. public static double123method() { return0.0; }",
+        "C. public void test(int x) { }",
+        "D. public int calculate(a, b) { return a + b; }"
+      ],
+      "answer": "C",
+      "explanation": "Java方法定义的基本语法为：修饰符 返回值类型方法名(参数列表) {方法体 }。选项 A符合语法规则；选项 B 参数列表中的参数缺少类型声明；选项 C 参数列表格式错误，缺少括号；选项 D方法名不能以数字开头。"
+    },
+    {
+      "id": "java-004",
+      "number": 4,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "在 Java 中，下列关于方法定义的描述，正确的是（ ）。",
+      "options": [
+        "A. 方法定义必须显式声明返回值类型，不能使用 void",
+        "B. 方法体中不能调用同一个类中定义的其他方法",
+        "C. 方法定义中的参数列表可以为空，但圆括号不能省略",
+        "D. 方法名可以与类名完全相同，且不区分大小写"
+      ],
+      "answer": "C",
+      "explanation": "Java 方法定义的基本格式为：修饰符 返回值类型 方法名(参数列表){方法体}。参数列表可以为空，但圆括号必须保留；返回值类型可以是 void；方法名一般不能与类名完全相同；方法体中可以调用同类中的其他方法。"
+    },
+    {
+      "id": "java-005",
+      "number": 5,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "下面关于 Java 方法中 return 语句的说法，正确的是（ ）。",
+      "options": [
+        "A. 如果方法返回值类型为 void，则方法体中不能出现 return 语句",
+        "B. return 语句只能出现在方法体的最后一行",
+        "C. return 语句后必须紧跟一个分号，且不能返回表达式结果",
+        "D. 如果方法返回值类型为 int，则方法体中所有分支都必须保证有返回值"
+      ],
+      "answer": "D",
+      "explanation": "void 方法中可以使用 return; 提前结束方法；return 可以出现在方法体任意需要结束执行的位置；return 后可以返回表达式结果。对于有返回值的方法，编译器要求所有可能执行路径都能返回相应类型的值。"
+    },
+    {
+      "id": "java-006",
+      "number": 6,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "阅读以下 Java 代码，程序运行后输出的结果是（ ）。\n\n```java\npublic class Test {\n    public static void change(int x) {\n        x = x + 10;\n    }\n    public static void main(String[] args) {\n        int a = 5;\n        change(a);\n        System.out.println(a);\n    }\n}\n```",
+      "options": [
+        "A. 15",
+        "B. 10",
+        "C. 编译错误",
+        "D. 5"
+      ],
+      "answer": "D",
+      "explanation": "Java 中基本类型参数采用值传递，change 方法内修改的是形参 x 的副本，不会影响 main 方法中的局部变量 a，因此 a 仍为 5。"
+    },
+    {
+      "id": "java-007",
+      "number": 7,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "阅读以下 Java 代码，程序运行后输出的结果是（ ）。\n\n```java\npublic class Test {\n    public static void modify(int[] arr) {\n        arr[0] = 100;\n        arr = new int[]{9, 9, 9};\n        arr[1] = 200;\n    }\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3};\n        modify(nums);\n        System.out.println(nums[0] + \",\" + nums[1]);\n    }\n}\n```",
+      "options": [
+        "A. 100,200",
+        "B. 100,2",
+        "C. 9,200",
+        "D. 1,2"
+      ],
+      "answer": "B",
+      "explanation": "数组是引用类型，arr[0] = 100 通过引用修改了原数组，因此 nums[0] 变为 100；随后 arr 重新指向新数组，arr[1] = 200 只修改新数组，不影响原数组，因此 nums[1] 仍为 2。"
+    },
+    {
+      "id": "java-008",
+      "number": 8,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "阅读以下 Java 代码，程序运行后输出的结果是（ ）。\n\n```java\npublic class Test {\n    public static void print(int a, int b) {\n        System.out.println(\"int,int\");\n    }\n    public static void print(double a, double b) {\n        System.out.println(\"double,double\");\n    }\n    public static void main(String[] args) {\n        print(1, 2.0);\n    }\n}\n```",
+      "options": [
+        "A. 运行时抛出异常",
+        "B. int,int",
+        "C. 编译错误",
+        "D. double,double"
+      ],
+      "answer": "D",
+      "explanation": "调用 print(1, 2.0) 时，实参类型为 int 和 double，两个重载方法都不能直接精确匹配。Java 会选择兼容性最好的方法，int 可自动提升为 double，因此匹配 print(double, double)，输出 double,double。"
+    },
+    {
+      "id": "java-009",
+      "number": 9,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "以下 Java 代码的输出结果是： \npublic class Test {\n\n```java\npublic static int fun(int n) {\n```\n\n```java\nif (n == 1) {\n            return 1;\n        }\n```\n\n```java\nreturn n + fun(n - 1);\n```\n\n}\n\n```java\npublic static void main(String[] args) {\n```\n\nSystem.out.println(fun(4));    \n    } \n}",
+      "options": [
+        "A. 24",
+        "B. 4",
+        "C. 10",
+        "D. 递归调用导致栈溢出"
+      ],
+      "answer": "C",
+      "explanation": "fun(n) 递归计算 1 到 n 的累加和。fun(4)=4+fun(3)=4+3+fun(2)=4+3+2+fun(1)=4+3+2+1=10。"
+    },
+    {
+      "id": "java-010",
+      "number": 10,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "类中定义了如下方法：\npublic void fun(int a, int b) { System.out.println(\"two\"); }\npublic void fun(int... a) { System.out.println(\"varargs\"); }\n执行 fun(1, 2); 后，输出结果是？",
+      "options": [
+        "A. two",
+        "B. 编译错误",
+        "C. two 和 varargs",
+        "D. varargs"
+      ],
+      "answer": "A",
+      "explanation": "Java 在重载方法选择时，优先选择固定参数方法，只有无法匹配固定参数方法时才考虑可变参数方法。fun(1, 2) 可以精确匹配 fun(int a, int b)，因此输出 two。"
+    },
+    {
+      "id": "java-011",
+      "number": 11,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "在同一个类中，下列哪组方法构成了方法的重载？",
+      "options": [
+        "A. public void show(int a)与 private void show(int a)",
+        "B. public void show(int a)与 public void show(double a)",
+        "C. public void show(int a)与 public int show(int a)",
+        "D. public void show(int a)与 public void show(int b)"
+      ],
+      "answer": "B",
+      "explanation": "方法重载要求方法名相同但参数列表不同，参数列表不同包括参数类型、个数或顺序不同，与返回值类型和访问修饰符无关。C项参数类型不同，构成重载；A项仅返回值类型不同，B项仅参数名不同，D项仅访问修饰符不同，均不构成重载。"
+    },
+    {
+      "id": "java-012",
+      "number": 12,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "阅读以下 Java 代码：\npublic class Test {\n          public static void change(StringBuilder sb) {\n            sb.append(\" World\");\n         }\npublic static void main(String[] args) {\n            StringBuilder s = new StringBuilder(\"Hello\");\n            change(s);\n            System.out.println(s);\n        }\n}\n程序输出结果是（　　）。",
+      "options": [
+        "A. Hello World",
+        "B. World",
+        "C. 编译错误",
+        "D. Hello"
+      ],
+      "answer": "A",
+      "explanation": "对象引用按值传递，传递的是对象地址的副本，形参与实参指向同一对象，通过形参调用 append 会修改该对象内容。"
+    },
+    {
+      "id": "java-013",
+      "number": 13,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "关于方法参数传递中的“传值”（pass by value）与“传引用”（pass by reference）机制，下列说法正确的是？",
+      "options": [
+        "A. 传值调用时，形参和实参共享同一内存地址，因此修改形参会影响实参",
+        "B. 传值调用时，形参是实参的副本，但在方法内部对形参的任何修改都会同步到实参",
+        "C. 传引用调用时，形参是实参的别名，两者指向同一内存地址，修改形参会直接影响实参",
+        "D. 传引用调用时，系统会为形参分配一块新的独立内存空间并复制实参的值"
+      ],
+      "answer": "C",
+      "explanation": "传值调用的核心概念是将实参的值复制一份给形参，形参和实参占据不同的内存空间，因此在方法内修改形参不会影响实参，选项 A 和 C 错误。传引用调用则是将实参的内存地址或引用直接传递给形参，形参成为实参的别名，两者共享同一内存地址，修改形参会直接改变实参的值，选项 B 正确，选项 D 描述的是传值的特征而非传引用。"
+    },
+    {
+      "id": "java-014",
+      "number": 14,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "在 Java 等采用“严格传值”机制的语言中，当方法的参数分别为基本数据类型（如 `int`）和引用数据类型（如数组或对象）时，以下关于参数传递行为的描述正确的是？",
+      "options": [
+        "A. 无论传递哪种类型，方法内部对参数的任何修改都绝对不会影响到外部的实参",
+        "B. 传递基本数据类型时复制变量的值，传递引用数据类型时复制对象的完整内存内容",
+        "C. 传递引用数据类型时，形参接收到的是对象引用地址的副本，通过该副本可以修改原对象的内部状态，但不能让原引用变量指向新对象",
+        "D. 引用数据类型作为参数时采用的是“传引用”机制，而基本数据类型采用的是“传值”机制"
+      ],
+      "answer": "C",
+      "explanation": "Java 等语言对所有参数均采用传值机制。对于基本数据类型，传递的是数值的副本；对于引用数据类型，传递的是“引用地址的副本”，而不是整个对象的拷贝，故选项 A错误。因为形参持有的是原对象地址的副本，所以可以通过该地址访问并修改原对象的内部属性（即对象状态），但如果对形参重新赋值（如 `param = new Object()`），只会改变形参本身的指向，不会影响外部实参的指向，故选项 B 正确。选项 C 忽略了引用类型对象状态可被修改的事实，错误。选项 D 混淆了“传递引用类型的值”与“传引用机制”的概念，Java 中不存在真正的传引用机制，错误。"
+    },
+    {
+      "id": "java-015",
+      "number": 15,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "关于可变参数方法的定义，下列哪个是正确的？",
+      "options": [
+        "A. public void print(String s, int... nums)",
+        "B. public void print(int... nums, String s)",
+        "C. public void print(int nums...)",
+        "D. public void print(int... nums, int... values)"
+      ],
+      "answer": "A",
+      "explanation": "可变参数必须位于参数列表最后，且一个方法最多只能有一个可变参数；B 符合语法。"
+    },
+    {
+      "id": "java-016",
+      "number": 16,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "```java\n给定如下 Java 代码：\n public class Test {\n    public static void sum(int... nums) {\n        int total = 0;\n```\n\n```java\nfor (int n : nums) total += n; \n        System.out.println(total);\n```\n\n}\n\n```java\npublic static void main(String[] args) {\n        sum(1, 2);\n        sum(new int[]{3, 4, 5});\n        sum(); \n    } \n}\n```\n\n执行后输出结果是？",
+      "options": [
+        "A. 编译错误",
+        "B. 3、12、0（各占一行）",
+        "C. 3、12、编译错误",
+        "D. 3、12、9"
+      ],
+      "answer": "B",
+      "explanation": "可变参数可接收多个参数、数组或空参数，方法内按数组处理；三次调用结果分别为 3、12、0。"
+    },
+    {
+      "id": "java-017",
+      "number": 17,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "给定如下 Java 代码：\n\n```java\npublic class Test {\n    public static void show(int a) { System.out.println(\"int\"); }\n    public static void show(int... a) { System.out.println(\"varargs\"); }\n    public static void main(String[] args) {\n        show(10);\n        show(10, 20);\n    }\n}\n```\n\n执行后输出结果是？",
+      "options": [
+        "A. int、int（各占一行）",
+        "B. 编译错误",
+        "C. varargs、varargs（各占一行）",
+        "D. int、varargs（各占一行）"
+      ],
+      "answer": "D",
+      "explanation": "重载时固定参数方法优先于可变参数方法；单参数匹配 show(int)，双参数匹配 show(int...)。"
+    },
+    {
+      "id": "java-018",
+      "number": 18,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "关于 Java 可变参数方法，下列说法正确的是？",
+      "options": [
+        "A. 可变参数在方法内部不能作为数组遍历。",
+        "B. 调用可变参数方法时，不能传递该类型的数组。",
+        "C. 一个方法可以定义多个可变参数，只要类型不同。",
+        "D. 可变参数必须位于参数列表的最后。"
+      ],
+      "answer": "D",
+      "explanation": "可变参数必须位于参数列表最后，一个方法最多一个，方法内按数组处理，调用时可传数组；C 正确。"
+    },
+    {
+      "id": "java-019",
+      "number": 19,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "下列关于递归方法，说法正确的是",
+      "options": [
+        "A. 递归方法中每次递归调用都必须改变参数，且只能调用自身一次",
+        "B. 递归方法必须有一个终止条件（基例），否则可能导致无限递归",
+        "C. 递归方法不能有参数，只能使用全局变量",
+        "D. 递归方法必须要有返回值，否则不能递归"
+      ],
+      "answer": "B",
+      "explanation": "递归方法必须有终止条件，否则会无限递归导致栈溢出；递归方法可以没有返回值（void），可以有参数，也可以多次调用自身。"
+    },
+    {
+      "id": "java-020",
+      "number": 20,
+      "type": "single",
+      "module": "异常处理",
+      "question": "关于递归方法与迭代方法，下列说法正确的是",
+      "options": [
+        "A. 递归方法代码通常更简洁，但递归深度过大时可能导致栈溢出",
+        "B. 所有递归方法都不能转换为迭代方法",
+        "C. 递归方法不会占用额外的内存空间",
+        "D. 递归方法的执行效率总是高于迭代方法"
+      ],
+      "answer": "A",
+      "explanation": "递归利用方法调用栈，深度过大会导致 StackOverflowError；递归通常代码简洁，但效率不一定高于迭代；递归可以转换为迭代。"
+    },
+    {
+      "id": "java-021",
+      "number": 21,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "有如下递归方法：\npublic static int sum(int n) {\n        if (n == 1) return 1;\n        return n + sum(n - 1);\n}\n调用 sum(4) 的返回结果是？",
+      "options": [
+        "A. 10",
+        "B. 4",
+        "C. 8",
+        "D. 24"
+      ],
+      "answer": "A",
+      "explanation": "sum(4)=4+sum(3)=4+3+sum(2)=4+3+2+sum(1)=4+3+2+1=10。"
+    },
+    {
+      "id": "java-022",
+      "number": 22,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "已知递归方法如下：\npublic static int f(int n) {\n        if (n == 0) return 1;\n        return n * f(n - 1);\n}\n执行 f(5) 的返回值是？",
+      "options": [
+        "A. 5",
+        "B. 120",
+        "C. 1",
+        "D. 24"
+      ],
+      "answer": "B",
+      "explanation": "该递归方法计算阶乘，f(5)=5×f(4)=5×4×f(3)=…=5!=120，基例 f(0)=1。"
+    },
+    {
+      "id": "java-023",
+      "number": 23,
+      "type": "single",
+      "module": "集合与泛型",
+      "question": "在 Java 中，关于类的封装，以下说法正确的是（ ）。",
+      "options": [
+        "A. 将成员变量声明为 private，并提供 public 的 getter 和 setter 方法，是封装的常见做法",
+        "B. 封装只针对成员方法，成员变量不需要隐藏",
+        "C. 将成员变量声明为 public，便于外部直接访问，符合封装思想",
+        "D. 封装要求所有成员变量必须用 protected 修饰"
+      ],
+      "answer": "A",
+      "explanation": "封装的核心是隐藏内部实现细节，通常将成员变量设为 private，通过 public 的 getter/setter 方法访问。"
+    },
+    {
+      "id": "java-024",
+      "number": 24,
+      "type": "single",
+      "module": "集合与泛型",
+      "question": "以下代码片段实现封装，横线处应填入（ ）。\npublic class Student {\n    private String name;\n    public void setName(String name) {\n        ______ = name;\n    }\n    public String getName() {\n        return name;\n    }\n}",
+      "options": [
+        "A. super.name",
+        "B. Student.name",
+        "C. this.name",
+        "D. name"
+      ],
+      "answer": "C",
+      "explanation": "当成员变量与参数同名时，使用 this.name 引用成员变量，以区分局部参数。"
+    },
+    {
+      "id": "java-025",
+      "number": 25,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "在Java中，关于类的封装，以下说法正确的是？",
+      "options": [
+        "A. 封装后，成员变量只能在类的外部直接访问",
+        "B. 封装会降低数据的安全性",
+        "C. 封装是指将类的成员变量声明为public，方法声明为private",
+        "D. 封装是指将类的成员变量声明为private，并通过public方法访问"
+      ],
+      "answer": "D",
+      "explanation": "封装的核心是将成员变量私有化（private），并通过公共方法（public）提供访问接口，以实现数据隐藏和安全性。"
+    },
+    {
+      "id": "java-026",
+      "number": 26,
+      "type": "single",
+      "module": "集合与泛型",
+      "question": "阅读以下代码：\npublic class Person {\n    private String name;\n    public void setName(String name) {\n        this.name = name;\n    }\n    public String getName() {\n        return name;\n    }\n}\n以下说法正确的是？",
+      "options": [
+        "A. 由于成员变量name是private，所以setName方法内不能访问name",
+        "B. getName方法返回的是参数name",
+        "C. 如果不调用setName，getName会返回null，但name未初始化会编译错误",
+        "D. setName方法中的this.name指的是成员变量，参数name是局部变量"
+      ],
+      "answer": "D",
+      "explanation": "this.name表示成员变量，参数name为局部变量；private成员在类内部可以访问；String成员默认值为null，不会编译错误。"
+    },
+    {
+      "id": "java-027",
+      "number": 27,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "关于Java中类封装的好处，以下说法错误的是？",
+      "options": [
+        "A. 便于代码的维护和复用",
+        "B. 隐藏类的实现细节，提高安全性",
+        "C. 可以对成员变量的赋值进行控制，例如限制范围",
+        "D. 封装后，类的内部数据可以被任意修改，提高了灵活性"
+      ],
+      "answer": "D",
+      "explanation": "封装的目的之一是保护数据，防止任意修改，而不是允许任意修改。"
+    },
+    {
+      "id": "java-028",
+      "number": 28,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "以下关于Java访问修饰符与封装的描述，正确的是？",
+      "options": [
+        "A. public修饰的成员变量可以被任何类访问，因此封装时成员变量应使用public",
+        "B. private修饰的成员变量只能被本类的方法访问，其他类不能直接访问",
+        "C. protected修饰的成员只能被本类访问",
+        "D. 默认访问权限（不加修饰符）的成员可以被任何包中的类访问"
+      ],
+      "answer": "B",
+      "explanation": "private仅本类可见；封装通常成员变量用private；protected同包及子类；默认同包可见。"
+    },
+    {
+      "id": "java-029",
+      "number": 29,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "关于Java构造方法，下列描述正确的是？",
+      "options": [
+        "A. 构造方法可以声明返回值类型为void。",
+        "B. 若类中未定义任何构造方法，则无法创建该类的实例。",
+        "C. 构造方法不能被重载。",
+        "D. 构造方法名必须与类名相同，且没有返回值类型。"
+      ],
+      "answer": "D",
+      "explanation": "构造方法名与类名相同且无返回类型；可以重载；未定义构造方法时编译器提供默认无参构造方法，因此可以实例化。"
+    },
+    {
+      "id": "java-030",
+      "number": 30,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "为类 Person 定义构造方法，下列定义正确的是（ ）",
+      "options": [
+        "A. public Person(int age) { return age; }",
+        "B. public static Person() { }",
+        "C. public void Person() { }",
+        "D. public Person() { }"
+      ],
+      "answer": "D",
+      "explanation": "构造方法名必须与类名相同，且没有返回值类型（连 void 也不能写），不能使用 static 修饰。选项 A 写了 void 成为普通方法；C 有返回值类型 int 且 return 语句；D 使用了 static 修饰。只有 B 正确。"
+    },
+    {
+      "id": "java-031",
+      "number": 31,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "有类 A、B、C，B 继承 A，C 继承 B。代码如下：\nclass A { A() { System.out.print('A'); } }\nclass B extends A { B() { System.out.print('B'); } }\nclass C extends B { C() { System.out.print('C'); } }\n执行 new C(); 后输出结果是？",
+      "options": [
+        "A. B A C",
+        "B. C B A",
+        "C. C A B",
+        "D. A B C"
+      ],
+      "answer": "D",
+      "explanation": "创建子类对象时，先调用最顶层父类 A 的构造方法，再调用中间父类 B 的构造方法，最后调用子类 C 的构造方法，因此输出 A B C。"
+    },
+    {
+      "id": "java-032",
+      "number": 32,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "如果父类只定义了有参构造方法，没有定义无参构造方法，那么子类构造方法中必须怎样做才能通过编译？",
+      "options": [
+        "A. 子类构造方法中必须定义与父类完全相同的无参构造方法",
+        "B. 子类构造方法中不需要任何调用，编译器会自动调用父类有参构造方法",
+        "C. 子类构造方法中必须显式使用 super(参数) 调用父类有参构造方法",
+        "D. 子类构造方法中必须显式使用 this(参数) 调用本类有参构造方法"
+      ],
+      "answer": "C",
+      "explanation": "父类没有无参构造时，子类构造方法默认的 super() 会找不到父类无参构造，因此必须显式调用父类有参构造方法。"
+    },
+    {
+      "id": "java-033",
+      "number": 33,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "阅读以下代码，输出结果是什么？\nclass Counter {\n    static int count = 0;\n    Counter() { count++; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Counter c1 = new Counter();\n        Counter c2 = new Counter();\n        System.out.println(Counter.count);\n    }\n}",
+      "options": [
+        "A. 编译错误",
+        "B. 0",
+        "C. 2",
+        "D. 1"
+      ],
+      "answer": "C",
+      "explanation": "静态变量count被所有Counter实例共享，每创建一个对象，构造函数中count++，创建两个对象后count值为2。"
+    },
+    {
+      "id": "java-034",
+      "number": 34,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "以下代码编译运行的结果是？\nclass MyClass {\n    int x = 10;\n    static void show() {\n        System.out.println(x);\n    }\n}",
+      "options": [
+        "A. 输出10",
+        "B. 编译错误",
+        "C. 输出0",
+        "D. 运行时异常"
+      ],
+      "answer": "B",
+      "explanation": "静态方法show()中不能直接访问非静态变量x，因为静态方法属于类，不依赖于实例，编译时会报错。"
+    },
+    {
+      "id": "java-035",
+      "number": 35,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "以下关于Java静态成员的说法中，正确的是？",
+      "options": [
+        "A. 静态变量属于对象，每个对象都有自己独立的静态变量副本",
+        "B. 静态方法必须通过对象调用",
+        "C. 静态方法中可以直接访问实例变量",
+        "D. 静态变量在类加载时初始化，被所有对象共享"
+      ],
+      "answer": "D",
+      "explanation": "静态变量属于类，在类加载时初始化，所有对象共享同一份；静态方法不能直接访问实例变量，可通过类名调用。"
+    },
+    {
+      "id": "java-036",
+      "number": 36,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "以下关于Java静态成员的说法中，正确的是？",
+      "options": [
+        "A. 实例变量可以用static修饰",
+        "B. 静态方法中可以直接访问静态变量",
+        "C. 静态变量在创建对象时才分配内存",
+        "D. 静态方法中不能直接调用非静态方法"
+      ],
+      "answer": "B",
+      "explanation": "静态方法可以直接访问静态变量；实例变量不能用static修饰；静态变量在类加载时分配内存；静态方法中调用非静态方法需要先创建对象。"
+    },
+    {
+      "id": "java-037",
+      "number": 37,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "在Java中，一个类的成员变量用于描述对象的（  ），成员方法用于描述对象的（  ）。",
+      "options": [
+        "A. 行为，属性",
+        "B. 属性，行为",
+        "C. 行为，行为",
+        "D. 状态，状态"
+      ],
+      "answer": "B",
+      "explanation": "成员变量表示对象的属性（状态），成员方法表示对象的行为（操作）。"
+    },
+    {
+      "id": "java-038",
+      "number": 38,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "一个完整的Java类中，下列哪个部分是可选的（  ）。",
+      "options": [
+        "A. 类体",
+        "B. 成员变量",
+        "C. 类名",
+        "D. 类声明"
+      ],
+      "answer": "B",
+      "explanation": "类声明和类体是必须的，类名在类声明中必须指定，而成员变量可以没有。"
+    },
+    {
+      "id": "java-039",
+      "number": 39,
+      "type": "single",
+      "module": "集合与泛型",
+      "question": "Circle 类中 radius 为私有字段，下列 getter 和 setter 方法定义正确的是（ ）。",
+      "options": [
+        "A. public void getRadius() { return radius; } public double setRadius(double radius) { this.radius = radius; }",
+        "B. public double getRadius() { return radius; } public void setRadius(double radius) { this.radius = radius; }",
+        "C. public double getRadius() { this.radius = radius; } public void setRadius(double radius) { return radius; }",
+        "D. public double getRadius(double radius) { return radius; } public void setRadius() { this.radius = radius; }"
+      ],
+      "answer": "B",
+      "explanation": "getter 应无参并返回字段类型；setter 应返回 void，并将参数赋值给字段。"
+    },
+    {
+      "id": "java-040",
+      "number": 40,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "Circle 类中 area 方法用于返回圆的面积，下列实现正确的是（ ）。",
+      "options": [
+        "A. public void area() { return Math.PI * radius * radius; }",
+        "B. public double area() { return Math.PI * radius * radius; }",
+        "C. public double area(double radius) { return Math.PI * radius; }",
+        "D. public double area() { return 2 * Math.PI * radius; }"
+      ],
+      "answer": "B",
+      "explanation": "圆面积公式为 \n，应使用 Math.PI * radius * radius；方法返回 double，不能声明为 void，且一般不需要参数。"
+    },
+    {
+      "id": "java-041",
+      "number": 41,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "在 Java 中，子类继承父类时，关于父类 private 成员的说法正确的是？",
+      "options": [
+        "A. 子类可以通过 super.private 变量 的方式访问父类的 private 成员",
+        "B. private 成员会被子类继承，并且可以在子类中被覆盖",
+        "C. 子类可以直接访问父类的 private 成员变量",
+        "D. 子类不能直接访问父类的 private 成员，但可以通过父类的 public 方法间接访问"
+      ],
+      "answer": "D",
+      "explanation": "private 成员仅在本类中可直接访问，子类无法直接访问；但若父类提供了 public 方法，子类可通过继承的方法间接操作该私有成员。"
+    },
+    {
+      "id": "java-042",
+      "number": 42,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "包 p1 中有类 A，其中定义 protected int x; 包 p2 中有类 B 继承 A。在 p2 的另一个类 C 中创建 B 的对象 b，以下访问方式正确的是？",
+      "options": [
+        "A. 只有在 C 继承 B 的情况下才能访问 b.x",
+        "B. b.x 可以访问，因为 protected 权限允许跨包访问",
+        "C. b.x 不能访问，因为 C 不是 A 的子类，且与 A 不在同一包",
+        "D. b.x 可以访问，因为 B 继承了 A 的 protected 成员"
+      ],
+      "answer": "C",
+      "explanation": "protected 成员允许同包类或子类访问，但子类访问继承的 protected 成员时，访问代码必须位于子类内部，且只能通过子类类型引用访问。C 既不是 A 的子类，也与 A 不同包，故不能访问。"
+    },
+    {
+      "id": "java-043",
+      "number": 43,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "类 A 在包 p1 中，成员变量 int x; 没有访问修饰符。包 p2 中的类 B 继承 A。在 B 类中以下说法正确的是？",
+      "options": [
+        "A. B 中可以通过 super.x 访问 x",
+        "B. B 不能继承 x，因为 x 是包访问权限",
+        "C. B 可以继承并直接访问 x",
+        "D. B 可以继承 x，但不能直接访问，只能通过 A 的公共方法"
+      ],
+      "answer": "B",
+      "explanation": "默认访问权限（包访问权限）的成员只能被同一包中的类访问，不同包的子类不能继承该成员，因此 B 中不能访问 x。"
+    },
+    {
+      "id": "java-044",
+      "number": 44,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "父类中有一个 protected 方法 void show()。子类在另一个包中覆盖该方法，以下哪个访问修饰符是合法的？",
+      "options": [
+        "A. private",
+        "B. protected",
+        "C. 以上都可以",
+        "D. 默认（无修饰符）"
+      ],
+      "answer": "B",
+      "explanation": "子类覆盖父类方法时，访问权限不能比父类方法更严格。父类方法为 protected，子类覆盖方法的权限至少为 protected，因此 protected 合法，private 和默认权限都更严格，不合法。"
+    },
+    {
+      "id": "java-045",
+      "number": 45,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "在 Java 程序设计中，下列关于类继承优点的说法，正确的是（ ）。",
+      "options": [
+        "A. 子类可以复用父类中可访问的属性和方法，减少重复代码",
+        "B. 子类继承父类后，不能再新增自己的成员",
+        "C. 继承一定会降低类与类之间的耦合度",
+        "D. 父类的所有成员都能被子类无条件直接访问"
+      ],
+      "answer": "A",
+      "explanation": "继承的核心优点之一是提高代码复用性，子类可复用父类中可访问的成员；但继承不限制子类新增成员，也不必然降低耦合，私有成员不能被直接访问。"
+    },
+    {
+      "id": "java-046",
+      "number": 46,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列关于类继承优点的描述，错误的是（ ）。",
+      "options": [
+        "A. 可以使类的层次结构更清晰，便于维护",
+        "B. 便于子类在父类基础上扩展新功能",
+        "C. 可以提高代码复用性，减少重复编写",
+        "D. 可以完全避免父类修改对子类造成的影响"
+      ],
+      "answer": "D",
+      "explanation": "继承能带来复用、结构清晰和扩展便利等优点，但父类修改可能影响子类，存在一定耦合与维护风险，不能完全避免影响。"
+    },
+    {
+      "id": "java-047",
+      "number": 47,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "有学生类 Student，包含 getAge() 返回年龄，并有如下数组：\nStudent[] st = new Student[4];\nst[0] = new Student(\"001\",\"张三\",19,88);\nst[1] = new Student(\"002\",\"李四\",18,77);\nst[2] = new Student(\"003\",\"王五\",22,91);\nst[3] = new Student(\"004\",\"赵六\",20,86);\n要找出年龄最大的学生并保存到 Student maxSt 中，下列代码正确的是（ ）。",
+      "options": [
+        "A. Student maxSt = null;\nfor (int i = 0; i < st.length; i++) {\n    if (st[i].getAge() > maxSt.getAge()) {\n        maxSt = st[i];\n    }\n}",
+        "B. Student maxSt = st[0];\nfor (int i = 1; i < st.length; i++) {\n    if (st[i].getAge() < maxSt.getAge()) {\n        maxSt = st[i];\n    }\n}",
+        "C. Student maxSt = st[0];\nfor (int i = 1; i < st.length; i++) {\n    if (st[i].getAge() > maxSt.getAge()) {\n        maxSt = st[i];\n    }\n}",
+        "D. Student maxSt = st[0];\nfor (int i = 0; i < st.length; i++) {\n    if (st[i].getAge() > st[0].getAge()) {\n        maxSt = st[i];\n    }\n}"
+      ],
+      "answer": "C",
+      "explanation": "A 以第一个元素为最大年龄初值，从下标1开始遍历，遇到年龄更大的学生就更新 maxSt，正确。B 中 maxSt 为 null 调用 getAge() 会空指针。C 始终与 st[0] 比较，可能被后续较大但非最大的元素覆盖。D 找的是年龄最小的学生。"
+    },
+    {
+      "id": "java-048",
+      "number": 48,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "已知 maxSt 是年龄最大的学生对象，Student 类中 toString() 方法返回学生信息字符串。下列语句中，不能正确输出该学生信息的是（ ）。",
+      "options": [
+        "A. System.out.println(maxSt.toString);",
+        "B. System.out.println(maxSt);",
+        "C. System.out.println(maxSt.toString());",
+        "D. String s = maxSt.toString();\nSystem.out.println(s);"
+      ],
+      "answer": "A",
+      "explanation": "A 会隐式调用 toString() 输出；B 显式调用 toString() 输出；D 先调用再输出；C 中 maxSt.toString 是方法名而非调用结果，编译错误，不能正确输出。"
+    },
+    {
+      "id": "java-049",
+      "number": 49,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "有学生类 Student，包含 getAge() 方法返回年龄。现有 Student 数组 st 已初始化 4 个元素。要计算所有学生的平均年龄并保留 1 位小数，以下代码正确的是？",
+      "options": [
+        "A. double sum = 0;\nfor (Student s : st) {\n    sum += s.getAge();\n}\nSystem.out.println(sum / st.length);",
+        "B. int sum = 0;\nfor (int i = 0; i < st.length; i++) {\n    sum += st[i].getAge();\n}\nSystem.out.printf(\"%.1f\", (double) sum / st.length);",
+        "C. int sum = 0;\nfor (int i = 0; i < st.length; i++) {\n    sum += st[i].getAge();\n}\nSystem.out.printf(\"%.1f\", sum / st.length);",
+        "D. double sum = 0;\nfor (int i = 0; i <= st.length; i++) {\n    sum += st[i].getAge();\n}\nSystem.out.printf(\"%.1f\", sum / st.length);"
+      ],
+      "answer": "B",
+      "explanation": "A 选项循环条件包含等于长度，会导致数组越界；C 选项使用 println 不会保留 1 位小数；D 选项 sum 为 int，sum / st.length 为整数除法，结果为整数；B 选项将 sum 强制转换为 double 后再进行除法，并用 printf 格式化输出，能正确保留 1 位小数。"
+    },
+    {
+      "id": "java-050",
+      "number": 50,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "在王者荣耀游戏设计中，已有英雄类 Hero 和武器类 Weapon。若每个英雄可以拥有一把武器，且武器对象可以独立存在，那么 Hero 类与 Weapon 类之间最合适的关系是？",
+      "options": [
+        "A. 多态关系，Weapon 自动成为 Hero 的子类",
+        "B. 实现关系，Hero 实现 Weapon 接口",
+        "C. 继承关系，Hero 继承 Weapon",
+        "D. 关联（聚合）关系，Hero 中持有 Weapon 类型的成员变量"
+      ],
+      "answer": "D",
+      "explanation": "英雄与武器是“拥有”关系，不是“是一种”关系，因此用关联或聚合实现，通常在 Hero 类中定义 Weapon 类型成员变量。"
+    },
+    {
+      "id": "java-051",
+      "number": 51,
+      "type": "single",
+      "module": "集合与泛型",
+      "question": "如下代码片段：\nclass Hero {\n    private Weapon weapon;\n    public void setWeapon(Weapon weapon) {\n        this.weapon = weapon;\n    }\n}\n该代码主要体现了 Hero 与 Weapon 之间的哪种关系？",
+      "options": [
+        "A. 方法重载关系",
+        "B. 继承关系",
+        "C. 接口实现关系",
+        "D. 关联（聚合）关系"
+      ],
+      "answer": "D",
+      "explanation": "Hero 类中持有 Weapon 引用，并通过 setter 方法注入 Weapon 对象，表示英雄拥有武器，属于关联或聚合关系。"
+    },
+    {
+      "id": "java-052",
+      "number": 52,
+      "type": "single",
+      "module": "类与对象基础",
+      "question": "若英雄可以更换武器，且武器对象可以独立于英雄存在，那么 Hero 与 Weapon 之间的聚合关系特点是什么？",
+      "options": [
+        "A. 英雄销毁时武器必须销毁",
+        "B. 武器随英雄创建而创建，不能更换",
+        "C. 武器可以独立存在，英雄销毁后武器仍可被其他英雄使用",
+        "D. 英雄继承武器所有属性"
+      ],
+      "answer": "C",
+      "explanation": "聚合关系是整体与部分的关系，但部分可以独立于整体存在。英雄和武器之间是聚合，武器可独立存在，英雄销毁后武器不一定销毁。"
+    },
+    {
+      "id": "java-053",
+      "number": 53,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "以下关于英雄类 Hero 和武器类 Weapon 的设计，哪一项最合理？",
+      "options": [
+        "A. class Hero extends Weapon {}",
+        "B. class Hero implements Weapon {}",
+        "C. class Hero { private Weapon weapon; }",
+        "D. class Weapon extends Hero {}"
+      ],
+      "answer": "C",
+      "explanation": "英雄不是武器，不能用继承，排除 A、B。Weapon 是类，不是接口，不能用 implements，排除 D。英雄拥有武器，应通过成员变量关联，C 正确。"
+    },
+    {
+      "id": "java-054",
+      "number": 54,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "关于抽象类和接口的区别，下列说法正确的是（ ）",
+      "options": [
+        "A. 接口可以被实例化，抽象类不能",
+        "B. 抽象类必须被final修饰，接口不能被final修饰",
+        "C. 抽象类可以有各种访问权限的成员变量，接口中的成员变量默认是public static final",
+        "D. 抽象类中不能有具体实现的方法，接口中可以有"
+      ],
+      "answer": "C",
+      "explanation": "抽象类可以有具体实现的方法和各种访问权限的成员变量；接口不能实例化；抽象类不能被final修饰。接口中的成员变量默认是public static final，因此C正确。"
+    },
+    {
+      "id": "java-055",
+      "number": 55,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "关于抽象类，下面描述正确的是（ ）",
+      "options": [
+        "A. 抽象类可以直接实例化",
+        "B. 抽象类可以包含非抽象方法",
+        "C. 抽象类不能被继承",
+        "D. 抽象类中必须包含抽象方法"
+      ],
+      "answer": "B",
+      "explanation": "抽象类可以包含非抽象方法，也可以没有抽象方法；抽象类不能被实例化，但可以被继承。因此D正确。"
+    },
+    {
+      "id": "java-056",
+      "number": 56,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "关于抽象类与抽象方法，下列说法正确的是（ ）",
+      "options": [
+        "A. 抽象类不能有构造方法",
+        "B. 抽象类中的抽象方法必须在子类中实现，除非子类也是抽象类",
+        "C. 抽象类不能被继承",
+        "D. 抽象方法可以在抽象类中实现"
+      ],
+      "answer": "B",
+      "explanation": "抽象方法没有方法体，必须在子类中实现，除非子类也是抽象类；抽象类可以有构造方法；抽象类可以被继承。因此B正确。"
+    },
+    {
+      "id": "java-057",
+      "number": 57,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "关于抽象类的修饰符，下列说法正确的是（ ）",
+      "options": [
+        "A. 抽象类不能被private修饰",
+        "B. 抽象类可以被static修饰",
+        "C. 抽象类可以被final修饰",
+        "D. 抽象类必须被public修饰"
+      ],
+      "answer": "A",
+      "explanation": "抽象类不能被private修饰，因为需要被继承；抽象类不能被final修饰，因为final类不能被继承；抽象类不能被static修饰；抽象类可以是public或默认访问权限。因此C正确。"
+    },
+    {
+      "id": "java-058",
+      "number": 58,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "在Java中，实现运行时多态的核心机制是（ ）。",
+      "options": [
+        "A. 构造方法调用",
+        "B. 方法重载",
+        "C. 静态绑定",
+        "D. 方法重写与动态绑定"
+      ],
+      "answer": "D",
+      "explanation": "运行时多态依赖父类引用指向子类对象，调用被重写的方法，在运行时根据实际对象类型动态绑定到子类实现。方法重载是编译时多态。"
+    },
+    {
+      "id": "java-059",
+      "number": 59,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "给出以下代码：\nclass Animal {\n    public void sound() {\n        System.out.print(\"动物\");\n    }\n}\nclass Dog extends Animal {\n    @Override\n    public void sound() {\n        System.out.print(\"狗\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        a.sound();\n    }\n}\n程序运行后的输出结果是（ ）。",
+      "options": [
+        "A. 运行时异常",
+        "B. 动物",
+        "C. 狗",
+        "D. 编译错误"
+      ],
+      "answer": "C",
+      "explanation": "变量 a 的编译类型为 Animal，实际类型为 Dog。调用 sound() 时发生动态绑定，执行 Dog 类重写后的方法，因此输出“狗”。"
+    },
+    {
+      "id": "java-060",
+      "number": 60,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列哪一项不是Java实现运行时多态的必要条件？",
+      "options": [
+        "A. 存在继承或接口实现关系",
+        "B. 子类重写父类的方法",
+        "C. 父类引用指向子类对象",
+        "D. 子类重载父类的方法"
+      ],
+      "answer": "D",
+      "explanation": "运行时多态需要继承/接口实现、方法重写和向上转型。方法重载是同一类中方法名相同参数不同，属于编译时多态，不是运行时多态的必要条件。"
+    },
+    {
+      "id": "java-061",
+      "number": 61,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "关于Java中动态绑定的描述，正确的是（ ）。",
+      "options": [
+        "A. 动态绑定在编译时根据引用类型确定调用哪个方法",
+        "B. 动态绑定只对私有方法有效",
+        "C. 动态绑定在运行时根据对象的实际类型确定调用哪个方法",
+        "D. 动态绑定只对静态方法有效"
+      ],
+      "answer": "C",
+      "explanation": "动态绑定（后期绑定）在运行时根据对象实际类型选择重写后的方法，适用于可被重写的实例方法。静态方法、私有方法等采用静态绑定。"
+    },
+    {
+      "id": "java-062",
+      "number": 62,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "阅读以下 Java 代码结构：\n\n```java\npublic class AbstractClass {\n    public static void eatSleep(Person p) {\n        p.eat();\n        p.sleep();\n    }\n```\n\n```java\npublic static void main(String[] args) {\n```\n\n}\n}\n\n```java\nabstract class Person {\n    public abstract void eat();\n    public abstract void sleep();\n}\n```\n\n```java\nclass Student extends Person { /* 重写 eat() 和 sleep() */ }\nclass Teacher extends Person { /* 重写 eat() 和 sleep() */ }\n```\n\n要调用 eatSleep 函数实现多态，main 方法中的代码可以写成（ ）。",
+      "options": [
+        "A. eatSleep(new Person());",
+        "B. Person p = new Teacher(); p.eat(); p.sleep();",
+        "C. Person p = new Student(); eatSleep(p);",
+        "D. Student s = new Student(); s.eatSleep();"
+      ],
+      "answer": "C",
+      "explanation": "eatSleep 方法的形参是 Person 类型，传入 Student 对象后，编译时按 Person 类型检查方法，运行时动态绑定到 Student 重写的 eat 和 sleep 方法，实现多态。B 中 Student 类没有 eatSleep 方法；C 中抽象类 Person 不能实例化；D 未调用 eatSleep 方法。"
+    },
+    {
+      "id": "java-063",
+      "number": 63,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列关于 Java 多态的说法中，正确的是（ ）。",
+      "options": [
+        "A. 方法重载（Overload）是实现多态的唯一方式。",
+        "B. 抽象类可以直接使用 new 关键字创建对象。",
+        "C. 子类重写父类方法时，方法名、参数列表和返回值类型都可以任意改变。",
+        "D. 父类引用指向子类对象后，调用重写方法时，编译时看父类，运行时看子类。"
+      ],
+      "answer": "D",
+      "explanation": "多态的动态绑定机制表现为：编译期根据引用类型检查方法是否存在，运行期根据实际对象类型调用重写方法。方法重载不是实现多态的唯一方式；抽象类不能实例化；重写要求方法名和参数列表相同，返回值类型兼容但不能任意改变。"
+    },
+    {
+      "id": "java-064",
+      "number": 64,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "```java\nabstract class Person {\n    public abstract void eat();//抽象方法不能有方法体\n    public abstract void sleep();//抽象方法不能有方法体\n}\nclass Student extends Person{\n    @Override\n    public void eat(){\n    System.out.println(\"到点食堂吃饭了。\");\n    }\n    @Override\n    public void sleep(){\n    System.out.println(\"到点寝室睡觉了。\");\n    }\n    public void study() {\n    System.out.println(\"好好学习，天天向上。\");\n    }\n}\n//---------------------------\nclass Teacher extends Person{\n@Override\npublic void eat(){\nSystem.out.println(\"到点回家吃饭了。\");\n}\n@Override\npublic void sleep(){\nSystem.out.println(\"到点回家睡觉了。\");\n}\npublic void teach() {\nSystem.out.println(\"好好上班，天天向上。\");\n}\n}\n//-------------------------------------------\npublic class AbstractClass {\npublic static void eatSleep(Person p)\n{\np.eat();\np.sleep();\n}\npublic static void main(String[] args) {\n```\n\n}\n}\n//--------------------------------------------\n根据如上代码，要在主函数中通过数组实现多态\n下面写法正确的是：",
+      "options": [
+        "A. Person[] persons = new Person[2]; persons[0] = new Person(); persons[1] = new Person();\npersons[0].eat();persons[1].eat();",
+        "B. Student[] students = new Student[2]; students[0] = new Student(); students[1] = new Teacher();\npersons[0].eat();persons[1].eat();",
+        "C. Person[] persons = new Person[2]; persons[0] = new Student(); persons[1] = new Teacher();\npersons[0].eat();persons[1].eat();",
+        "D. Teacher[] teachers = new Teacher[2]; teachers[0] = new Student(); teachers[1] = new Teacher();\npersons[0].eat();persons[1].eat();"
+      ],
+      "answer": "C",
+      "explanation": "Person是抽象类不能实例化，所以D错误；Student数组不能存放Teacher对象，B错误；Teacher数组不能存放Student对象，C错误；Person数组可以存放Student和Teacher对象，体现多态，A正确。"
+    },
+    {
+      "id": "java-065",
+      "number": 65,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "```java\nabstract class Person {\n    public abstract void eat();//抽象方法不能有方法体\n    public abstract void sleep();//抽象方法不能有方法体\n}\nclass Student extends Person{\n    @Override\n    public void eat(){\n    System.out.println(\"到点食堂吃饭了。\");\n    }\n    @Override\n    public void sleep(){\n    System.out.println(\"到点寝室睡觉了。\");\n    }\n    public void study() {\n    System.out.println(\"好好学习，天天向上。\");\n    }\n}\n//---------------------------\nclass Teacher extends Person{\n@Override\npublic void eat(){\nSystem.out.println(\"到点回家吃饭了。\");\n}\n@Override\npublic void sleep(){\nSystem.out.println(\"到点回家睡觉了。\");\n}\npublic void teach() {\nSystem.out.println(\"好好上班，天天向上。\");\n}\n}\n//-------------------------------------------\npublic class AbstractClass {\npublic static void eatSleep(Person p)\n{\np.eat();\np.sleep();\n}\npublic static void main(String[] args) {\n```\n\n```java\n}\n}\n//--------------------------------------------\n已知已声明并初始化了Person[] persons = { new Student(), new Teacher() }; 以下遍历数组并调用eatSleep方法的代码中，正确的是？\n```",
+      "options": [
+        "A. for (int i = 1; i < persons.length; i++) { eatSleep(persons[i]); }",
+        "B. for (int i = 0; i <= persons.length; i++) { eatSleep(persons[i]); }",
+        "C. for (int i = 0; i < persons.length - 1; i++) { eatSleep(persons[i]); }",
+        "D. for (int i = 0; i < persons.length; i++) { eatSleep(persons[i]); }"
+      ],
+      "answer": "D",
+      "explanation": "数组下标从0到length-1，A中i<=length会导致越界；C从1开始漏掉第一个元素；D只遍历到length-2漏掉最后一个元素；B正确遍历所有元素。"
+    },
+    {
+      "id": "java-066",
+      "number": 66,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "```java\nabstract class Person {\n    public abstract void eat();//抽象方法不能有方法体\n    public abstract void sleep();//抽象方法不能有方法体\n}\nclass Student extends Person{\n    @Override\n    public void eat(){\n    System.out.println(\"到点食堂吃饭了。\");\n    }\n    @Override\n    public void sleep(){\n    System.out.println(\"到点寝室睡觉了。\");\n    }\n    public void study() {\n    System.out.println(\"好好学习，天天向上。\");\n    }\n}\n//---------------------------\nclass Teacher extends Person{\n@Override\npublic void eat(){\nSystem.out.println(\"到点回家吃饭了。\");\n}\n@Override\npublic void sleep(){\nSystem.out.println(\"到点回家睡觉了。\");\n}\npublic void teach() {\nSystem.out.println(\"好好上班，天天向上。\");\n}\n}\n//-------------------------------------------\npublic class AbstractClass {\npublic static void eatSleep(Person p)\n{\np.eat();\np.sleep();\n}\npublic static void main(String[] args) {\n```\n\n}\n}\n//--------------------------------------------\n关于上述代码中抽象类Person和子类Student、Teacher，以及通过数组实现多态，以下说法正确的是？",
+      "options": [
+        "A. Person是抽象类，不能直接实例化，但可以声明Person类型的数组，数组元素可以指向Student或Teacher对象。",
+        "B. 抽象类Person中的所有方法都必须是抽象方法。",
+        "C. 子类Student和Teacher必须重写Person中的所有方法，包括非抽象方法。",
+        "D. 通过Person数组调用eatSleep方法时，实际执行的是Person类中定义的eat和sleep方法。"
+      ],
+      "answer": "A",
+      "explanation": "抽象类不能实例化，但可以声明引用和数组，A正确；抽象类可以有具体方法，B错误；子类只需重写抽象方法，C错误；多态调用时执行子类重写的方法，D错误。"
+    },
+    {
+      "id": "java-067",
+      "number": 67,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列关于接口，说法正确的是（ ）",
+      "options": [
+        "A. 接口中的方法都可以有方法体",
+        "B. 接口可以直接使用new关键字实例化",
+        "C. 接口中的方法默认是public static的",
+        "D. 接口中的成员变量默认是public static final的"
+      ],
+      "answer": "D",
+      "explanation": "接口中的成员变量默认被public static final修饰；接口中的抽象方法默认是public abstract，不是static；接口不能实例化；只有默认方法和静态方法有方法体，抽象方法没有方法体。"
+    },
+    {
+      "id": "java-068",
+      "number": 68,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列关于接口，说法正确的是（ ）",
+      "options": [
+        "A. 一个类只能继承一个抽象类，但可以实现多个接口",
+        "B. 接口中可以定义构造方法",
+        "C. 接口中的方法只能是抽象方法",
+        "D. 抽象类中只能定义抽象方法"
+      ],
+      "answer": "A",
+      "explanation": "接口不能定义构造方法；抽象类中可以包含非抽象方法；类只能单继承抽象类，但可实现多个接口；接口中还可以有默认方法和静态方法，并非只能是抽象方法。"
+    },
+    {
+      "id": "java-069",
+      "number": 69,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列关于接口，说法正确的是（ ）",
+      "options": [
+        "A. 接口只能继承一个接口",
+        "B. 接口不能继承其他接口",
+        "C. 接口可以继承类",
+        "D. 接口可以继承多个接口"
+      ],
+      "answer": "D",
+      "explanation": "接口使用extends关键字继承其他接口，且可以继承多个接口，但不能继承类。"
+    },
+    {
+      "id": "java-070",
+      "number": 70,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "下列关于接口中普通抽象方法的描述，正确的是（）",
+      "options": [
+        "A. 接口中的普通抽象方法可以直接通过接口名调用，无需实现类实现",
+        "B. 接口中的普通抽象方法默认使用public abstract修饰，必须由实现类重写后才能使用",
+        "C. 接口中的普通抽象方法有默认实现，实现类无需重写即可使用",
+        "D. 接口中的普通抽象方法可以定义为private修饰，实现类无需重写"
+      ],
+      "answer": "B",
+      "explanation": "Java接口中的普通抽象方法默认使用public abstract修饰，没有默认实现，必须由实现类重写后才能使用；抽象方法不能定义为private修饰，也不能通过接口名直接调用，实现类必须重写该方法才能实例化。"
+    },
+    {
+      "id": "java-071",
+      "number": 71,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "1、定义一个抽象类 Ball 类，里面有一个返回值为 void 的 抽象方法 play();\n2、定义Basketball类继承Ball 类，重写抽象方法play（），方法体内代码为：System.out.println(\"Play basketball by hands.\");\n3、定义Football类继承Ball 类，重写抽象方法play（），方法体内代码为：System.out.println(\"Play football by feet.\");\n4、在测试类中定义静态方法：\npublic static void playball(Ball b)\n\t\t{\n\t\t\tb.play();\n\t\t}\n5、在主函数中分别定义Basketball和Football类的对象bk和fb,并分别用bk和fb做实参调用playball（）方法。\n下列哪个类正确继承了 Ball 并重写了 play() 方法？",
+      "options": [
+        "A. public class Basketball extends Ball { public abstract void play(); }",
+        "B. public class Basketball extends Ball { public void play() { System.out.println(\"Play basketball by feet.\"); } }",
+        "C. public class Basketball extends Ball { public void play() { System.out.println(\"Play basketball by hands.\"); } }",
+        "D. public class Basketball implements Ball { public void play() { System.out.println(\"Play basketball by hands.\"); } }"
+      ],
+      "answer": "C",
+      "explanation": "继承使用 extends 关键字，重写方法不能是抽象方法，且输出内容应为 \"Play basketball by hands.\"。选项 A 正确；B 使用 implements 错误；C 重写方法为抽象方法错误；D 输出内容错误。"
+    },
+    {
+      "id": "java-072",
+      "number": 72,
+      "type": "single",
+      "module": "面向对象进阶",
+      "question": "1、定义一个抽象类 Ball 类，里面有一个返回值为 void 的 抽象方法 play();\n2、定义Basketball类继承Ball 类，重写抽象方法play（），方法体内代码为：System.out.println(\"Play basketball by hands.\");\n3、定义Football类继承Ball 类，重写抽象方法play（），方法体内代码为：System.out.println(\"Play football by feet.\");\n4、在测试类中定义静态方法：\npublic static void playball(Ball b)\n\t\t{\n\t\t\tb.play();\n\t\t}\n5、在主函数中分别定义Basketball和Football类的对象bk和fb,并分别用bk和fb做实参调用playball（）方法。\n主函数中，创建对象并调用 playball方法的正确代码是？",
+      "options": [
+        "A. Basketball bk = new Basketball(); Football fb = new Football(); bk.playball(); fb.playball();",
+        "B. Basketball bk = new Basketball(); Football fb = new Football(); playball(bk); playball(fb);",
+        "C. Basketball bk = new Basketball(); Football fb = new Football(); playball(Basketball); playball(Football);",
+        "D. Basketball bk = new Basketball(); Football fb = new Football(); playball(bk, fb);"
+      ],
+      "answer": "B",
+      "explanation": "创建对象后，将对象作为实参调用静态方法 playball，每次传递一个对象。选项 C正确；A不能通过对象调用静态方法且参数错误；D 参数个数错误；B传递的是类名而非对象。"
+    },
+    {
+      "id": "java-073",
+      "number": 73,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "在 Java 中，以下哪种方式创建字符串对象时，会首先检查字符串常量池，若池中已有相同内容的字符串则直接引用，否则在池中创建新对象？",
+      "options": [
+        "A. String s = String.valueOf(123);",
+        "B. String s = \"hello\";",
+        "C. String s = new String(new char[]{'h','e','l','l','o'});",
+        "D. String s = new String(\"hello\");"
+      ],
+      "answer": "B",
+      "explanation": "直接使用字符串字面量赋值（如 String s = \"hello\";）会优先在字符串常量池中查找，若存在则复用，否则创建。new String(...) 则会在堆中创建新对象。"
+    },
+    {
+      "id": "java-074",
+      "number": 74,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "以下关于 Java 字符串创建的说法中，正确的是？",
+      "options": [
+        "A. String s = \"abc\"; 会在堆中创建对象，并在常量池中放一个引用",
+        "B. String s = new String(\"abc\"); 只会在堆中创建一个对象",
+        "C. String s = new String(\"abc\"); 可能创建两个对象：一个在常量池，一个在堆中",
+        "D. 使用字符数组创建字符串的语句 String s = new String(char[]); 是错误的"
+      ],
+      "answer": "C",
+      "explanation": "new String(\"abc\") 中，\"abc\" 是字面量，会先在常量池创建（若不存在），然后 new 在堆中创建新对象，因此可能创建两个对象。"
+    },
+    {
+      "id": "java-075",
+      "number": 75,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "下列哪种方式不能用于创建一个新的 String 对象？",
+      "options": [
+        "A. String s = new String(\"Java\");",
+        "B. String s = \"Java\";",
+        "C. String s = new String(100);",
+        "D. String s = new String(new char[]{'J','a','v','a'});"
+      ],
+      "answer": "C",
+      "explanation": "String 类没有接受 int 类型参数的构造方法，因此 new String(100) 无法编译。其他选项均合法。"
+    },
+    {
+      "id": "java-076",
+      "number": 76,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "使用字符数组创建字符串时，以下代码正确的是？",
+      "options": [
+        "A. String s = new String('J','a','v','a');",
+        "B. String s = new String(\"Java\");",
+        "C. char[] arr = {'J','a','v','a'}; String s = new String(arr);",
+        "D. char[] arr = {'J','a','v','a'}; String s = arr;"
+      ],
+      "answer": "C",
+      "explanation": "String 类有构造方法 String(char[] value)，可以将字符数组转换为字符串。char[] 不能直接赋值给 String 变量，new String('J','a','v','a') 没有匹配的构造方法。"
+    },
+    {
+      "id": "java-077",
+      "number": 77,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "关于字符串拼接，下列说法正确的是（　　）。",
+      "options": [
+        "A. 使用+运算符拼接字符串时，如果其中一个操作数是字符串，另一个操作数必须也是字符串，否则编译错误。",
+        "B. 字符串的concat()方法可以拼接任意类型的数据，并自动转换为字符串。",
+        "C. 使用+运算符拼接字符串时，总是调用String类的concat()方法。",
+        "D. 使用+运算符拼接字符串时，如果其中一个操作数是字符串，另一个操作数会自动转换为字符串。"
+      ],
+      "answer": "D",
+      "explanation": "+运算符在有一个操作数为String时，会将另一个操作数转换为字符串进行拼接；concat()方法只能接受字符串参数；+运算符底层可能使用StringBuilder或StringBuffer，但不总是调用concat()。"
+    },
+    {
+      "id": "java-078",
+      "number": 78,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "以下代码的输出结果是（　　）。\nString s1 = \"Hello\";\nString s2 = \"World\";\nString s3 = s1 + s2;\nString s4 = \"HelloWorld\";\nSystem.out.println(s3 == s4);",
+      "options": [
+        "A. 运行时异常",
+        "B. 编译错误",
+        "C. false",
+        "D. true"
+      ],
+      "answer": "C",
+      "explanation": "s3是通过变量拼接得到的，在运行时创建新的String对象；s4是字面量，指向常量池；因此s3和s4不是同一个对象，==比较引用返回false。"
+    },
+    {
+      "id": "java-079",
+      "number": 79,
+      "type": "single",
+      "module": "IO 流与文件",
+      "question": "以下关于字符串拼接的说法，正确的是（　　）。",
+      "options": [
+        "A. 使用concat()方法拼接null，结果字符串为\"null\"。",
+        "B. 使用+运算符拼接字符串时，如果拼接的是null，会抛出NullPointerException。",
+        "C. 使用StringBuilder的append()方法拼接null，会抛出NullPointerException。",
+        "D. 使用+运算符拼接字符串时，如果其中一个操作数是null，则null会被转换为字符串\"null\"。"
+      ],
+      "answer": "D",
+      "explanation": "+运算符拼接时，null会被转换为\"null\"字符串；concat()方法如果参数为null会抛出NullPointerException；StringBuilder的append(null)会添加\"null\"。"
+    },
+    {
+      "id": "java-080",
+      "number": 80,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "以下代码中，哪一项能正确实现字符串的高效拼接（避免多次创建String对象）？",
+      "options": [
+        "A. String result = \"\"; for (int i=0; i<100; i++) { result += i; }",
+        "B. String result = \"\"; for (int i=0; i<100; i++) { result = result.concat(String.valueOf(i)); }",
+        "C. String result = \"\"; for (int i=0; i<100; i++) { result = new StringBuilder(result).append(i).toString(); }",
+        "D. StringBuilder sb = new StringBuilder(); for (int i=0; i<100; i++) { sb.append(i); } String result = sb.toString();"
+      ],
+      "answer": "D",
+      "explanation": "StringBuilder在循环拼接时不会创建大量临时String对象，效率高；而+或concat在循环中每次都会创建新String对象。"
+    },
+    {
+      "id": "java-081",
+      "number": 81,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "下列代码中，能正确遍历字符串s中所有字符的是？",
+      "options": [
+        "A. for (int i = 0; i < s.length() - 1; i++) { char c = s.charAt(i); }",
+        "B. for (int i = 1; i <= s.length(); i++) { char c = s.charAt(i); }",
+        "C. for (int i = 0; i <= s.length(); i++) { char c = s.charAt(i); }",
+        "D. for (int i = 0; i < s.length(); i++) { char c = s.charAt(i); }"
+      ],
+      "answer": "D",
+      "explanation": "字符串索引从0到length()-1，因此循环条件应为i < s.length()。A和C会越界，D会漏掉最后一个字符。"
+    },
+    {
+      "id": "java-082",
+      "number": 82,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "使用增强for循环遍历字符串时，下列写法正确的是？",
+      "options": [
+        "A. for (char c : s.toCharArray()) { System.out.println(c); }",
+        "B. for (char c : s) { System.out.println(c); }",
+        "C. for (int c : s) { System.out.println(c); }",
+        "D. for (String c : s) { System.out.println(c); }"
+      ],
+      "answer": "A",
+      "explanation": "String不是Iterable，不能直接用于增强for循环；toCharArray()返回char[]，可以遍历。C和D类型不匹配。"
+    },
+    {
+      "id": "java-083",
+      "number": 83,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "下列代码的执行结果是？String str = \"Hello\"; for (int i = str.length() - 1; i >= 0; i--) { System.out.print(str.charAt(i)); }",
+      "options": [
+        "A. Hello",
+        "B. H e l l o",
+        "C. olleH",
+        "D. 编译错误"
+      ],
+      "answer": "C",
+      "explanation": "循环从最后一个字符向前遍历，依次输出'o'、'l'、'l'、'e'、'H'，即\"olleH\"。"
+    },
+    {
+      "id": "java-084",
+      "number": 84,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "对于字符串的查找，下列选项正确的是（ ）",
+      "options": [
+        "A. int pos = \"Java程序设计\".indexOf(\"Python\");  // pos 为 0",
+        "B. boolean b = \"Java程序设计\".contains(\"Python\");  // b 为 -1",
+        "C. int pos = \"Java程序设计\".contains(\"程序\");  // pos 为 4",
+        "D. boolean b = \"Java程序设计\".contains(\"程序\"); int pos = \"Java程序设计\".indexOf(\"程序\");  // b 为 true，pos 为 4"
+      ],
+      "answer": "D",
+      "explanation": "contains 返回 boolean，indexOf 返回 int 索引。\"Java程序设计\" 中 \"程序\" 从索引 4 开始，contains 为 true，indexOf 为 4；indexOf 未找到返回 -1；contains 未找到返回 false，不能赋给 boolean 为 -1。"
+    },
+    {
+      "id": "java-085",
+      "number": 85,
+      "type": "single",
+      "module": "Java 语法与方法",
+      "question": "给定字符串的查找操作，下列代码运行结果正确的是（）",
+      "options": [
+        "A. int pos = \"ababa\".lastIndexOf(\"ba\"); // pos 的值为3",
+        "B. int pos = \"ababa\".lastIndexOf(\"a\"); // pos 的值为0",
+        "C. int pos = \"ababa\".lastIndexOf(\"ba\"); // pos 的值为1",
+        "D. int pos = \"ababa\".lastIndexOf(\"c\"); // pos 的值为0"
+      ],
+      "answer": "A",
+      "explanation": "lastIndexOf方法会返回目标子串在原字符串中最后一次出现的起始索引，索引从0开始计数。针对各选项的分析如下：1.选项B：字符串\"ababa\"中，子串\"ba\"分别出现在索引1和索引3的位置，最后一次出现的起始索引为3，运行结果正确。2.选项A：字符串\"ababa\"中字符\"a\"最后一次出现在索引4的位置，因此lastIndexOf(\"a\")的返回值为4，而非0，运行结果错误。3.选项C：字符串\"ababa\"中\"ba\"最后一次出现的起始索引为3，而非1，运行结果错误。4.选项D：若目标子串未在原字符串中出现，lastIndexOf方法会返回-1，而非0，运行结果错误。"
+    },
+    {
+      "id": "java-086",
+      "number": 86,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "执行下列代码后，r 的值是（ ）。String s = \"a.b.c\"; String r = s.replaceAll(\".\", \"#\");",
+      "options": [
+        "A. a.b.c#",
+        "B. a#b#c",
+        "C. #####",
+        "D. a.b.c"
+      ],
+      "answer": "C",
+      "explanation": "replaceAll 第一个参数是正则表达式，\".\" 匹配任意字符，因此原字符串中 5 个字符都被替换为 #，结果为 5 个 #。"
+    },
+    {
+      "id": "java-087",
+      "number": 87,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "执行下列代码后，r 的值是（ ）。String s = \"Java is fun, Java is easy\"; String r = s.replaceFirst(\"Java\", \"Python\");",
+      "options": [
+        "A. Java is fun, Python is easy",
+        "B. Python is fun, Java is easy",
+        "C. Python is fun, Python is easy",
+        "D. Java is fun, Java is easy"
+      ],
+      "answer": "B",
+      "explanation": "replaceFirst 只替换第一个匹配的子串，因此第一个 Java 变为 Python，后面的 Java 不变。"
+    },
+    {
+      "id": "java-088",
+      "number": 88,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "关于 String 类的 replace 和 replaceAll 方法，下列说法正确的是（ ）。",
+      "options": [
+        "A. replaceAll 只替换第一个匹配，replace 替换所有匹配",
+        "B. replaceAll 的第一个参数按正则表达式解释，replace 的第一个参数按字面量解释",
+        "C. replaceAll 不能替换所有匹配，replace 可以替换所有匹配",
+        "D. 两者都只能接收 char 类型参数，不能接收字符串"
+      ],
+      "answer": "B",
+      "explanation": "replaceAll 使用正则表达式匹配并替换所有匹配；replace 按字面量匹配并替换所有匹配。二者都可接收 CharSequence 参数，并返回新字符串。"
+    },
+    {
+      "id": "java-089",
+      "number": 89,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "在 Java 中，已知 String str = \"abcdefg\"; 执行 String sub = str.substring(1, str.length() - 1); 后，sub 的值是（ ）。",
+      "options": [
+        "A. \"abcde\"",
+        "B. \"bcdefg\"",
+        "C. \"bcdef\"",
+        "D. \"abcdef\""
+      ],
+      "answer": "C",
+      "explanation": "str.length() 为7，str.length()-1 为6，substring(1,6) 截取索引1到5，即 \"bcdef\"。"
+    },
+    {
+      "id": "java-090",
+      "number": 90,
+      "type": "single",
+      "module": "异常处理",
+      "question": "下列关于 Java 中 String 类 substring 方法的说法，正确的是（ ）。",
+      "options": [
+        "A. substring(int beginIndex) 返回从 beginIndex 开始到字符串末尾的子字符串。",
+        "B. 如果 beginIndex 大于 endIndex，substring 方法会返回空字符串。",
+        "C. substring(int beginIndex, int endIndex) 返回的子字符串包含 beginIndex 和 endIndex 对应的字符。",
+        "D. substring 方法会直接修改原字符串的内容。"
+      ],
+      "answer": "A",
+      "explanation": "substring(beginIndex) 从 beginIndex 开始截取到末尾；substring(beginIndex, endIndex) 包含 beginIndex 不包含 endIndex；substring 不修改原字符串；beginIndex 大于 endIndex 会抛出异常。"
+    },
+    {
+      "id": "java-091",
+      "number": 91,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "已知 String s = \"HelloWorld\"; 执行 String sub = s.substring(2, 5) + s.charAt(5); 后，sub 的值是（ ）。",
+      "options": [
+        "A. \"lloo\"",
+        "B. \"llo\"",
+        "C. \"loW\"",
+        "D. \"lloW\""
+      ],
+      "answer": "D",
+      "explanation": "s.substring(2,5) 截取索引2到4，得到 \"llo\"；s.charAt(5) 得到字符 'W'；拼接后为 \"lloW\"。"
+    },
+    {
+      "id": "java-092",
+      "number": 92,
+      "type": "single",
+      "module": "字符串与常用类",
+      "question": "已知 String str = \"Java Programming\"; 执行 int p = str.indexOf(\"Program\"); String sub = str.substring(p, p + 7); 后，sub 的值是（ ）。",
+      "options": [
+        "A. \"Progra\"",
+        "B. \"Programm\"",
+        "C. \"Program\"",
+        "D. \"Programming\""
+      ],
+      "answer": "C",
+      "explanation": "indexOf(\"Program\") 返回子字符串起始索引5，substring(5,12) 截取索引5到11，得到 \"Program\"。"
+    }
+  ]
+}

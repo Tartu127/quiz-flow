@@ -165,6 +165,7 @@ export function SpeedModeView({
     if (q.id.startsWith('hdfs-')) return 'hdfs-final';
     if (q.id.startsWith('py-')) return 'python-crawler-final';
     if (q.id.startsWith('calc-')) return 'calculus-final';
+    if (q.id.startsWith('java-')) return 'java-final';
     return bank.id;
   };
 

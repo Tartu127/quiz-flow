@@ -52,7 +52,7 @@ export function SearchModal({
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[#f2f2f7] dark:bg-[#0b0c10]">
       <header className="ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-2.5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2.5">
           <div className="flex-1 flex items-center gap-2 rounded-2xl bg-slate-200/70 dark:bg-white/10 px-3.5 py-2.5">
             <Search className="w-4 h-4 text-slate-400 shrink-0" />
             <input
@@ -78,7 +78,7 @@ export function SearchModal({
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto max-w-2xl w-full mx-auto px-4 py-4 space-y-3 pb-safe">
+      <main className="flex-1 overflow-y-auto max-w-4xl w-full mx-auto px-4 sm:px-6 py-4 space-y-3 pb-safe">
         {!query.trim() ? (
           <div className="text-center py-16 text-sm text-slate-400">
             输入关键词，例如：<code className="px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-white/10">NameNode</code>、

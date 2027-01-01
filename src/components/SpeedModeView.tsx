@@ -180,6 +180,134 @@ export function SpeedModeView({
     }));
   }, [currentItem?.instanceKey, speedState.shuffleOptions]);
 
+  // PC Keyboard Shortcuts for Speed Elimination Drill & Subjective Flashcards
+  useEffect(() => {
+    if (stage !== 'drill' && stage !== 'subjective') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const key = e.key;
+      const lower = key.toLowerCase();
+
+      if (stage === 'subjective') {
+        const curSubj = subjQueue[0];
+        if (!curSubj) return;
+        const sq = curSubj.q;
+        const kps = sq.keyPoints ?? [];
+
+        if (key === ' ' || key === 'Enter') {
+          e.preventDefault();
+          if (subjRevealedCount < kps.length) {
+            triggerFeedback('tap', settings);
+            setSubjRevealedCount((c) => c + 1);
+          } else if (!subjShowFull) {
+            setSubjShowFull(true);
+          }
+          return;
+        }
+        if (lower === '1' || key === 'ArrowLeft') {
+          e.preventDefault();
+          triggerFeedback('tap', settings);
+          const rest = subjQueue.slice(1);
+          const insertAt = Math.min(rest.length, 2);
+          setSubjQueue([
+            ...rest.slice(0, insertAt),
+            { q: sq, instanceKey: instanceCounterRef.current++ },
+            ...rest.slice(insertAt),
+          ]);
+          setSubjRevealedCount(0);
+          setSubjShowFull(false);
+          return;
+        }
+        if (lower === '2' || key === 'ArrowRight') {
+          e.preventDefault();
+          triggerFeedback('correct', settings);
+          setSubjMasteredInRun((prev) => new Set(prev).add(sq.id));
+          if (!clearedSubjSet.has(sq.id)) {
+            onUpdateSpeedState(bank.id, {
+              clearedSubjectiveIds: [...(speedState.clearedSubjectiveIds ?? []), sq.id],
+            });
+          }
+          setSubjQueue(subjQueue.slice(1));
+          setSubjRevealedCount(0);
+          setSubjShowFull(false);
+          return;
+        }
+        return;
+      }
+
+      // stage === 'drill'
+      const cur = queue[0];
+      if (!cur) return;
+      const q = cur.q;
+
+      if (feedback === 'wrong') {
+        if (key === 'Enter' || key === ' ') {
+          e.preventDefault();
+          advanceAfterWrong();
+        } else if (lower === 'h' && q.explanation) {
+          e.preventDefault();
+          setShowDrillExp((v) => !v);
+        }
+        return;
+      }
+      if (feedback !== 'none') return;
+
+      const idxMap: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (lower in idxMap) {
+        const idx = idxMap[lower];
+        if (q.type === 'single' && displayedOptions[idx]) {
+          e.preventDefault();
+          evaluateAnswer(displayedOptions[idx].origLetter);
+          return;
+        }
+        if (q.type === 'multiple' && displayedOptions[idx]) {
+          e.preventDefault();
+          const orig = displayedOptions[idx].origLetter;
+          setDraftMultiOrig((prev) =>
+            prev.includes(orig) ? prev.filter((x) => x !== orig) : [...prev, orig].sort()
+          );
+          return;
+        }
+        if (q.type === 'boolean' && (lower === '1' || lower === '2' || lower === 'a' || lower === 'b')) {
+          e.preventDefault();
+          evaluateAnswer(lower === '1' || lower === 'a');
+          return;
+        }
+      }
+
+      if ((key === 'Enter' || key === ' ') && q.type === 'multiple' && draftMultiOrig.length > 0) {
+        e.preventDefault();
+        evaluateAnswer(draftMultiOrig);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    stage,
+    queue,
+    displayedOptions,
+    feedback,
+    draftMultiOrig,
+    subjQueue,
+    subjRevealedCount,
+    subjShowFull,
+    clearedSubjSet,
+    settings,
+    bank.id,
+    speedState.clearedSubjectiveIds,
+  ]);
+
   const openGroupScan = (groupIdx: number) => {
     if (autoNextTimerRef.current) window.clearTimeout(autoNextTimerRef.current);
     setActiveGroupIdx(groupIdx);
@@ -366,7 +494,7 @@ export function SpeedModeView({
     return (
       <div className="min-h-screen flex flex-col pb-28">
         <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-          <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
             <button
               onClick={() => setStage('map')}
               className="flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200"
@@ -391,7 +519,7 @@ export function SpeedModeView({
           </div>
         </header>
 
-        <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-4">
+        <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 space-y-4">
           <article className="ios-card rounded-3xl p-5 space-y-4">
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
@@ -491,18 +619,18 @@ export function SpeedModeView({
         </main>
 
         <footer className="fixed bottom-0 inset-x-0 z-30 ios-glass border-t border-slate-200/70 dark:border-white/10 pb-safe">
-          <div className="max-w-2xl mx-auto px-4 pt-2.5 grid grid-cols-2 gap-2.5">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-2.5 grid grid-cols-2 gap-2.5">
             <button
               onClick={() => handleSubjRate(false)}
-              className="py-3.5 rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 font-bold text-sm active:scale-[0.98] transition"
+              className="py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 font-bold text-sm active:scale-[0.98] transition"
             >
-              还没熟（回炉再背）
+              还没熟（回炉再背） <span className="hidden sm:inline text-xs opacity-60">[1]</span>
             </button>
             <button
               onClick={() => handleSubjRate(true)}
-              className="py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition"
+              className="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition"
             >
-              背熟了（消除 ✓）
+              背熟了（消除 ✓） <span className="hidden sm:inline text-xs opacity-75">[2]</span>
             </button>
           </div>
         </footer>
@@ -520,7 +648,7 @@ export function SpeedModeView({
     return (
       <div className="min-h-screen pb-12">
         <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-          <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
             <button
               onClick={onExit}
               className="flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200"
@@ -548,7 +676,7 @@ export function SpeedModeView({
           </div>
         </header>
 
-        <main className="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 space-y-4">
           {/* Segmented Switch if subjective questions exist */}
           {subjectiveQuestions.length > 0 && (
             <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-200/70 dark:bg-white/10">
@@ -752,7 +880,7 @@ export function SpeedModeView({
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
                   {groups.map((grp, idx) => {
                     const isCleared = clearedSet.has(idx);
                     const isNext = idx === nextUnclearedIdx && !isCleared;
@@ -805,7 +933,7 @@ export function SpeedModeView({
     return (
       <div className="min-h-screen pb-28">
         <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-          <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
             <button
               onClick={() => (isCustom ? onExit() : setStage('map'))}
               className="flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200"
@@ -838,7 +966,7 @@ export function SpeedModeView({
           </div>
         </header>
 
-        <main className="max-w-2xl mx-auto px-4 pt-3.5 space-y-2.5">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-3.5 space-y-3">
           <div className="rounded-2xl bg-orange-50/90 dark:bg-orange-500/12 border border-orange-200/60 dark:border-orange-500/20 px-3.5 py-2.5 text-xs text-orange-800 dark:text-orange-200 flex items-center justify-between gap-2">
             <span>已屏蔽错误干扰项，快速扫一遍题干与正确答案，然后立刻开测！</span>
             <button
@@ -849,6 +977,7 @@ export function SpeedModeView({
             </button>
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {activeGroup.map((q, idx) => {
             const correctBodies = getCorrectAnswerBodies(q);
             const hidden = scanMasked && !scanRevealed[q.id];
@@ -920,10 +1049,11 @@ export function SpeedModeView({
               </article>
             );
           })}
+          </div>
         </main>
 
         <footer className="fixed bottom-0 inset-x-0 z-30 ios-glass border-t border-slate-200/70 dark:border-white/10 pb-safe">
-          <div className="max-w-2xl mx-auto px-4 pt-2.5">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-2.5">
             <button
               onClick={() => startGroupDrill(activeGroupIdx)}
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold text-[15px] shadow-md shadow-orange-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition"
@@ -1029,7 +1159,7 @@ export function SpeedModeView({
   return (
     <div className="min-h-screen flex flex-col pb-24">
       <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-        <div className="max-w-2xl mx-auto px-4 h-13 flex items-center justify-between gap-2">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-2">
           <button
             onClick={() => (isCustom ? onExit() : setStage('map'))}
             className="flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200"
@@ -1063,7 +1193,7 @@ export function SpeedModeView({
         </div>
       </header>
 
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-3.5">
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 space-y-3.5">
         <article className="ios-card rounded-3xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
@@ -1208,16 +1338,22 @@ export function SpeedModeView({
             </div>
           )}
         </article>
+
+        <div className="hidden lg:flex items-center justify-center gap-4 text-[11px] text-slate-400 pt-1">
+          <span><kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 font-mono shadow-2xs">1-4</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 font-mono shadow-2xs">A-D</kbd> 秒选答案</span>
+          <span><kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 font-mono shadow-2xs">Enter</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 font-mono shadow-2xs">Space</kbd> 错题继续</span>
+          <span><kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 font-mono shadow-2xs">H</kbd> 偷看解析</span>
+        </div>
       </main>
 
       {feedback === 'wrong' && (
         <footer className="fixed bottom-0 inset-x-0 z-30 ios-glass border-t border-rose-200/70 dark:border-rose-500/20 pb-safe">
-          <div className="max-w-2xl mx-auto px-4 pt-2.5">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-2.5">
             <button
               onClick={advanceAfterWrong}
               className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-[15px] shadow-md shadow-rose-600/20 active:scale-[0.98] transition"
             >
-              记住了，继续（本题已加入回炉队列）
+              记住了，继续（本题已加入回炉队列） <span className="hidden sm:inline text-xs opacity-75">[Enter]</span>
             </button>
           </div>
         </footer>

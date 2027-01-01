@@ -14,7 +14,7 @@ export function CheatSheetModal({ cheatSheet, onClose }: CheatSheetModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#f2f2f7] dark:bg-[#12141a] shadow-2xl overflow-hidden"
+        className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#f2f2f7] dark:bg-[#12141a] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="ios-glass px-5 py-4 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-3">

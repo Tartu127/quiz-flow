@@ -93,7 +93,7 @@ export function HomeView({
     <div className="min-h-screen pb-12">
       {/* Top frosted navigation bar */}
       <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-        <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-sm">
               <Brain className="w-4.5 h-4.5" />
@@ -104,13 +104,19 @@ export function HomeView({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={onOpenSearch}
               aria-label="搜索题库"
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition"
+              className="h-9 px-2.5 sm:px-3.5 rounded-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 active:scale-95 transition"
             >
-              <Search className="w-4.5 h-4.5" />
+              <Search className="w-4 h-4" />
+              <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-300">
+                搜索题库
+              </span>
+              <kbd className="hidden md:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-slate-400 border border-slate-200/80 dark:border-white/10">
+                Ctrl K
+              </kbd>
             </button>
             <button
               onClick={onOpenExamHistory}
@@ -142,19 +148,19 @@ export function HomeView({
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 space-y-5 sm:space-y-6">
         {/* Hero Today & SRS Review Card */}
-        <section className="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 text-white p-5 shadow-lg shadow-indigo-500/20">
-          <div className="flex items-start justify-between gap-3">
+        <section className="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 text-white p-5 sm:p-6 shadow-lg shadow-indigo-500/20 lg:flex lg:items-center lg:justify-between lg:gap-6">
+          <div className="flex items-start justify-between gap-3 lg:flex-1">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full">
                 <Flame className="w-3.5 h-3.5 text-amber-300" />
                 今日已刷 {todayCount} 题
               </div>
-              <h2 className="text-xl font-bold mt-2.5 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold mt-2.5 tracking-tight">
                 {totalDue > 0 ? `今日有 ${totalDue} 题待复习` : '今日复习已清空'}
               </h2>
-              <p className="text-xs text-indigo-100/90 mt-1">
+              <p className="text-xs sm:text-sm text-indigo-100/90 mt-1">
                 已覆盖 {totalSeen} / {totalQuestions} 题 · 基于遗忘曲线自动排期
               </p>
             </div>
@@ -162,7 +168,7 @@ export function HomeView({
             {totalDue > 0 && (
               <button
                 onClick={() => onStartSpecial('review')}
-                className="shrink-0 bg-white text-indigo-700 font-semibold text-sm px-4 py-2.5 rounded-2xl shadow-sm active:scale-95 transition"
+                className="shrink-0 bg-white hover:bg-indigo-50 text-indigo-700 font-semibold text-sm px-4 py-2.5 rounded-2xl shadow-sm active:scale-95 transition"
               >
                 开始复习
               </button>
@@ -170,7 +176,7 @@ export function HomeView({
           </div>
 
           {/* Quick 3-stat pills */}
-          <div className="grid grid-cols-3 gap-2.5 mt-4">
+          <div className="grid grid-cols-3 gap-2.5 mt-4 lg:mt-0 lg:w-88 shrink-0">
             <button
               onClick={() => onStartSpecial('wrong')}
               disabled={totalWrong === 0}
@@ -218,6 +224,7 @@ export function HomeView({
             <span className="text-xs text-slate-400 dark:text-slate-500">点击下方模式开刷</span>
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {bankIndex.map((item) => {
             const st = bankStats[item.id] ?? {
               seen: 0,
@@ -353,6 +360,7 @@ export function HomeView({
               </article>
             );
           })}
+          </div>
         </section>
       </main>
     </div>

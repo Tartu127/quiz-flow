@@ -112,7 +112,7 @@ export function CollectionView({
   return (
     <div className="min-h-screen pb-28">
       <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-        <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <button
             onClick={onExit}
             className="flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200"
@@ -127,7 +127,7 @@ export function CollectionView({
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 pt-3.5 space-y-3.5">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-3.5 space-y-3.5">
         {/* Search & Bank Filter */}
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 rounded-2xl bg-white dark:bg-[#181a20] border border-slate-200/70 dark:border-white/10 px-3.5 py-2.5">
@@ -210,7 +210,7 @@ export function CollectionView({
             {kind === 'wrong' ? '错题本空空如也，继续保持！' : '还没有收藏任何题目'}
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {filtered.map((entry) => {
               const key = `${entry.bankId}:${entry.question.id}`;
               const expanded = expandedKey === key;
@@ -311,7 +311,7 @@ export function CollectionView({
       {/* Bottom Launch Bar */}
       {filtered.length > 0 && (
         <footer className="fixed bottom-0 inset-x-0 z-30 ios-glass border-t border-slate-200/70 dark:border-white/10 pb-safe">
-          <div className="max-w-2xl mx-auto px-4 pt-2.5 grid grid-cols-3 gap-2">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-2.5 grid grid-cols-3 gap-2.5">
             <button
               onClick={() =>
                 onStartPractice(

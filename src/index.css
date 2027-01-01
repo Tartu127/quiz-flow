@@ -10,6 +10,28 @@
   body {
     overscroll-behavior-y: none;
   }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Subtle desktop scrollbars */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.38);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.62);
+  }
 }
 
 /* iOS-inspired frosted glass & card shadows */

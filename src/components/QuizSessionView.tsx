@@ -117,6 +117,170 @@ export function QuizSessionView({
     onSwipeRight: () => setCurrentIdx((i) => Math.max(0, i - 1)),
   });
 
+  // PC Keyboard Shortcuts for fast desktop practicing / studying / exams
+  useEffect(() => {
+    if (examSubmitted || !currentQ) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const key = e.key;
+      const lower = key.toLowerCase();
+
+      if (key === 'Escape' && showSheet) {
+        setShowSheet(false);
+        return;
+      }
+      if (showSheet) return;
+
+      if (key === 'ArrowLeft') {
+        e.preventDefault();
+        setCurrentIdx((i) => Math.max(0, i - 1));
+        return;
+      }
+      if (key === 'ArrowRight') {
+        e.preventDefault();
+        setCurrentIdx((i) => Math.min(questions.length - 1, i + 1));
+        return;
+      }
+
+      const realBId =
+        bankId !== 'mixed'
+          ? bankId
+          : currentQ.id.startsWith('hdfs-')
+            ? 'hdfs-final'
+            : currentQ.id.startsWith('py-')
+              ? 'python-crawler-final'
+              : currentQ.id.startsWith('calc-')
+                ? 'calculus-final'
+                : currentQ.id.startsWith('java-')
+                  ? 'java-final'
+                  : bankId;
+
+      if (lower === 's' && !isExam) {
+        e.preventDefault();
+        onToggleBookmark(realBId, currentQ.id);
+        return;
+      }
+      if (lower === 'f' && isExam) {
+        e.preventDefault();
+        setFlaggedMap((prev) => ({ ...prev, [currentQ.id]: !prev[currentQ.id] }));
+        return;
+      }
+
+      // Option selection: A-D or 1-4
+      const optIdxMap: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (!isStudy && lower in optIdxMap) {
+        const idx = optIdxMap[lower];
+        if ((currentQ.type === 'single' || currentQ.type === 'multiple') && currentQ.options && currentQ.options[idx]) {
+          e.preventDefault();
+          const { letter } = parseOptionLetter(currentQ.options[idx], idx);
+          if (currentQ.type === 'single') {
+            if (isExam || answers[currentQ.id] === undefined) {
+              setAnswers((prev) => ({ ...prev, [currentQ.id]: letter }));
+              if (!isExam) {
+                const ok = checkObjectiveAnswer(currentQ, letter);
+                onObjectiveAnswer(realBId, currentQ.id, ok);
+                triggerFeedback(ok ? 'correct' : 'wrong', userData.settings);
+                if (ok && userData.settings.autoNextOnCorrect && currentIdx < questions.length - 1) {
+                  window.setTimeout(() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)), 550);
+                }
+              }
+            }
+          } else {
+            if (isExam || answers[currentQ.id] === undefined) {
+              const cur = isExam
+                ? ((answers[currentQ.id] as string[] | undefined) ?? [])
+                : (draftMulti[currentQ.id] ?? []);
+              const next = cur.includes(letter) ? cur.filter((l) => l !== letter) : [...cur, letter].sort();
+              if (isExam) setAnswers((prev) => ({ ...prev, [currentQ.id]: next }));
+              else setDraftMulti((prev) => ({ ...prev, [currentQ.id]: next }));
+            }
+          }
+          return;
+        }
+        if (currentQ.type === 'boolean' && (lower === '1' || lower === '2' || lower === 'a' || lower === 'b')) {
+          e.preventDefault();
+          const val = lower === '1' || lower === 'a';
+          if (isExam || answers[currentQ.id] === undefined) {
+            setAnswers((prev) => ({ ...prev, [currentQ.id]: val }));
+            if (!isExam) {
+              const ok = checkObjectiveAnswer(currentQ, val);
+              onObjectiveAnswer(realBId, currentQ.id, ok);
+              triggerFeedback(ok ? 'correct' : 'wrong', userData.settings);
+              if (ok && userData.settings.autoNextOnCorrect && currentIdx < questions.length - 1) {
+                window.setTimeout(() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)), 550);
+              }
+            }
+          }
+          return;
+        }
+      }
+
+      // Space / Enter: confirm multi / reveal subjective / unmask in study / next question
+      if (key === 'Enter' || key === ' ') {
+        if (isStudy && maskAnswers && !unmaskedIds[currentQ.id]) {
+          e.preventDefault();
+          setUnmaskedIds((prev) => ({ ...prev, [currentQ.id]: true }));
+          return;
+        }
+        if (!isExam && !isStudy && currentQ.type === 'multiple' && answers[currentQ.id] === undefined) {
+          const picked = draftMulti[currentQ.id] ?? [];
+          if (picked.length > 0) {
+            e.preventDefault();
+            setAnswers((prev) => ({ ...prev, [currentQ.id]: picked }));
+            const ok = checkObjectiveAnswer(currentQ, picked);
+            onObjectiveAnswer(realBId, currentQ.id, ok);
+            triggerFeedback(ok ? 'correct' : 'wrong', userData.settings);
+            if (ok && userData.settings.autoNextOnCorrect && currentIdx < questions.length - 1) {
+              window.setTimeout(() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1)), 550);
+            }
+            return;
+          }
+        }
+        if (!isExam && !isStudy && !isObjectiveType(currentQ.type) && !revealedMap[currentQ.id]) {
+          e.preventDefault();
+          setRevealedMap((prev) => ({ ...prev, [currentQ.id]: true }));
+          onSubjectiveDone(realBId, currentQ.id);
+          return;
+        }
+        if (key === 'Enter' && currentIdx < questions.length - 1) {
+          e.preventDefault();
+          setCurrentIdx((i) => Math.min(questions.length - 1, i + 1));
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    examSubmitted,
+    currentQ,
+    currentIdx,
+    questions.length,
+    showSheet,
+    isExam,
+    isStudy,
+    bankId,
+    answers,
+    draftMulti,
+    revealedMap,
+    maskAnswers,
+    unmaskedIds,
+    userData.settings,
+    onObjectiveAnswer,
+    onSubjectiveDone,
+    onToggleBookmark,
+  ]);
+
   // Track sequential cursor
   useEffect(() => {
     if (session.strategy === 'sequential' && bankId !== 'mixed') {
@@ -282,7 +446,7 @@ export function QuizSessionView({
     return (
       <div className="min-h-screen pb-12">
         <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-          <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
             <button
               onClick={onExit}
               className="flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400"
@@ -295,7 +459,7 @@ export function QuizSessionView({
           </div>
         </header>
 
-        <main className="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+        <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-4 space-y-4">
           {/* Score Hero */}
           <section className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white p-5 shadow-lg shadow-indigo-500/20">
             <p className="text-xs text-indigo-100">{session.bankTitle} · 客观题自动评分</p>
@@ -574,7 +738,7 @@ export function QuizSessionView({
     <div className="min-h-screen flex flex-col pb-24">
       {/* Top Frosted Bar */}
       <header className="sticky top-0 z-30 ios-glass border-b border-slate-200/70 dark:border-white/10 pt-safe">
-        <div className="max-w-2xl mx-auto px-4 h-13 flex items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-2">
           <button
             onClick={onExit}
             className="flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200 active:scale-95"
@@ -653,10 +817,11 @@ export function QuizSessionView({
         </div>
       </header>
 
-      {/* Main Question Card */}
+      {/* Main Question Workspace (Single column mobile, 2-column split with live Answer Sheet on PC) */}
+      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 lg:pt-6 lg:flex lg:items-start lg:gap-6">
       <main
         {...swipeHandlers}
-        className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-4"
+        className="flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0 w-full space-y-4"
       >
         <article className="ios-card rounded-3xl p-5 space-y-4">
           {/* Meta row */}
@@ -1035,9 +1200,69 @@ export function QuizSessionView({
         )}
       </main>
 
+      {/* Desktop Right Sticky Sidebar: Live Answer Sheet + Keyboard Hints */}
+      <aside className="hidden lg:flex flex-col w-72 xl:w-80 shrink-0 sticky top-20 space-y-4">
+        <div className="ios-card rounded-3xl p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              实时答题卡（{currentIdx + 1} / {questions.length}）
+            </h4>
+            <span className="text-[11px] text-slate-400">点击题号跳转</span>
+          </div>
+          <div className="grid grid-cols-6 gap-1.5 max-h-[46vh] overflow-y-auto pr-1">
+            {questions.map((q, idx) => {
+              const isCur = idx === currentIdx;
+              const ans = answers[q.id];
+              const hasAns = isObjectiveType(q.type)
+                ? ans !== undefined && (!Array.isArray(ans) || ans.length > 0)
+                : !!revealedMap[q.id] || !!subjectiveInputs[q.id]?.trim();
+
+              let pillCls = 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 dark:bg-white/8 dark:text-slate-300 dark:hover:bg-white/15';
+              if (isExam) {
+                if (flaggedMap[q.id]) {
+                  pillCls = 'bg-amber-100 text-amber-700 dark:bg-amber-500/25 dark:text-amber-200';
+                } else if (hasAns) {
+                  pillCls = 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/25 dark:text-indigo-200';
+                }
+              } else if (!isStudy && isObjectiveType(q.type) && hasAns) {
+                pillCls = checkObjectiveAnswer(q, ans)
+                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/25 dark:text-emerald-300'
+                  : 'bg-rose-100 text-rose-700 dark:bg-rose-500/25 dark:text-rose-300';
+              } else if (hasAns) {
+                pillCls = 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/25 dark:text-indigo-200';
+              }
+
+              return (
+                <button
+                  key={q.id}
+                  onClick={() => setCurrentIdx(idx)}
+                  className={`h-8 rounded-lg text-xs font-bold tabular-nums transition ${pillCls} ${
+                    isCur ? 'ring-2 ring-indigo-600 ring-offset-1 dark:ring-offset-[#181a20]' : ''
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Keyboard shortcuts legend */}
+        <div className="ios-card rounded-3xl p-4 space-y-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="font-bold text-slate-700 dark:text-slate-200">键盘快捷键</div>
+          <div className="grid grid-cols-2 gap-y-1.5 gap-x-2">
+            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono">A-D</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono">1-4</kbd> 选选项</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono">←</kbd> <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono">→</kbd> 切题</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono">Enter</kbd> 确认/下题</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono">{isExam ? 'F' : 'S'}</kbd> {isExam ? '标记本题' : '收藏本题'}</span>
+          </div>
+        </div>
+      </aside>
+      </div>
+
       {/* ===== BOTTOM FROSTED ACTION BAR (THUMB-FRIENDLY) ===== */}
       <footer className="fixed bottom-0 inset-x-0 z-30 ios-glass border-t border-slate-200/70 dark:border-white/10 pb-safe">
-        <div className="max-w-2xl mx-auto px-3 pt-2.5 flex items-center justify-between gap-1.5">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-2.5 flex items-center justify-between gap-1.5">
           <button
             onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
             disabled={currentIdx === 0}

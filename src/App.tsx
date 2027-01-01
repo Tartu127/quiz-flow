@@ -67,6 +67,78 @@ export function App() {
     saveUserData(userData);
   }, [userData]);
 
+  // Global desktop keyboard shortcuts: Ctrl+K (or / on Home) for Search, Esc to close modals
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT' ||
+        target?.isContentEditable;
+
+      if (e.key === 'Escape') {
+        if (showSearch) {
+          setShowSearch(false);
+          return;
+        }
+        if (showSettings) {
+          setShowSettings(false);
+          return;
+        }
+        if (showExamHistory) {
+          setShowExamHistory(false);
+          return;
+        }
+        if (cheatSheetBankId) {
+          setCheatSheetBankId(null);
+          return;
+        }
+        if (launchTarget) {
+          setLaunchTarget(null);
+          return;
+        }
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        if (!activeSession && !speedBankId && !customSpeedDrill && !collectionView) {
+          e.preventDefault();
+          setShowSearch((v) => !v);
+        }
+        return;
+      }
+
+      if (
+        !typing &&
+        e.key === '/' &&
+        !activeSession &&
+        !speedBankId &&
+        !customSpeedDrill &&
+        !collectionView &&
+        !showSearch &&
+        !showSettings &&
+        !showExamHistory &&
+        !launchTarget
+      ) {
+        e.preventDefault();
+        setShowSearch(true);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    showSearch,
+    showSettings,
+    showExamHistory,
+    cheatSheetBankId,
+    launchTarget,
+    activeSession,
+    speedBankId,
+    customSpeedDrill,
+    collectionView,
+  ]);
+
   // Apply theme (light / dark / paper / system) & font scale
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
